@@ -40,6 +40,7 @@ const puppeteer = require('/Users/matt/Claude/影片/功能性訓練/node_module
       .viewport{position:static!important;display:block!important;padding:0!important;overflow:visible!important;inset:auto!important}
       .stage{transform:none!important;width:1280px!important;height:auto!important;display:block!important;max-width:none!important;margin:0!important}
       .slide{display:flex!important;position:relative!important;inset:auto!important;width:calc(1280px/var(--z,1))!important;height:calc(720px/var(--z,1))!important;box-sizing:border-box;break-after:page;page-break-after:always;overflow:hidden!important;box-shadow:none!important;border-radius:0!important;opacity:1!important;transform:none!important;visibility:visible!important}
+      .slide{background:var(--paper)!important}
       .copy,.tap,.pollbar,.timer button{display:none!important}
       .pq{display:flex;flex-direction:column;gap:6px;justify-content:center}
       .pq-q{border:1px solid var(--line);border-left:6px solid var(--mag);border-radius:10px;padding:6px 18px;background:var(--paper)}
@@ -66,3 +67,5 @@ const puppeteer = require('/Users/matt/Claude/影片/功能性訓練/node_module
   await p.pdf({ path: process.argv[2], width: '1280px', height: '720px', printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
   await b.close();
 })();
+// 輸出後請用 PyMuPDF 存一次 garbage=4（字形去重），檔案會從約 30 MB 降到約 12 MB：
+// python3 -c "import pymupdf,sys;d=pymupdf.open(sys.argv[1]);d.save(sys.argv[2],garbage=4,deflate=True)" 原檔.pdf 新檔.pdf
