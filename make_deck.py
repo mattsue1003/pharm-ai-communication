@@ -238,14 +238,15 @@ A(S('安全線：三件事先講清楚', '安全線　先講在前面', 'mag', '
 A(S('練習：去識別化工作台', '自己練習　約 3 分鐘（今天不逐步講，照著做就可以）', 'sky', '練習：把一份資料去識別化，再交給 AI',
     '''  <div class="cols" style="--n:2;grid-template-columns:minmax(0,6fr) minmax(0,5fr)">
     <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
-      <div class="box rule row" style="--c:var(--sky)"><i>1</i><div><h3>打開網頁，按「用範例試試看」</h3><p>掃右邊的 QR 或點連結。先用內建範例，不要拿真實病人資料練習。</p></div></div>
-      <div class="box rule row" style="--c:var(--blue)"><i>2</i><div><h3>看顏色標記</h3><p>系統會標出姓名、電話、地址、證號、生日、日期、機構名稱，並顯示會換成什麼。</p></div></div>
-      <div class="box rule row" style="--c:var(--amber)"><i>3</i><div><h3>回答黃色問答卡片</h3><p>不確定是不是人名的字，它會問你「是／不是」。漏掉的字，用滑鼠選取就能加入。</p></div></div>
-      <div class="box rule row" style="--c:var(--green)"><i>4</i><div><h3>看過一遍，下載或複製</h3><p>勾選已檢查後下載。這份去識別後的內容，才貼給 Gemini 或 ChatGPT 討論。</p></div></div>
+      <div class="box rule row" style="--c:var(--sky)"><i>1</i><div><h3>下載一個練習檔，拖進工作台</h3><p>右邊四種檔案任選一個，或複製下面那段文字貼上。都是虛構資料。</p></div></div>
+      <div class="box rule row" style="--c:var(--blue)"><i>2</i><div><h3>看顏色標記</h3><p>姓名、證號、電話、地址、日期都會標色，並顯示會換成什麼。</p></div></div>
+      <div class="box rule row" style="--c:var(--amber)"><i>3</i><div><h3>回答黃色問答卡片</h3><p>不確定的字它會問你；漏掉的字，用滑鼠選取就能加入。</p></div></div>
+      <div class="box rule row" style="--c:var(--green)"><i>4</i><div><h3>看過一遍，下載或複製</h3><p>下載後才貼給 Gemini 或 ChatGPT。資料全程在你的瀏覽器處理，不會上傳。</p></div></div>
+      ''' + P('練習文字・直接貼進工作台', '個案王美玉，女，86 歲，身分證 B223456781，病歷號 0031207，電話 0933-222-118，住臺中市清水區中山路 12 號 3 樓。2026/12/10 新開 fluconazole，與 warfarin 有交互作用，已照會黃建宏醫師。家屬：兒子王志強 0988-456-123。') + '''
     </div>
     <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
       ''' + tl('ltc-deid-workbench', '長照資料去識別化', 'mattsue1003.github.io/ltc-deid-workbench<br>Word、Excel、PDF、掃描檔、照片、貼上文字都可以。', 'https://mattsue1003.github.io/ltc-deid-workbench/', 'sky', '開啟工具', big=True) + '''
-      ''' + note('lime', '資料不會離開電腦', '所有處理都在你的瀏覽器裡完成，沒有伺服器、沒有 AI。網頁裡有「連線測試」按鈕，可以自己驗證。') + '''
+      <div class="box" style="--c:var(--sky)"><h3>練習檔（虛構資料，點了就下載）</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">''' + lk('照片：用藥諮詢紀錄單.jpg', 'deid-practice/用藥諮詢紀錄單.jpg') + lk('Excel：整合門診名單.xlsx', 'deid-practice/用藥整合門診名單.xlsx') + lk('PDF：疑義處方照會單.pdf', 'deid-practice/疑義處方照會單.pdf') + lk('Word：藥事照護紀錄.docx', 'deid-practice/藥事照護紀錄.docx') + '''</div></div>
       ''' + note('mag', '自動偵測一定會漏', '這個工具原本是為長照個案資料設計的。藥歷、處方箋、檢驗報告的格式不同，下載前請自己再看一遍；院內有規定的，以院內規定為準。') + '''
     </div>
   </div>'''))
@@ -1067,6 +1068,20 @@ A(f'''<section class="slide cover" data-title="謝謝聆聽">
   </div>
   <p class="muted" style="font-size:13px;position:relative">設計｜愛迪樂 鍾孟修 職能治療師　簡報內的藥學例子為教學示意，臨床應用請依仿單與院內規範</p>
 </section>''')
+
+# ── Chrome 問 Gemini：示範資料直接點開 ──
+for k, sl in enumerate(slides):
+    if 'data-title="實作② Chrome 問問 Gemini"' in sl:
+        row = ('<div class="links" style="display:flex;gap:10px;flex-wrap:wrap">'
+               + lk('① WHO ICOPE 手冊（網頁＋PDF）', 'https://www.who.int/publications/b/71300')
+               + lk('② Lancet 失智症影片（英文 15 分）', 'https://www.youtube.com/watch?v=pv9oK2RTH6c')
+               + lk('③ 藥師交付藥品（中文 35 秒）', 'https://www.youtube.com/watch?v=cv7Bvy1AblY')
+               + '</div>')
+        i = sl.rindex('    </div>\n  </div>\n</section>')
+        slides[k] = sl[:i] + '      ' + row + '\n' + sl[i:]
+        break
+else:
+    sys.exit('找不到 Chrome 問問 Gemini')
 
 # ── 操作步驟頁：標「課後自學」──
 SELF = 0

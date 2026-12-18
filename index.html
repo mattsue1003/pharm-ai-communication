@@ -475,14 +475,15 @@ td.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular
   <h2>練習：把一份資料去識別化，再交給 AI</h2>
   <div class="cols" style="--n:2;grid-template-columns:minmax(0,6fr) minmax(0,5fr)">
     <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
-      <div class="box rule row" style="--c:var(--sky)"><i>1</i><div><h3>打開網頁，按「用範例試試看」</h3><p>掃右邊的 QR 或點連結。先用內建範例，不要拿真實病人資料練習。</p></div></div>
-      <div class="box rule row" style="--c:var(--blue)"><i>2</i><div><h3>看顏色標記</h3><p>系統會標出姓名、電話、地址、證號、生日、日期、機構名稱，並顯示會換成什麼。</p></div></div>
-      <div class="box rule row" style="--c:var(--amber)"><i>3</i><div><h3>回答黃色問答卡片</h3><p>不確定是不是人名的字，它會問你「是／不是」。漏掉的字，用滑鼠選取就能加入。</p></div></div>
-      <div class="box rule row" style="--c:var(--green)"><i>4</i><div><h3>看過一遍，下載或複製</h3><p>勾選已檢查後下載。這份去識別後的內容，才貼給 Gemini 或 ChatGPT 討論。</p></div></div>
+      <div class="box rule row" style="--c:var(--sky)"><i>1</i><div><h3>下載一個練習檔，拖進工作台</h3><p>右邊四種檔案任選一個，或複製下面那段文字貼上。都是虛構資料。</p></div></div>
+      <div class="box rule row" style="--c:var(--blue)"><i>2</i><div><h3>看顏色標記</h3><p>姓名、證號、電話、地址、日期都會標色，並顯示會換成什麼。</p></div></div>
+      <div class="box rule row" style="--c:var(--amber)"><i>3</i><div><h3>回答黃色問答卡片</h3><p>不確定的字它會問你；漏掉的字，用滑鼠選取就能加入。</p></div></div>
+      <div class="box rule row" style="--c:var(--green)"><i>4</i><div><h3>看過一遍，下載或複製</h3><p>下載後才貼給 Gemini 或 ChatGPT。資料全程在你的瀏覽器處理，不會上傳。</p></div></div>
+      <div class="prompt"><div class="lab">練習文字・直接貼進工作台<button class="copy">複製</button></div>個案王美玉，女，86 歲，身分證 B223456781，病歷號 0031207，電話 0933-222-118，住臺中市清水區中山路 12 號 3 樓。2026/12/10 新開 fluconazole，與 warfarin 有交互作用，已照會黃建宏醫師。家屬：兒子王志強 0988-456-123。</div>
     </div>
     <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
       <a class="tl big" style="--c:var(--sky)" href="https://mattsue1003.github.io/ltc-deid-workbench/" target="_blank" rel="noopener"><img src="img/qr/ltc-deid-workbench.svg" alt="長照資料去識別化 QR code"><span><b>長照資料去識別化</b><small>mattsue1003.github.io/ltc-deid-workbench<br>Word、Excel、PDF、掃描檔、照片、貼上文字都可以。</small><em>開啟工具 ↗</em></span></a>
-      <div class="note" style="--c:var(--lime)"><b>資料不會離開電腦</b><span>所有處理都在你的瀏覽器裡完成，沒有伺服器、沒有 AI。網頁裡有「連線測試」按鈕，可以自己驗證。</span></div>
+      <div class="box" style="--c:var(--sky)"><h3>練習檔（虛構資料，點了就下載）</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><a class="pill" href="deid-practice/用藥諮詢紀錄單.jpg" target="_blank" rel="noopener">照片：用藥諮詢紀錄單.jpg ↗</a><a class="pill" href="deid-practice/用藥整合門診名單.xlsx" target="_blank" rel="noopener">Excel：整合門診名單.xlsx ↗</a><a class="pill" href="deid-practice/疑義處方照會單.pdf" target="_blank" rel="noopener">PDF：疑義處方照會單.pdf ↗</a><a class="pill" href="deid-practice/藥事照護紀錄.docx" target="_blank" rel="noopener">Word：藥事照護紀錄.docx ↗</a></div></div>
       <div class="note" style="--c:var(--mag)"><b>自動偵測一定會漏</b><span>這個工具原本是為長照個案資料設計的。藥歷、處方箋、檢驗報告的格式不同，下載前請自己再看一遍；院內有規定的，以院內規定為準。</span></div>
     </div>
   </div>
@@ -586,6 +587,7 @@ td.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular
 2. 出 3 題單選題（四個選項），附答案、解析與出處頁碼
 3. 列出這份資料裡最容易被誤解的 2 個地方
 資料沒有提到的，請寫「資料未提及」。</div>
+      <div class="links" style="display:flex;gap:10px;flex-wrap:wrap"><a class="pill" href="https://www.who.int/publications/b/71300" target="_blank" rel="noopener">① WHO ICOPE 手冊（網頁＋PDF） ↗</a><a class="pill" href="https://www.youtube.com/watch?v=pv9oK2RTH6c" target="_blank" rel="noopener">② Lancet 失智症影片（英文 15 分） ↗</a><a class="pill" href="https://www.youtube.com/watch?v=cv7Bvy1AblY" target="_blank" rel="noopener">③ 藥師交付藥品（中文 35 秒） ↗</a></div>
     </div>
   </div>
 </section>
