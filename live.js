@@ -15,7 +15,7 @@
   function playUrl(){const u=new URL('play.html',location.href);u.search='?r='+L.room;u.hash='';return u.href}
   function stateOf(W){
     if(!W||W.phase==='lobby')return{phase:'lobby'};
-    const S=SETS[W.set],q=S.qs[W.qi],st={qid:W.qid,set:W.set,qi:W.qi,total:S.qs.length,phase:W.phase,q:{t:q.t,o:q.o,limit:q.limit||0,poll:q.ok==null}};
+    const S=SETS[W.set],q=S.qs[W.qi],st={qid:W.qid,set:W.set,qi:W.qi,total:S.qs.length,phase:W.phase,q:{t:q.t,o:q.o||[],limit:q.limit||0,poll:q.ok==null,multi:!!q.multi,text:!!q.text}};
     if(W.phase==='q')st.left=W.left;
     if(W.phase==='reveal'){st.ok=q.ok;st.exp=q.exp||''}
     if((W.phase==='reveal'||W.phase==='end')&&!S.poll){const r=rank();st.top=r.slice(0,5).map(x=>({n:x.name,s:x.score}));st.rk={};r.forEach((x,i)=>st.rk[x.id]=i+1)}
@@ -26,8 +26,12 @@
   function onMsg(topic,raw){let m;try{m=JSON.parse(raw)}catch(e){return}
     const k=topic.split('/').pop();if(!m||!m.id)return;const name=String(m.name||'').slice(0,12)||'匿名';
     if(k==='join'){const isNew=!L.players.has(m.id);L.players.set(m.id,name);if(isNew)widgets.forEach(W=>{if(W.phase==='lobby')lobby(W);else count(W)})}
-    if(k==='ans'){L.players.set(m.id,name);const W=L.cur;if(!W||W.phase!=='q'||m.qid!==W.qid||W.answers.has(m.id))return;
-      const q=SETS[W.set].qs[W.qi];if(!(m.a>=0&&m.a<q.o.length))return;W.answers.set(m.id,{a:m.a,ms:+m.ms||0,name});count(W)}
+    if(k==='ans'){L.players.set(m.id,name);const W=L.cur;if(!W||W.phase!=='q'||m.qid!==W.qid)return;
+      const q=SETS[W.set].qs[W.qi];
+      if(q.text){const t=String(m.txt||'').replace(/\s+/g,' ').trim().slice(0,60);if(!t)return;const mk=m.id+':'+(m.mid||t);if(W.seen.has(mk))return;W.seen.add(mk);const n=W.tcount.get(m.id)||0;if(n>=3)return;W.tcount.set(m.id,n+1);W.notes.push({t,name});W.answers.set(m.id,{a:[],name});wall(W);count(W);return}
+      if(W.answers.has(m.id))return;
+      if(q.multi){const arr=[...new Set((Array.isArray(m.a)?m.a:[m.a]).filter(x=>Number.isInteger(x)&&x>=0&&x<q.o.length))];if(!arr.length)return;W.answers.set(m.id,{a:arr,ms:0,name});count(W);return}
+      if(!(m.a>=0&&m.a<q.o.length))return;W.answers.set(m.id,{a:m.a,ms:+m.ms||0,name});count(W)}
   }
   async function open(W){
     W.el.innerHTML='<p class="live-msg">連線中…</p>';
@@ -43,8 +47,12 @@
   function dot(W){const d=W.el.querySelector('.live-dot');if(d){d.classList.toggle('ok',up());d.title=up()?'已連線':'連線中斷，重連中'}}
   function count(W){const c=W.el.querySelector('[data-cnt]');if(c)c.textContent=W.answers.size;const n=W.el.querySelector('[data-n]');if(n)n.textContent=L.players.size;
     if(W.phase==='q'&&SETS[W.set].poll)bars(W)}
-  function tally(W){const q=SETS[W.set].qs[W.qi],c=q.o.map((_,i)=>W.manual[i]||0);W.answers.forEach(a=>c[a.a]++);return c}
-  function bars(W){const c=tally(W),max=Math.max(1,...c);W.el.querySelectorAll('.live-opt').forEach((b,i)=>{b.querySelector('u').textContent=c[i];b.style.setProperty('--w',(c[i]/max*100)+'%')})}
+  function tally(W){const q=SETS[W.set].qs[W.qi],c=(q.o||[]).map((_,i)=>W.manual[i]||0);W.answers.forEach(a=>(Array.isArray(a.a)?a.a:[a.a]).forEach(i=>{if(c[i]!=null)c[i]++}));return c}
+  function wall(W){const el=W.el.querySelector('.live-wall');if(!el)return;
+    el.innerHTML=W.notes.map((n,i)=>'<button class="live-note" data-i="'+i+'" style="--c:var(--'+COL[i%5]+')"><span>'+esc(n.t)+'</span><small>'+esc(n.name)+'</small></button>').reverse().join('')||'<p class="live-msg">等待第一則留言…</p>';
+    el.querySelectorAll('.live-note').forEach(b=>b.addEventListener('click',()=>{W.notes.splice(+b.dataset.i,1);wall(W);const c=W.el.querySelector('[data-notes]');if(c)c.textContent=W.notes.length}));
+    const c=W.el.querySelector('[data-notes]');if(c)c.textContent=W.notes.length}
+  function bars(W){if(SETS[W.set].qs[W.qi].text)return;const c=tally(W),max=Math.max(1,...c);W.el.querySelectorAll('.live-opt').forEach((b,i)=>{b.querySelector('u').textContent=c[i];b.style.setProperty('--w',(c[i]/max*100)+'%')})}
 
   function lobby(W){
     W.phase='lobby';const S=SETS[W.set];
@@ -54,17 +62,17 @@
     W.el.innerHTML='<div class="live-lobby"><div class="live-qr">'+q.createSvgTag({cellSize:8,margin:2,scalable:true})+'<span>房號 <b>'+L.room+'</b></span></div>'+
       '<div class="live-side"><div class="live-steps"><p><em>1</em>手機相機掃左邊的 QR code</p><p><em>2</em>輸入暱稱，按「加入」</p><p><em>3</em>看到「等待開始」就準備好了</p></div>'+
       '<div class="live-join"><span class="live-dot'+(up()?' ok':'')+'"></span><b data-n>'+L.players.size+'</b><span>人已加入</span><div class="live-names">'+names+'</div></div>'+
-      '<div class="live-row"><button class="live-btn" data-a="start">'+(S.poll?'開始投票':'開始第 1 題')+'</button><a class="pill" href="'+playUrl()+'" target="_blank" rel="noopener">開啟作答頁 ↗</a></div></div></div>';
+      '<div class="live-row"><button class="live-btn" data-a="start">'+(S.poll?(S.qs.length>1?'開始調查':'開始投票'):'開始第 1 題')+'</button><a class="pill" href="'+playUrl()+'" target="_blank" rel="noopener">開啟作答頁 ↗</a></div></div></div>';
     bind(W);
   }
   function ask(W,qi){
     widgets.forEach(X=>{if(X!==W&&X.timer){clearInterval(X.timer);X.timer=null}});
-    L.cur=W;W.qi=qi;W.qid=++L.askN;W.phase='q';W.answers=new Map();W.manual=[];const S=SETS[W.set],q=S.qs[qi];W.left=q.limit||0;
-    const opts=q.o.map((t,i)=>'<button class="live-opt" style="--c:var(--'+COL[i]+')" data-o="'+i+'"><em>'+MARK[i]+'</em><span>'+esc(t)+'</span><u></u></button>').join('');
-    W.el.innerHTML='<div class="live-q'+(S.poll?' lp':'')+'"><div class="live-main"><p class="live-no">'+(S.poll?'即時投票':'第 '+(qi+1)+'／'+S.qs.length+' 題')+'</p><p class="live-t">'+esc(q.t)+'</p><div class="live-opts n'+q.o.length+'">'+opts+'</div><p class="live-exp" hidden></p></div>'+
+    L.cur=W;W.qi=qi;W.qid=++L.askN;W.phase='q';W.answers=new Map();W.manual=[];W.notes=[];W.tcount=new Map();W.seen=new Set();const S=SETS[W.set],q=S.qs[qi];W.left=q.limit||0;
+    const opts=(q.o||[]).map((t,i)=>'<button class="live-opt" style="--c:var(--'+COL[i]+')" data-o="'+i+'"><em>'+MARK[i]+'</em><span>'+esc(t)+'</span><u></u></button>').join('');
+    W.el.innerHTML='<div class="live-q'+(S.poll?' lp':'')+(S.qs.length>1?' mq':'')+'"><div class="live-main"><p class="live-no">'+(S.poll?'即時調查'+(S.qs.length>1?'　'+(qi+1)+'／'+S.qs.length:'')+(q.multi?'　可複選':'')+(q.text?'　手機打一句話':''):'第 '+(qi+1)+'／'+S.qs.length+' 題')+'</p><p class="live-t">'+esc(q.t)+'</p>'+(q.text?'<div class="live-wall"></div>':'<div class="live-opts n'+q.o.length+'">'+opts+'</div>')+'<p class="live-exp" hidden></p></div>'+
       '<div class="live-panel">'+(q.limit?'<div class="live-clock"><b data-left>'+W.left+'</b><span>秒</span></div>':'')+'<div class="live-stat"><span class="live-dot'+(up()?' ok':'')+'"></span><b data-cnt>0</b><span>／<i data-n>'+L.players.size+'</i> 人已作答</span></div>'+
-      '<div class="live-mini"></div><button class="live-btn" data-a="reveal">'+(S.poll?'結束投票':'公布答案')+'</button><p class="live-tip">'+(S.poll?'沒掃 QR 的人可以在聊天室打數字，講師點選項幫忙加 1 票。':'房號 '+L.room)+'</p></div></div>';
-    miniQr(W);bind(W);if(S.poll)bars(W);pub();
+      '<div class="live-mini"></div><button class="live-btn" data-a="reveal">'+(q.text?'結束收件':S.poll?'結束投票':'公布答案')+'</button><p class="live-tip">'+(q.text?'每人最多 3 則、每則 60 字。點一下留言可以從牆上拿掉。':S.poll?'沒掃 QR 的人可以在聊天室打數字，講師點選項幫忙加 1 票。':'房號 '+L.room)+'</p></div></div>';
+    miniQr(W);bind(W);if(q.text)wall(W);else if(S.poll)bars(W);pub();
     if(q.limit)W.timer=setInterval(()=>{W.left--;const b=W.el.querySelector('[data-left]');if(b)b.textContent=Math.max(0,W.left);if(W.left<=0){clearInterval(W.timer);W.timer=null;setTimeout(()=>{if(W.phase==='q')reveal(W)},900)}},1000);
   }
   function miniQr(W){const m=W.el.querySelector('.live-mini');if(!m)return;const q=qrcode(0,'M');q.addData(playUrl());q.make();m.innerHTML=q.createSvgTag({cellSize:4,margin:1,scalable:true})}
@@ -78,9 +86,9 @@
     const e=W.el.querySelector('.live-exp');if(q.exp){e.textContent=q.exp;e.hidden=false}
     const last=W.qi>=S.qs.length-1,p=W.el.querySelector('.live-panel');
     const top=S.poll?'':'<ol class="live-top">'+(rank().slice(0,5).map(x=>'<li><span>'+esc(x.name)+'</span><b>'+x.score+'</b></li>').join('')||'<li class="none">還沒有人得分</li>')+'</ol>';
-    p.innerHTML=(S.poll?'<div class="live-stat"><b>'+tally(W).reduce((a,b)=>a+b,0)+'</b><span>票</span></div>':'<p class="live-no">目前前五名</p>')+top+
-      (S.poll?'<button class="live-btn" data-a="again">重新投票</button>':'<button class="live-btn" data-a="'+(last?'end':'next')+'">'+(last?'看總排名':'下一題')+'</button>')+'<p class="live-tip">答對 '+(q.ok!=null?[...W.answers.values()].filter(a=>a.a===q.ok).length+'／'+W.answers.size+' 人':'')+'</p>';
-    if(S.poll)p.querySelector('.live-tip').textContent='點選項可以手動加 1 票（右鍵減 1）。';
+    p.innerHTML=(S.poll?(q.text?'<div class="live-stat"><b data-notes>'+W.notes.length+'</b><span>則留言</span></div>':'<div class="live-stat"><b>'+(q.multi?W.answers.size:tally(W).reduce((a,b)=>a+b,0))+'</b><span>'+(q.multi?'人作答':'票')+'</span></div>'):'<p class="live-no">目前前五名</p>')+top+
+      (S.poll?(last?'<button class="live-btn" data-a="again">'+(S.qs.length>1?'從第 1 題重來':'重新投票')+'</button>':'<button class="live-btn" data-a="next">下一題</button>'):'<button class="live-btn" data-a="'+(last?'end':'next')+'">'+(last?'看總排名':'下一題')+'</button>')+'<p class="live-tip">答對 '+(q.ok!=null?[...W.answers.values()].filter(a=>a.a===q.ok).length+'／'+W.answers.size+' 人':'')+'</p>';
+    if(S.poll)p.querySelector('.live-tip').textContent=q.text?'點一下留言可以從牆上拿掉。':'點選項可以手動加 1 票（右鍵減 1）。';
     bind(W);pub();
   }
   function end(W){W.phase='end';const r=rank(),medal=['1','2','3','4','5'];

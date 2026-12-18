@@ -34,6 +34,8 @@ input{width:100%;border:1.5px solid var(--ink);border-radius:12px;padding:14px 1
 .res.ok{background:var(--green)}.res.no{background:var(--mag)}.res.wait{background:var(--ink)}.res.poll{background:var(--blue)}
 .res b{font-size:30px;line-height:1.3}
 .score{display:flex;justify-content:space-between;align-items:baseline;font-weight:900}.score b{font-family:Montserrat,sans-serif;font-size:34px}
+.opts.multi button{opacity:.72}.opts.multi button.sel{opacity:1;outline:4px solid var(--ink);outline-offset:2px}.opts.multi button.sel span:first-child::after{content:' ✓'}
+textarea{width:100%;border:1.5px solid var(--ink);border-radius:12px;padding:14px 16px;font:inherit;font-size:21px;font-weight:700;background:#fff;min-height:130px;resize:none}
 .err{color:var(--mag);font-weight:700;font-size:15px}
 </style></head><body>
 <header><span class="mark"><i></i><i></i><i></i><i></i></span><b>TEACH × AI × TALK</b><span><i class="dot" id="dot"></i><em id="who" style="font-style:normal"></em></span></header>
@@ -89,7 +91,15 @@ input{width:100%;border:1.5px solid var(--ink);border-radius:12px;padding:14px 1
     if(st.phase==='end')return ended();
     const q=st.q,mine=me.ans[key];
     if(st.phase==='q'){
+      if(q.text){const n=(mine&&mine.n)||0;if(mine&&!mine.more)return sentTxt(n);
+        app.innerHTML='<p class="no">留言牆'+(st.total>1?'　'+(st.qi+1)+'／'+st.total:'')+'</p><p class="q">'+esc(q.t)+'</p><textarea id="tx" maxlength="60" placeholder="一句話就好，最多 60 個字"></textarea><p class="muted">留言會連同暱稱顯示在大螢幕上，請不要寫姓名、病人或單位內部資料。</p><button class="go" id="tg">送出</button>';
+        document.getElementById('tg').onclick=()=>{const txt=document.getElementById('tx').value.replace(/\s+/g,' ').trim();if(!txt)return;me.ans[key]={n:n+1};save();send('ans',{id:me.id,name:me.name,qid:st.qid,txt,mid:n+1});sentTxt(n+1)};return}
       if(mine)return sent(q,mine);
+      if(q.multi){const pick=new Set();
+        app.innerHTML='<p class="no">即時調查'+(st.total>1?'　'+(st.qi+1)+'／'+st.total:'')+'　可複選</p><p class="q">'+esc(q.t)+'</p><div class="opts multi">'+q.o.map((t,i)=>'<button style="--c:var(--'+COL[i]+')" class="'+(i===2?'dk':'')+'" data-o="'+i+'"><span>'+MARK[i]+'</span><span>'+esc(t)+'</span></button>').join('')+'</div><button class="go" id="mg" disabled>送出</button>';
+        const mg=document.getElementById('mg');
+        app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const i=+b.dataset.o;if(pick.has(i))pick.delete(i);else pick.add(i);b.classList.toggle('sel',pick.has(i));mg.disabled=!pick.size});
+        mg.onclick=()=>{const a=[...pick].sort();me.ans[key]={a,ms:0};save();send('ans',{id:me.id,name:me.name,qid:st.qid,a});sent(q,me.ans[key])};return}
       t0=Date.now()-(q.limit?(q.limit-st.left)*1000:0);
       app.innerHTML='<p class="no">'+(q.poll?'即時投票':'第 '+(st.qi+1)+'／'+st.total+' 題')+'</p><p class="q">'+esc(q.t)+'</p>'+(q.limit?'<div class="bar"><i id="bar"></i></div>':'')+
         '<div class="opts">'+q.o.map((t,i)=>'<button style="--c:var(--'+COL[i]+')" class="'+(i===2?'dk':'')+'" data-o="'+i+'"><span>'+MARK[i]+'</span><span>'+esc(t)+'</span></button>').join('')+'</div>';
@@ -98,14 +108,17 @@ input{width:100%;border:1.5px solid var(--ink);border-radius:12px;padding:14px 1
       return;
     }
     if(st.phase==='reveal'){
-      if(q.poll){app.innerHTML='<div class="res poll"><b>謝謝你的回答</b><span>'+(mine?'你選的是：'+esc(q.o[mine.a]):'這一題你沒有作答')+'</span></div><p class="muted">結果請看大螢幕。</p>';return}
+      if(q.poll){app.innerHTML='<div class="res poll"><b>謝謝你的回答</b><span>'+(q.text?(mine?'留言已經在大螢幕上':'這一題你沒有留言'):mine?'你選的是：'+esc(pickTxt(q,mine)):'這一題你沒有作答')+'</span></div><p class="muted">結果請看大螢幕。</p>';return}
       let pts=0;if(mine){if(mine.pts==null){const lim=(q.limit||20)*1000;mine.pts=mine.a===st.ok?500+Math.round(500*(1-Math.min(mine.ms,lim)/lim)):0;me.score+=mine.pts;save()}pts=mine.pts}
       const ok=mine&&mine.a===st.ok,rk=st.rk&&st.rk[me.id];
       app.innerHTML='<div class="res '+(ok?'ok':'no')+'"><b>'+(ok?'答對了！＋'+pts+' 分':mine?'答錯了':'來不及作答')+'</b><span>正確答案：'+esc(q.o[st.ok])+'</span></div>'+
         (st.exp?'<div class="card"><p>'+esc(st.exp)+'</p></div>':'')+'<div class="card"><div class="score"><span>目前總分</span><b>'+me.score+'</b></div>'+(rk?'<p class="muted">第 '+rk+' 名／共 '+Object.keys(st.rk).length+' 人</p>':'')+'</div>';
     }
   }
-  function sent(q,mine){app.innerHTML='<div class="res wait"><b>已送出</b><span>你選的是：'+esc(q.o[mine.a])+'</span></div><p class="muted">'+(q.poll?'結果請看大螢幕。':'等待公布答案…')+'</p>'}
+  const pickTxt=(q,mine)=>(Array.isArray(mine.a)?mine.a:[mine.a]).map(i=>q.o[i]).join('、');
+  function sentTxt(n){const key='q'+st.qid;app.innerHTML='<div class="res wait"><b>已送出</b><span>留言會出現在大螢幕的留言牆上。</span></div>'+(n<3?'<button class="go" id="more" style="background:#fff;color:var(--ink);border:1.5px solid var(--ink)">再寫一則</button>':'<p class="muted">已經寫了 3 則，謝謝你。</p>');
+    const b=document.getElementById('more');if(b)b.onclick=()=>{me.ans[key].more=1;render();me.ans[key].more=0}}
+  function sent(q,mine){app.innerHTML='<div class="res wait"><b>已送出</b><span>你選的是：'+esc(pickTxt(q,mine))+'</span></div><p class="muted">'+(q.poll?'結果請看大螢幕。':'等待公布答案…')+'</p>'}
   function ended(){const rk=st.rk&&st.rk[me.id];app.innerHTML='<div class="res wait"><b>挑戰結束</b><span>謝謝參加！</span></div><div class="card"><div class="score"><span>你的總分</span><b>'+me.score+'</b></div>'+(rk?'<p class="big">第 '+rk+' 名</p><p class="muted">共 '+Object.keys(st.rk).length+' 人得分</p>':'')+'</div><p class="muted">這一頁不用關，等一下還會用到。</p>'}
   const old=room.length===4?ls.get('othplay-'+room):null;
   if(old&&old.id&&old.name){me=old;connect()}else joinForm();

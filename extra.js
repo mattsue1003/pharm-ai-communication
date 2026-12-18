@@ -67,7 +67,7 @@
     return false}
   function over(s,ex){
     if(s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1)return true;
-    for(const e of s.querySelectorAll('*')){if(ex.has(e))continue;if(bad(e))return true}
+    for(const e of s.querySelectorAll('*')){if(ex.has(e)||e.closest('.live-wall'))continue;if(bad(e))return true}
     return false}
   function fit(s){
     if(document.body.classList.contains('scroll')||!s.offsetParent)return;

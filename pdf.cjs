@@ -13,7 +13,7 @@ const puppeteer = require('/Users/matt/Claude/影片/功能性訓練/node_module
     await q.close();
   }
   await p.evaluate(async (shots) => {
-    document.querySelectorAll('iframe').forEach(f => { if (shots[f.src]) { const i = new Image(); i.src = shots[f.src]; i.style.cssText = 'width:100%;height:100%;object-fit:contain;object-position:top;border:1px solid var(--line);border-radius:10px;background:#fff'; f.replaceWith(i); } });
+    document.querySelectorAll('iframe').forEach(f => { if (/youtube/.test(f.src)) { f.remove(); return; } if (shots[f.src]) { const i = new Image(); i.src = shots[f.src]; i.style.cssText = 'width:100%;height:100%;object-fit:contain;object-position:top;border:1px solid var(--line);border-radius:10px;background:#fff'; f.replaceWith(i); } });
     document.querySelectorAll('[data-sort]').forEach(g => { [...g.querySelectorAll('.pool button')].sort((x, y) => x.dataset.n - y.dataset.n).forEach(x => x.click()); });
     document.querySelectorAll('[data-match]').forEach(g => { const L = [...g.querySelectorAll('.l button')], R = [...g.querySelectorAll('.r button')]; L.forEach(l => { const r = R.find(x => x.dataset.k === l.dataset.k); if (r) r.parentNode.appendChild(r); }); L.forEach(l => { l.click(); const r = R.find(x => x.dataset.k === l.dataset.k); if (r) r.click(); }); });
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -22,10 +22,9 @@ const puppeteer = require('/Users/matt/Claude/影片/功能性訓練/node_module
     document.querySelectorAll('[data-live]').forEach(el => {
       const S = SETS[el.dataset.live];
       if (S.poll) {
-        const q = S.qs[0];
-        el.innerHTML = '<div class="pq pq-poll"><p class="pq-lab">即時投票（手機掃 QR 作答）</p><div class="pq-opts">' + q.o.map((t, i) => '<span><i>' + (i + 1) + '</i>' + esc(t) + '</span>').join('') + '</div><p class="pq-note">' + esc(S.intro) + '</p></div>';
+        el.innerHTML = '<div class="pq pq-poll' + (S.qs.length > 1 ? ' pqm' : '') + '"><p class="pq-lab">即時調查（手機掃 QR 作答）</p>' + S.qs.map((q, n) => (S.qs.length > 1 ? '<p class="pq-pt"><b>' + (n + 1) + '. ' + esc(q.t) + '</b>' + (q.multi ? '（可複選）' : '') + '</p>' : '') + (q.text ? '<p class="pq-note">手機輸入一句話，顯示在大螢幕的留言牆。</p>' : '<div class="pq-opts">' + q.o.map((t, i) => '<span><i>' + (i + 1) + '</i>' + esc(t) + '</span>').join('') + '</div>')).join('') + '<p class="pq-note">' + esc(S.intro) + '</p></div>';
       } else {
-        el.innerHTML = '<div class="pq">' + S.qs.map((q, n) => '<div class="pq-q"><b>' + (n + 1) + '. ' + esc(q.t) + '</b><p>' + q.o.map((t, i) => '<span' + (i === q.ok ? ' class="ok"' : '') + '>' + '①②③④'[i] + ' ' + esc(t) + '</span>').join('') + '</p><small>' + esc(q.exp) + '</small></div>').join('') + '</div>';
+        el.innerHTML = '<div class="pq' + (S.qs.length > 5 ? ' pq2' : '') + '">' + S.qs.map((q, n) => '<div class="pq-q"><b>' + (n + 1) + '. ' + esc(q.t) + '</b><p>' + q.o.map((t, i) => '<span' + (i === q.ok ? ' class="ok"' : '') + '>' + '①②③④'[i] + ' ' + esc(t) + '</span>').join('') + '</p><small>' + esc(q.exp) + '</small></div>').join('') + '</div>';
       }
     });
     document.querySelectorAll('[data-quiz] [data-ok]').forEach(x => x.click());
@@ -42,7 +41,7 @@ const puppeteer = require('/Users/matt/Claude/影片/功能性訓練/node_module
       .slide{display:flex!important;position:relative!important;inset:auto!important;width:calc(1280px/var(--z,1))!important;height:calc(720px/var(--z,1))!important;box-sizing:border-box;break-after:page;page-break-after:always;overflow:hidden!important;box-shadow:none!important;border-radius:0!important;opacity:1!important;transform:none!important;visibility:visible!important}
       .slide{background:var(--paper)!important}
       .copy,.tap,.pollbar,.timer button{display:none!important}
-      .pq{display:flex;flex-direction:column;gap:6px;justify-content:center}
+      .pq{display:flex;flex-direction:column;gap:6px;justify-content:center}.pq.pq2{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;align-content:center}.pq-pt{margin:4px 0 0;font-size:18px}.pq2 .pq-q{padding:4px 14px}.pq2 .pq-q b{font-size:15.5px;line-height:1.35;display:block}.pq2 .pq-q p{font-size:13.5px;gap:2px 16px;margin:2px 0}.pq2 .pq-q small{font-size:12px;line-height:1.4;display:block}.pq-poll.pqm{gap:6px!important}.pqm .pq-opts{gap:8px}.pqm .pq-opts span{padding:8px 14px;font-size:17px;border-radius:10px}.pqm .pq-opts i{width:28px;height:28px;border-radius:7px;font-size:14px}.pqm .pq-note{font-size:15px}
       .pq-q{border:1px solid var(--line);border-left:6px solid var(--mag);border-radius:10px;padding:6px 18px;background:var(--paper)}
       .pq-q b{font-size:20px}.pq-q p{margin:4px 0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:17px}
       .pq-q span.ok{font-weight:900;text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--green)}

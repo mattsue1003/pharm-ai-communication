@@ -95,6 +95,33 @@ QRS = {}
 LIVE = {}
 
 
+def stepper(title, eyebrow, c, h2, steps, prompt=None):
+    lis = ''.join(f'<li data-img="img/{im}" data-cap="{cap}"><span class="n">{i+1}</span><div><b>{t}</b><p>{p}</p></div></li>' for i, (im, cap, t, p) in enumerate(steps))
+    return f'''<section class="slide" data-title="{title}">
+  <div class="eyebrow" style="--c:var(--{c})"><span class="sq"></span>{eyebrow}</div>
+  <h2>{h2}</h2>
+  <div class="stepper" data-stepper>
+    <ol class="steps">{lis}</ol>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <figure class="shot" style="flex:1"><div class="stepbar"></div><div class="frame"><img alt=""></div><figcaption><span class="cap"></span><span class="hint">↓ 下一步</span></figcaption></figure>
+      {prompt or ''}
+    </div>
+  </div>
+</section>'''
+
+
+def video(title, eyebrow, c, h2, vid, mins, src, before_q, watch, after_q, start=0, lang='中文'):
+    w = ''.join(f'<li><i>{i+1}</i><span>{x}</span></li>' for i, x in enumerate(watch))
+    return S(title, eyebrow, c, h2, f'''  <div class="cols vidcols" style="--n:2;grid-template-columns:minmax(0,7fr) minmax(0,4fr)">
+    <figure class="vid"><div class="vframe" style="background:#0F1012 url(img/yt_{vid}.jpg) center/cover"><iframe src="https://www.youtube.com/embed/{vid}?rel=0&start={start}&cc_load_policy=1&hl=zh-TW&cc_lang_pref=zh-TW" title="{h2}" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><span>{src}</span><a class="pill" href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a></figcaption></figure>
+    <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+      <div class="box vmeta" style="--c:var(--{c})"><b>{mins}</b><span>{lang}</span></div>
+      ''' + note('amber', '看之前', before_q) + f'''
+      <div class="box" style="gap:8px"><h3 style="font-size:20px">邊看邊找</h3><ul class="keys" style="--c:var(--{c})">{w}</ul></div>
+      ''' + note('green', '看完打在聊天室', after_q) + '''
+    </div>
+  </div>''')
+
 def tl(key, name, sub, url, c='ink', btn='開啟', big=False):
     QRS[key] = url
     return (f'<a class="tl{" big" if big else ""}" style="--c:var(--{c})" href="{url}" target="_blank" rel="noopener"><img src="img/qr/{key}.svg" alt="{name} QR code">'
@@ -141,7 +168,7 @@ A(BY['講師介紹'])
 A(S('今天的地圖', '今天的地圖　09:00–11:50', 'amber', '兩堂課：先讓 AI 幫你備課，再把話說到對方心裡',
     '''  <nav class="agenda" aria-label="課程地圖">
 <div class="brk">第一堂　AI 在教學應用及互動簡報設計　09:00–10:20</div>
-<a href="#@Webex 互動約定"><span class="no" style="--c:var(--mag)">1</span><span><strong>開場：Webex 也能互動</strong><small>互動約定、掃 QR 搶答五題、投票</small></span><em>8′</em></a>
+<a href="#@Webex 互動約定"><span class="no" style="--c:var(--mag)">1</span><span><strong>開場：Webex 也能互動</strong><small>互動約定、掃 QR 搶答八題、調查四題</small></span><em>8′</em></a>
 <a href="#@AI 在教學的五個用途"><span class="no" style="--c:var(--blue)">2</span><span><strong>AI 在教學的五個用途＋安全線</strong><small>備課、出題、教材、演練、簡報；個資與藥物資訊</small></span><em>8′</em></a>
 <a href="#@語音輸入：四個入口"><span class="no" style="--c:var(--blue)">3</span><span><strong>實作：用說的、請 AI 讀資料</strong><small>語音輸入的關鍵、Chrome 問問 Gemini、NotebookLM</small></span><em>12′</em></a>
 <a href="#@出題：案例題與演練劇本"><span class="no" style="--c:var(--green)">4</span><span><strong>出題與案例</strong><small>案例題、OSCE 劇本、審題三步驟</small></span><em>4′</em></a>
@@ -180,18 +207,25 @@ A(S('Webex 互動約定', '開始前 3 分鐘', 'lime', '300 人的 Webex，一�
     </div>
   </div>'''))
 
-A(S('暖身挑戰：掃 QR 搶答', '暖身挑戰　手機掃 QR 作答，答對又快分數越高', 'mag', '暖身挑戰五題：你對 AI 有多熟？',
-    live('warm', '暖身挑戰　5 題搶答', '每題 20 秒，四選一。答對得分，越快分數越高，最後看排行榜。', [
+A(S('暖身挑戰：掃 QR 搶答', '暖身挑戰　手機掃 QR 作答，答對又快分數越高', 'mag', '暖身挑戰八題：你對 AI 有多熟？',
+    live('warm', '暖身挑戰　8 題搶答', '每題 20 秒，四選一。答對得分，越快分數越高，最後看排行榜。', [
         {'t': 'ChatGPT 是哪一年公開上線的？', 'o': ['2020 年', '2021 年', '2022 年', '2023 年'], 'ok': 2, 'limit': 20, 'exp': '2022 年 11 月底上線。到今天才四年，已經變成每天在用的工具。'},
         {'t': 'Claude 是哪一家公司做的 AI？', 'o': ['OpenAI', 'Google', 'Meta', 'Anthropic'], 'ok': 3, 'limit': 20, 'exp': 'Anthropic。ChatGPT 是 OpenAI，Gemini 與 NotebookLM 是 Google。'},
-        {'t': 'AI 把不存在的文獻、錯的劑量講得很肯定，這個現象叫什麼？', 'o': ['過度擬合', '幻覺', '偏誤', '當機'], 'ok': 1, 'limit': 20, 'exp': '幻覺（hallucination）。語氣越肯定不代表越正確，藥物資訊一定要回到仿單核對。'},
-        {'t': '想讓 AI「只根據你上傳的指引回答，每一句都標出處」，哪一個最適合？', 'o': ['ChatGPT 一般對話', 'NotebookLM', '搜尋引擎', 'Canva'], 'ok': 1, 'limit': 20, 'exp': 'NotebookLM 只用你給的來源回答，數字點下去會跳回原文。'},
-        {'t': '下面哪一個做法，最能減少 AI 亂編？', 'o': ['叫它「不要亂講」', '給它資料，要求標出處，沒有的寫「資料未提及」', '同一題多問幾次，挑最順的', '改用英文問'], 'ok': 1, 'limit': 25, 'exp': '給資料、要出處、允許它說不知道。這三件事今天的提示詞都會用到。'},
+        {'t': 'AI 的回答附了三篇參考文獻，有作者、期刊、年份和 DOI。哪一個做法才算查證過？', 'o': ['期刊名是真的，就可以引用', '再問一次「你確定嗎」，它說確定', '到 PubMed 或 doi.org 找到原文，確認內容真的支持那句話', 'DOI 格式正確，就代表文章存在'], 'ok': 2, 'limit': 25, 'exp': 'AI 會把真的期刊、真的作者拼成不存在的文章，也會引對文章卻講錯結論。要找到原文、看內容才算查證。'},
+        {'t': '把個案資料貼給 AI 之前先拿掉姓名。下面哪一組留著，還是最容易被認出是誰？', 'o': ['年齡層和性別', '病歷號和就診日期', '藥品學名和劑量', '檢驗項目和單位'], 'ok': 1, 'limit': 25, 'exp': '病歷號、日期、身分證字號、電話、地址都是識別資料。拿掉姓名不等於去識別化，第 10 頁的工作台可以練。'},
+        {'t': 'NotebookLM 做出來的簡報很漂亮，但想改一個錯字卻改不了，最主要的原因是？', 'o': ['檔案被設了密碼', '每一頁其實是一整張圖片', '電腦少了那個字型', '免費版不能編輯'], 'ok': 1, 'limit': 20, 'exp': '字和圖畫在同一張圖上。今天會教用 Canva 把字和圖分開，再改字。'},
+        {'t': '想請 AI 做一份「可以點選作答、手機也能開、之後還能請它改」的簡報，請它輸出成哪一種最適合？', 'o': ['一張張 PNG 圖片', 'PDF', '單一個 HTML 檔（網頁簡報）', 'Word 檔'], 'ok': 2, 'limit': 25, 'exp': '網頁簡報是一個 HTML 檔，能放互動、能用網址和 QR 分享，要改就請 AI 改同一個檔。你現在看的這份就是。'},
+        {'t': '想讓 AI 直接在你電腦的資料夾裡建檔、改檔，再幫你上傳到 GitHub，要用哪一種？', 'o': ['手機 App 的語音對話', '網頁版的一般對話', '桌機版代理人（Antigravity、Claude 桌面版等）', '搜尋引擎的 AI 摘要'], 'ok': 2, 'limit': 25, 'exp': '一般對話只能給你文字和檔案下載。桌機版代理人能讀寫你指定的資料夾、執行指令，所以能一路做到上傳。'},
+        {'t': '請 AI 畫簡報配圖，圖上的中文字常常寫錯或變成怪字。最省事的做法是？', 'o': ['同一句提示詞重畫到對為止', '改用英文寫提示詞', '請它圖上不要放字，字回到簡報軟體自己打', '把字寫大一點'], 'ok': 2, 'limit': 25, 'exp': '圖交給 AI，字自己打：字不會錯，之後也改得動。提示詞加一句「圖上不要放任何文字」。'},
     ])))
 
-A(S('暖身投票：你怎麼用 AI', '暖身投票　同一個 QR，手機直接選', 'mag', '你現在最常請 AI 幫忙做什麼？',
-    live('use', '即時投票', '手機已經加入的人不用重掃，按開始就會看到題目。', [
-        {'t': '你現在最常請 AI 幫忙做什麼？', 'o': ['查資料、問問題', '寫文字、改文章', '做簡報、做圖', '出題目、做教材', '還沒開始用'], 'ok': None}], poll=True)))
+A(S('暖身投票：你怎麼用 AI', '暖身調查　同一個 QR，手機直接選、直接寫', 'mag', '調查四題：你用哪些 AI、有沒有付費、想帶走什麼',
+    live('use', '即時調查　4 題', '常用的 AI、有沒有付費、最常拿來做什麼，最後一題用手機打一句話，會出現在留言牆。已經加入的人不用重掃。', [
+        {'t': '你平常會用哪些 AI？', 'o': ['ChatGPT', 'Gemini', 'Claude', 'NotebookLM', 'Copilot', '其他，或還沒開始用'], 'ok': None, 'multi': True},
+        {'t': '哪些 AI 你有付費訂閱？', 'o': ['ChatGPT', 'Gemini（Google AI）', 'Claude', '其他 AI 工具', '醫院或公司幫忙付', '都沒有付費'], 'ok': None, 'multi': True},
+        {'t': '你現在最常請 AI 幫忙做什麼？', 'o': ['查資料、問問題', '寫文字、改文章', '做簡報、做圖', '出題目、做教材', '還沒開始用'], 'ok': None},
+        {'t': '今天最想學會或帶走什麼？寫一句話。', 'ok': None, 'text': True},
+    ], poll=True)))
 
 A(S('AI 在教學的五個用途', '總覽　藥師的教學現場', 'blue', 'AI 在教學的五個用途：從備課到上台',
     '''  <div class="types7">
@@ -401,25 +435,13 @@ A(keep('教案⑥ 免費版：Gemini 建立圖像',
        prompt=('提示詞・A4 衛教圖', '幫我製作一張衛教圖片，A4 直式大小，對象是長者。主題：用藥安全。風格：溫暖繪本風。內容分 6 格：領藥先核對姓名、照藥袋上的時間吃、不自己停藥、不吃別人的藥、藥品放在陰涼乾燥處、看病記得帶藥袋。字要大、繁體中文、不要錯字。'),
        newtitle='面向① 免費版：Gemini 建立圖像'))
 
-A(S('面向② 丟簡報模板，設計同風格的圖', '面向②　簡報模板設計', 'blue', '把簡報模板丟給 AI：請它照模板的 UI 設計配套圖片',
-    '''  <div class="cols" style="--n:2;grid-template-columns:minmax(0,5fr) minmax(0,6fr)">
-    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
-      <div class="box rule row" style="--c:var(--blue)"><i>1</i><div><h3>截模板的 2–3 頁</h3><p>封面、內頁、章節頁各一張。醫院公版、學會模板、Canva 模板都可以。</p></div></div>
-      <div class="box rule row" style="--c:var(--mag)"><i>2</i><div><h3>說出模板的特徵</h3><p>主色與輔色（有色碼最好）、字體粗細、圓角或直角、圖放在左邊還是右邊。</p></div></div>
-      <div class="box rule row" style="--c:var(--amber)"><i>3</i><div><h3>指定圖的用途與比例</h3><p>封面圖 16:9、內頁配圖 1:1 或 4:3，並說「右邊留白放標題」。</p></div></div>
-      <div class="box rule row" style="--c:var(--green)"><i>4</i><div><h3>一次做一整組</h3><p>同一個對話連續做，風格才會一致。做完貼回模板，字留給 PowerPoint 打。</p></div></div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
-      ''' + P('提示詞・依模板做一組配圖', '''這三張是我的簡報模板（封面、內頁、章節頁）。請先用 3 句話描述這個模板的 UI 風格（配色、線條、留白），等我確認。
-確認後，請依同樣的風格做一組配圖，主題「高齡病人用藥安全」：
-1. 封面圖 16:9：藥師與長輩在櫃台對話，右邊三分之一留白放標題
-2. 章節圖 3 張 16:9：多重用藥、吞嚥與劑型、居家藥品整理
-3. 圖示 6 個 1:1：早、中、晚、睡前、飯前、飯後
-圖上不要放任何文字，不要出現真實藥品商標，顏色只用模板裡的顏色。''') + '''
-      ''' + note('blue', '為什麼圖上不放字', 'AI 畫的字容易錯，也改不動。字交給 PowerPoint 或 Canva 打，之後要換內容只改文字框。') + '''
-      ''' + note('mag', '模板是別人的', '只參考配色與版面。醫院標誌、別人的照片與插圖不要請 AI 重畫，直接用原檔。') + '''
-    </div>
-  </div>'''))
+A(stepper('面向② 丟簡報模板，設計同風格的圖', '面向②　簡報模板設計　跟著做一次', 'blue', '把簡報模板丟給 AI：請它照模板的 UI 設計配套圖片', [
+    ('tp01_template.jpg', '模板畫面：這裡用「網頁簡報範本庫」的清透醫療藍當例子', '截模板的 2–3 頁', '封面、內頁、章節頁各一張。醫院公版、學會模板、Canva 模板都可以。<b>Mac</b> 按 <span class="kbd">⌘</span><span class="kbd">⇧</span><span class="kbd">4</span>，<b>Windows</b> 按 <span class="kbd">Win</span><span class="kbd">⇧</span><span class="kbd">S</span>。'),
+    ('tp02_prompt.jpg', 'gemini.google.com：按「＋」上傳模板截圖，貼上提示詞', '上傳到 Gemini，貼上提示詞', '按輸入框左邊的「＋」上傳截圖，再貼上下方提示詞。說清楚用途、比例，以及「右邊留白放標題」。'),
+    ('tp03_describe.jpg', 'Gemini 先描述模板風格：配色、線條與圖形、留白', '先看它怎麼描述風格', '請它先用 3 句話說出模板的配色、線條、留白。說錯了就在這裡更正，再讓它畫圖。'),
+    ('tp04_result.jpg', '成品：白底、藍綠色系、右邊三分之一留白，圖上沒有字', '拿到同風格的配圖', '顏色跟模板一致，右邊留白可以放標題。圖上不放字：AI 畫的字容易錯也改不動，字交給 PowerPoint 或 Canva 打。'),
+    ('tp04_result.jpg', '同一個對話繼續說：「同樣風格，再做三張章節圖和六個圖示」', '同一個對話做一整組', '在同一個對話連續做，風格才會一致。別人的模板只參考配色與版面，醫院標誌、別人的照片不要請 AI 重畫。'),
+], P('提示詞・依模板做配圖（畫面中實際使用的）', '''這張是我的簡報模板封面。請先用 3 句話描述它的 UI 風格（配色、線條、留白），再依同樣風格做一張 16:9 的章節配圖，主題「高齡病人用藥安全」：藥師與長輩在櫃台對話，右邊三分之一留白放標題。圖上不要放任何文字，不要出現真實藥品商標，顏色只用模板裡的顏色。''')))
 
 A(S('面向③ 丟圖片或丟網址', '面向③　圖片與網頁應用', 'amber', '丟圖片，還是丟網址？兩種都可以，結果不一樣',
     '''  <div class="cols" style="--n:2">
@@ -444,25 +466,16 @@ A(S('素材資料庫：三個網站直接用', '面向③　網頁簡報素材�
   </div>
   ''' + note('amber', '為什麼需要', '請 AI 做簡報最難的是「說不出想要的樣子」。這三個網站把文字效果、動畫、轉場、圖案風格都做成看得到的樣本，挑好之後複製給 AI 就可以。下一頁是用法。')))
 
-A(S('素材庫怎麼用：挑好，複製給 AI', '面向③　自己練習　約 5 分鐘（今天不逐步講）', 'amber', '素材庫用法：挑進素材籃，一鍵變成給 AI 的提示詞',
-    '''  <div class="cols" style="--n:2;grid-template-columns:minmax(0,5fr) minmax(0,6fr)">
-    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
-      <div class="box rule row" style="--c:var(--ink)"><i>1</i><div><h3>逛分類，看到喜歡的就加入</h3><p>每個素材都是會動的樣本：轉場、動畫、動態字點了就播。</p></div></div>
-      <div class="box rule row" style="--c:var(--blue)"><i>2</i><div><h3>打開右上「素材籃」</h3><p>按「複製全部（給 AI）」，挑好的素材會變成一段寫好的說明。</p></div></div>
-      <div class="box rule row" style="--c:var(--amber)"><i>3</i><div><h3>貼給 AI，加上你的主題</h3><p>貼到 Gemini Canvas 或桌機版代理人，後面接右邊的提示詞。</p></div></div>
-      <div class="box rule row" style="--c:var(--green)"><i>4</i><div><h3>不想寫提示詞也可以</h3><p>按「套用到簡報工作室」，直接改字、放映、匯出 HTML。</p></div></div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
-      ''' + P('提示詞・接在素材說明後面', '''（先貼上從素材籃複製的內容）
-請用上面這些素材，做一份 8 頁的網頁型簡報：「高齡病人用藥安全」，對象是新進藥師。
-1. 字型、配色、標題效果、轉場、動畫都照上面指定的做
-2. 第 1 頁封面、中間每頁一個重點、第 7 頁放一題點選作答、最後一頁帶走清單
-3. 左右鍵換頁，上方有頁碼
-內容不寫具體劑量，我會自己核對。繁體中文。''') + '''
-      <div class="chips"><span>字型</span><span>配色方案</span><span>背景</span><span>標題文字效果</span><span>項目符號</span><span>圖片樣式</span><span>版面配置</span><span>轉場</span><span>畫面動畫</span><span>動態字</span><span>出現順序</span><span>文字方塊</span><span>形狀裝飾</span><span>圖示</span><span>圖表元件</span><span>資訊圖塊</span><span>互動元件</span><span>音效</span></div>
-      ''' + tl('slide-asset-library', '簡報素材庫', 'mattsue1003.github.io/slide-asset-library', 'https://mattsue1003.github.io/slide-asset-library/', 'amber', '開啟素材庫') + '''
-    </div>
-  </div>'''))
+A(stepper('素材庫怎麼用：挑好，複製給 AI', '面向③　素材庫　跟著做一次', 'amber', '素材庫用法：挑進素材籃，一鍵變成給 AI 的提示詞', [
+    ('al01_home.jpg', 'mattsue1003.github.io/slide-asset-library：左邊是 20 個分類', '打開簡報素材庫', '掃上一頁的 QR 或點連結。左邊選分類：字型、配色、轉場、動畫、互動元件…每個素材都是會動的樣本。'),
+    ('al02_cat.jpg', '「轉場」分類：滑鼠移上去會播放，喜歡的按「＋ 素材籃」', '看到喜歡的就加入', '滑鼠移到樣本上會播放效果。按「＋ 素材籃」，按鈕變成「已加入」，右上角的數字會加一。'),
+    ('al03_basket.jpg', '右上角「素材籃」：配色、字型、轉場、互動元件各挑了一些', '打開右上角「素材籃」', '挑 4–6 個就夠：一組配色、一個字型、一兩個轉場、一個互動元件。太多反而雜。'),
+    ('al04_copied.jpg', '按「複製全部（給 AI）」：素材說明與程式碼已在剪貼簿', '按「複製全部（給 AI）」', '它會把每個素材的名稱、用法和程式碼組成一段完整的提示詞，開頭已經寫好「請幫我製作一份網頁簡報」。'),
+    ('c01_prompt.jpg', '貼到 Gemini Canvas 或桌機版代理人（畫面是 Canvas 的輸入框）', '貼給 AI，加上你的主題', '在複製的內容後面加上下方這段，說明主題、對象、頁數。不想寫提示詞也可以按「套用到簡報工作室」直接改字。'),
+], P('提示詞・接在素材說明後面', '''請用上面這些素材，做一份 8 頁的網頁型簡報：「高齡病人用藥安全」，對象是新進藥師。
+1. 第 1 頁封面、中間每頁一個重點、第 7 頁放一題點選作答、最後一頁帶走清單
+2. 左右鍵換頁，上方有頁碼
+內容不寫具體劑量，我會自己核對。繁體中文。''')))
 
 A(keep('做 PPT：NotebookLM',
        [('做 PPT　NotebookLM 自己做', '面向④　Gemini Notebook（NotebookLM）簡報'),
@@ -493,25 +506,19 @@ A(keep('Antigravity 下載與畫面',
         ('輸入框左下（畫面是 Gemini 4 Argon），下一頁教怎麼選。', '輸入框左下（畫面是 Gemini 4 Argon）。做網頁、做簡報選強一點的模型，不要選 Flash。')]))
 A(BY['Antigravity、ChatGPT、Claude 都能當代理人嗎'])
 
-A(S('請代理人幫你上傳 GitHub', '工具　桌機版代理人：上傳', 'green', '做好的網頁簡報，請代理人直接幫你放上網',
-    '''  <div class="cols" style="--n:2;grid-template-columns:minmax(0,5fr) minmax(0,6fr)">
-    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
-      <div class="box rule row" style="--c:var(--ink)"><i>1</i><div><h3>你先做一次</h3><p>到 github.com 免費註冊帳號。登入、授權這些步驟自己按，不要把密碼打給 AI。</p></div></div>
-      <div class="box rule row" style="--c:var(--blue)"><i>2</i><div><h3>說一句話</h3><p>在代理人裡選好簡報所在的資料夾，貼上右邊的提示詞。</p></div></div>
-      <div class="box rule row" style="--c:var(--amber)"><i>3</i><div><h3>它會先問你</h3><p>儲存庫名稱、公開或私人、要執行的指令，每一步都會請你按同意。看清楚再按。</p></div></div>
-      <div class="box rule row" style="--c:var(--green)"><i>4</i><div><h3>拿到網址</h3><p>帳號.github.io/名稱。之後要改內容，說「第 5 頁改成…，改完重新上傳」。</p></div></div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
-      ''' + P('提示詞・請代理人上傳到 GitHub Pages', '''請把這個資料夾裡的網頁簡報上傳到我的 GitHub，並開啟 GitHub Pages：
+A(stepper('請代理人幫你上傳 GitHub', '工具　桌機版代理人：上傳　跟著做一次', 'green', '做好的網頁簡報，請代理人直接幫你放上網', [
+    ('cv_46_gh_new.jpg', 'github.com：免費註冊帳號，這一步自己做', '你先做一次：註冊 GitHub', '到 github.com 免費註冊。登入、授權這些步驟自己按，不要把密碼打給 AI。'),
+    ('ag01_home.jpg', 'Antigravity：左邊選簡報所在的資料夾，下方輸入框貼提示詞', '打開代理人，貼上提示詞', '選好簡報所在的資料夾，貼上下方提示詞。它會先問儲存庫名稱、公開或私人，每個指令都請你按同意，看清楚再按。'),
+    ('up01_repo.jpg', '上傳完成：GitHub 上看得到檔案（這是今天這份簡報的儲存庫）', '上傳完成，檔案在 GitHub 上', '打開 github.com/你的帳號/名稱，確認 index.html 在裡面。這份簡報就是這樣由代理人上傳的。'),
+    ('r_gh-pages.jpg', 'Settings → Pages：Branch 選 main，按 Save', '確認 Pages 已開啟', '代理人通常會幫你開。沒開的話到 Settings → Pages，Branch 選 main 再按 Save，等一兩分鐘。'),
+    ('up02_live.jpg', '網址：帳號.github.io/名稱，任何人都能打開', '拿到網址，做成 QR', '之後要改內容，說「第 5 頁改成…，改完重新上傳」。公開網址全世界看得到：病人資料、院內未公開文件不要放。'),
+], P('提示詞・請代理人上傳到 GitHub Pages', '''請把這個資料夾裡的網頁簡報上傳到我的 GitHub，並開啟 GitHub Pages：
 1. 上傳前先檢查：檔案裡有沒有病人資料、個資、帳號密碼，有的話先告訴我
 2. 儲存庫名稱用（med-slides），設為公開
 3. 首頁檔名要是 index.html
 4. 開啟 GitHub Pages（main 分支），等網址可以打開後把網址給我
-需要登入或授權的步驟請停下來，讓我自己操作。''') + '''
-      ''' + note('mag', '公開就是全世界看得到', 'GitHub Pages 的網址任何人都能開。病人資料、院內未公開的文件、別人的照片，都不要放進去。') + '''
-      ''' + note('green', '沒有桌機版也可以', '下一頁是手動上傳的六個步驟，只用瀏覽器就能完成。') + '''
-    </div>
-  </div>'''))
+需要登入或授權的步驟請停下來，讓我自己操作。''')))
+
 A(keep('上架 GitHub Pages', [('上架分享', '工具　手動上傳：只用瀏覽器'), ('例如 family-quiz', '例如 med-quiz'), ('帳號.github.io/<b>family-quiz</b>', '帳號.github.io/<b>med-quiz</b>')]))
 
 A(S('Webex 線上互動六招', '線上教學　Webex 互動', 'sky', '線上課的互動六招：從最不需要準備的開始',
@@ -657,6 +664,10 @@ A(S('演練：寫一句回示教', '演練①　聊天室寫一句　60 秒', 'g
     </div>
   </div>'''))
 
+A(video('看影片①：藥師交付藥品', '看影片學　回示教與白話　35 秒', 'green', '看一段 35 秒：這位藥師做到了哪幾把鑰匙？', 'cv7Bvy1AblY', '0:35', 'YouTube：秋湘〈藥師給藥正確態度〉', '如果是你，交付這包藥的第一句話會說什麼？', ['她有沒有先確認病人是誰、知道多少？', '哪一句是白話，哪一句還是術語？', '最後有沒有請病人自己說一次怎麼吃？'], '打一個數字：你覺得她做到了幾把鑰匙？再補一句你會多做什麼。'))
+
+A(video('看影片②：社區藥局的回示教', '看影片學　回示教 Teach-back　約 3 分鐘', 'green', '社區藥局實景：藥師怎麼請病人「說一次給我聽」', 'EtXGv-U-5D8', '3:18', 'YouTube：CDHN〈Health Literacy in Community Pharmacy – The Teach Back Method〉', '「這樣聽得懂嗎？」之外，你還聽過哪一種確認的問法？', ['藥師用哪一句話請病人說一次？', '責任放在誰身上：是「你懂了嗎」還是「我有沒有講清楚」？', '病人說錯的地方，藥師怎麼補？'], '把藥師那句回示教問句，改成你平常會說的中文，寫一句。', lang='英文對話，可開中文字幕'))
+
 A(S('鑰匙④ 同理：NURSE', '鑰匙④　同理　NURSE 五句話', 'mag', '情緒沒有被接住，後面講什麼都進不去',
     '''  <div class="nurse">
     <div style="--c:var(--mag)"><i>N</i><b>說出情緒</b><small>Naming</small><p>「等這麼久，真的會很火大。」</p></div>
@@ -712,6 +723,10 @@ A(S('對話對照：勸說與引導', '對話對照　不想吃降血壓藥的�
       <p class="why">先站到他那一邊，他才聽得進去。資訊要給，但先問他要不要聽。</p></div>
   </div>
   ''' + note('sky', '三個字提醒自己', '<b>不勸</b>：不急著糾正。<b>不嚇</b>：恐嚇只有短期效果。<b>先問</b>：「我可以分享一個資訊嗎？」得到同意再說。')))
+
+A(video('看影片③：晤談中常見的陷阱', '看影片學　動機式晤談　約 3 分鐘', 'sky', '先看錯的：這些晤談陷阱，你中了幾個？', 'BdTbntg-nyY', '2:58', 'YouTube：陳偉任醫師〈會談中常見的陷阱：晤談過程中的路障〉', '勸病人按時吃藥時，你最常用的是提醒、解釋，還是警告？', ['一問一答：誰講得多，助人者還是個案？', '掌控與專家陷阱：個案的表情和回應有什麼變化？', '哪一個陷阱最像櫃台前的自己？'], '打出你最常掉進去的一個陷阱名稱。'))
+
+A(video('看影片④：動機式晤談示範', '看影片學　動機式晤談 OARS　看前 3 分鐘', 'sky', '再看對的：開放式問句、肯定、回映，實際聽起來是這樣', 'lgs8vzQUazc', '4:48', 'YouTube：Stanford Center for Health Education〈Motivational Interviewing in Action: Role Play〉', '如果不能勸、不能嚇，你還剩下哪些話可以說？', ['她的第一個問題是開放式還是是非題？', '對方抗拒時，她是反駁還是回映？', '改變的理由是誰說出來的？'], '寫下一句你聽到、覺得可以直接拿來用的話。', lang='英文對話，可開中文字幕'))
 
 A(S('動機式晤談：四個任務與給資訊三步驟', '鑰匙⑤　引導　動機式晤談 Motivational Interviewing', 'sky', '動機式晤談：讓他說出自己想改變的理由',
     '''  <div class="cols" style="--n:2;grid-template-columns:minmax(0,6fr) minmax(0,5fr)">
@@ -820,6 +835,10 @@ A(S('對客戶：抱怨與不合理要求', '對客戶　櫃台、社區藥局�
       <p class="why">「不行」只說一次、說清楚，不用一直道歉；把力氣放在替代方案。</p></div>
   </div>
   ''' + note('amber', '對方開始罵人、威脅時', '先保護自己：拉開距離、請同事或主管到場、依單位的暴力事件流程處理並留下紀錄。服務不包含忍受辱罵。')))
+
+A(video('看影片⑤：領不到藥的長輩', '看影片學　對客戶　真實新聞　2 分鐘', 'amber', '社區藥局實況：藥換了，長輩不接受，你會怎麼說？', 'y8PdQ9lasVo', '2:01', 'YouTube：TVBS NEWS〈偏鄉長輩「認藥」拒換 社區藥局壓力山大〉', '病人說「我只要原來那一顆」，你的第一句話會是什麼？', ['長輩在意的是什麼：藥效、外觀，還是怕吃錯？', '畫面裡的藥師怎麼解釋替代藥？', '用「理解、界線、替代」三句，你會怎麼接？'], '寫一句你會對這位長輩說的白話。'))
+
+A(video('看影片⑥：被逼下跪的藥師', '看影片學　保護自己　真實新聞　2 分鐘', 'mag', '真實事件：遇到辱罵和不合理要求，界線在哪裡？', '0Eox2gsvqC4', '1:49', 'YouTube：TVBS NEWS〈給錯健保卡　婦逼藥師「磕頭道歉」〉', '為了讓事情趕快結束，你曾經答應過什麼不合理的要求？', ['衝突是從哪一句話開始升高的？', '現場有沒有第二個人可以支援？', '哪個時間點應該停止服務、通報或報警？'], '你的單位遇到這種情況的流程是什麼？打「有／沒有／不知道」。'))
 
 A(S('避免被情緒操控：設界線', '保護自己　避免被 PUA', 'mag', '避免被 PUA：先認出來，再用四句話設界線',
     '''  <div class="cols" style="--n:2;grid-template-columns:minmax(0,5fr) minmax(0,6fr)">
