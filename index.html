@@ -1,0 +1,1679 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%272%27 y=%272%27 width=%2713%27 height=%2713%27 rx=%273%27 fill=%27%23E8475F%27/%3E%3Crect x=%2717%27 y=%272%27 width=%2713%27 height=%2713%27 rx=%273%27 fill=%27%231A73E8%27/%3E%3Crect x=%272%27 y=%2717%27 width=%2713%27 height=%2713%27 rx=%273%27 fill=%27%23F5A623%27/%3E%3Crect x=%2717%27 y=%2717%27 width=%2713%27 height=%2713%27 rx=%273%27 fill=%27%2322B357%27/%3E%3C/svg%3E">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>AI 教學 × 溝通力｜臨床藥學會中區雙月會</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: 1280×720 舞台逐頁簡報（電腦）／整頁捲動（手機）；白底、粗黑字、彩色小方塊點綴（米洛風） */
+:root{
+  --bg:#EDEBE5; --paper:#FFFEFA; --ink:#1B1A18; --muted:#66625B; --line:#E4E0D6; --soft:#F3F0E8;
+  --mag:#D7306E; --blue:#1773EA; --lime:#D5F066; --amber:#FBA705; --sky:#47B2E4; --green:#06C755;
+  --on-acc:#FFFFFF; --code:#F6F3EB;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .22  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme:light;
+  --f-display:"Montserrat","Noto Sans TC",system-ui,sans-serif;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--grain),var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* ── top bar ── */
+.bar{position:fixed;top:0;left:0;right:0;z-index:30;height:56px;display:flex;align-items:center;gap:14px;
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));padding-top:env(safe-area-inset-top,0px);
+  background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--paper)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:26px;height:26px;display:grid;grid-template-columns:1fr 1fr;gap:3px;flex:none}
+.mark i{border-radius:3px}.mark i:nth-child(1){background:var(--mag)}.mark i:nth-child(2){background:var(--lime)}.mark i:nth-child(3){background:var(--blue)}.mark i:nth-child(4){background:var(--amber)}
+.brand b{font-family:var(--f-display);font-weight:900;letter-spacing:.06em;font-size:15px;white-space:nowrap}
+.brand span{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .sp{flex:1}
+.prog{font-family:var(--f-display);font-weight:800;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.pill:hover{background:var(--ink);color:var(--paper)}
+.progress{position:fixed;top:calc(56px + env(safe-area-inset-top,0px));left:0;height:3px;background:linear-gradient(90deg,var(--mag),var(--amber),var(--lime),var(--sky),var(--blue));z-index:30;transition:width .3s}
+
+/* ── stage ── */
+.viewport{position:fixed;inset:calc(59px + env(safe-area-inset-top,0px)) 0 0 0;overflow:hidden}
+.stage{width:1280px;height:720px;transform-origin:0 0;position:relative}
+.slide{position:absolute;inset:0;background:var(--grain),var(--paper);
+  padding:36px 64px 72px;overflow:auto;display:none;flex-direction:column;gap:16px}
+.slide.on{display:flex}
+.navbtn{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:25;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;font-size:18px;display:grid;place-items:center}
+.navbtn.prev{left:max(16px,env(safe-area-inset-left,0px))}.navbtn.next{left:calc(max(16px,env(safe-area-inset-left,0px)) + 54px)}
+
+/* scroll mode (phones / toggle) */
+body.scroll .viewport{position:static;display:block;overflow:visible;padding:calc(72px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 120px max(16px,env(safe-area-inset-left,0px))}
+body.scroll .stage{width:auto;height:auto;transform:none!important;display:flex;flex-direction:column;gap:22px;max-width:1180px;margin:0 auto}
+body.scroll .slide{position:relative;display:flex;overflow:visible;padding:28px clamp(16px,4vw,48px)}
+body.scroll{background:var(--grain),var(--bg)}
+body.scroll .slide{border-radius:10px;box-shadow:0 1px 2px rgba(60,50,30,.08),0 10px 28px rgba(60,50,30,.08)}
+body.scroll .navbtn{display:none}
+
+/* ── type ── */
+.eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.eyebrow .sq{width:10px;height:10px;border-radius:2px;background:var(--c,var(--mag))}
+h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:.01em}
+h2{font-size:42px;line-height:1.2;font-weight:900}
+h3{font-size:20px;font-weight:900}
+.lede{font-size:20px;color:var(--muted);margin:0;max-width:80ch}
+p{margin:0}
+.hl{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--lime) 85%,transparent) 62%)}
+.muted{color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.kbd{display:inline-block;font-family:var(--f-mono);font-size:.85em;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 7px;background:var(--paper)}
+
+/* ── cover ── */
+.cover{justify-content:center;gap:22px;overflow:hidden}
+.cover-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;position:relative}
+.cover-main{display:flex;flex-direction:column;gap:22px;min-width:0}
+.slide>:not(.confetti):first-child,.slide>.confetti+*{margin-top:auto}.slide>:last-child{margin-bottom:auto}
+.steps>li:first-child{margin-top:auto}.steps>li:last-child{margin-bottom:auto}
+.cover .confetti{position:absolute;inset:0;pointer-events:none}
+.cover .confetti i{position:absolute;border-radius:4px;opacity:.95;animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.cover .confetti i{animation:none}*{transition:none!important}}
+.cover h1{font-size:84px;line-height:1.08;font-weight:900;position:relative}
+.cover h1 .en{display:block;font-family:var(--f-display);font-size:30px;letter-spacing:.32em;font-weight:900;margin-bottom:18px}
+.cover h1 .en b{color:var(--mag)}
+.cover .meta{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:14px 48px;position:relative;border-top:1px solid var(--line);padding-top:20px;margin-top:6px}
+.cover .meta div{padding:0}
+.coverqr{position:relative;justify-self:center;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 12px;box-shadow:0 6px 20px rgba(60,50,30,.10)}
+.coverqrs{display:flex;gap:18px;justify-self:center;align-items:stretch}.coverqrs .coverqr{justify-self:auto;text-decoration:none;flex:0 0 auto;width:200px;padding:12px}.coverqr.line{border-color:var(--green);box-shadow:0 6px 20px rgba(6,199,85,.18)}.coverqr.line b{color:var(--green)}.coverqrs .coverqr b{font-size:20px;white-space:nowrap}
+.coverqr img{width:170px;height:170px}.coverqr span{word-break:break-all}
+.coverqr span{font-size:14px;color:var(--muted);line-height:1.5}.coverqr b{display:block;margin-bottom:4px;font-size:22px;color:var(--ink)}
+.cover .meta small{display:block;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.08em}
+.cover .meta strong{font-size:20px}
+
+.intro{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,2fr) minmax(0,0.78fr);gap:36px;align-items:center;flex:1;min-height:0;max-height:600px}
+.intro-photo{width:100%;aspect-ratio:1;object-fit:cover;object-position:60% 30%;border-radius:14px;border:1px solid var(--line);max-width:100%}
+.intro-bio{display:flex;flex-direction:column;gap:16px;min-width:0}
+.intro-bio h2{font-size:36px}
+.intro-cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px}
+.intro-cols h3{font-size:15px;color:var(--muted);letter-spacing:.08em;margin-bottom:8px}
+.bio{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:15.5px;line-height:1.45}
+.bio li{padding-left:16px;position:relative}.bio li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:2px;background:var(--blue)}
+.introqrs{display:flex;flex-direction:column;gap:12px;min-width:0}.introqrs .fbcard{padding:12px 10px;gap:6px}.introqrs .fbcard img{max-width:118px}.introqrs .fbcard b{font-size:16px}.introqrs .fbcard .fbbtn{font-size:13px;padding:6px 12px}.introqrs .fbcard.site{border:2px solid var(--ink)}
+.intro-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fbcard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:22px 18px;border:1px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:0 6px 20px rgba(60,50,30,.10);text-decoration:none;color:var(--ink)}
+.fbcard img{width:100%;max-width:200px;aspect-ratio:1;background:#fff}
+.fbcard b{font-size:21px;line-height:1.35}
+.fbcard span{font-size:14px;color:var(--muted)}
+.fbcard .fbbtn{background:#1877F2;color:#fff;border-radius:999px;padding:8px 16px;font-weight:900;font-size:14px}
+.fbcard:hover .fbbtn{background:#0E5FD0}
+.ai3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;flex:1;min-height:0;max-height:600px}
+.ai3 .ai{display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:28px 30px}
+.ai-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ai-h h3{font-size:36px;font-family:var(--f-display);color:var(--c)}
+.ai-h span{font-size:15px;color:var(--muted);font-family:var(--f-display)}
+.ai-best{font-size:21px;font-weight:900;line-height:1.4}
+.ai3 .bio{font-size:18.5px;gap:14px;line-height:1.5}
+.ai3 .bio li::before{background:var(--c);top:.6em}
+.ai3-today{font-size:17px;line-height:1.55;background:color-mix(in srgb,var(--c) 10%,var(--paper));border-radius:10px;padding:12px 16px}
+.ai3-today b{display:block;font-size:13px;letter-spacing:.1em;color:var(--c);margin-bottom:2px}
+.dl{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--paper)}
+.dl b{font-size:15px}
+.dl-row{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 14px}.dl-row b{margin-right:4px}
+
+.dl a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15.5px;padding:6px 4px;border-radius:8px}
+.dl a:hover{background:var(--soft)}
+.ext{font-family:var(--f-display);font-size:11px;font-weight:900;color:#fff;border-radius:5px;padding:3px 7px;min-width:46px;text-align:center}
+.ext.w{background:#2B579A}.ext.i{background:var(--mag)}.ext.x{background:#217346}
+/* balance: two-column slides fill the height and spread their items */
+.slide>.cols{flex:1;min-height:0;max-height:660px;align-items:stretch}
+.slide>.cols>div,.slide>.cols>ul{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:0}
+.slide>.cols>.box{display:flex;flex-direction:column;justify-content:center;gap:12px}
+.slide>.cols>.tbl{justify-content:center}
+.note{font-size:16px;padding:16px 20px;line-height:1.6}
+.check label{font-size:18px}
+.slide>.cols>div>.note{flex:1;align-items:center}
+.slide>.cols>.check>li{flex:1;display:flex}.slide>.cols>.check>li>label{flex:1;align-items:center}
+.slide>.cols>.check>li>label input{margin-top:0}
+/* ── generic grids ── */
+.cols{display:grid;gap:24px;grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+.box{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--paper)}
+.box.fill{background:var(--soft);border-color:transparent}
+.list{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.stats{display:flex;flex-wrap:wrap}
+.stats div{padding:4px 28px;border-left:1px solid var(--line);text-align:center}.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font-family:var(--f-display);font-weight:900;font-size:40px;line-height:1.1}
+.stats span{font-size:13px;color:var(--muted);font-weight:700}
+
+/* ── agenda ── */
+.agenda{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;counter-reset:a}
+.agenda a{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.agenda a:hover strong{color:var(--blue)}
+.agenda .no{width:30px;height:30px;border-radius:6px;display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:14px;background:var(--c);color:var(--on-acc)}
+.agenda .no.dk{color:#18181B}
+.agenda strong{font-size:17px}.agenda small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+.agenda em{font-style:normal;font-family:var(--f-display);font-weight:800;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.agenda .brk{grid-column:1/-1;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;font-weight:700}
+.agenda .brk::before,.agenda .brk::after{content:"";flex:1;border-top:1px dashed var(--line)}
+
+/* ── portfolio cards (webtech) ── */
+.works{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:16px 18px;flex:1;min-height:0;max-height:620px}
+.work{display:flex;flex-direction:column;gap:8px;min-height:0;text-decoration:none;color:var(--ink)}
+.work .ph{flex:1;min-height:90px;border-radius:8px;overflow:hidden;background:var(--soft);border:1px solid var(--line);max-width:100%}
+.work .ph img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
+.work:hover .ph img{transform:scale(1.05)}
+.work .t{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-weight:900;font-size:15px;line-height:1.35}
+.work .t::after{content:"↗";font-family:var(--f-display);border:1px solid var(--line);border-radius:6px;width:24px;height:24px;flex:none;display:grid;place-items:center;font-size:12px;color:var(--muted)}
+.work .k{font-size:12px;color:var(--muted)}
+.work .k span+span::before{content:"｜";color:var(--line);margin:0 2px}
+
+/* ── stepper ── */
+.stepper{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:minmax(0,1fr);gap:26px;flex:1;min-height:0}
+.stepper>*{min-height:0}
+.stepper .prompt{max-height:40%;overflow:auto;flex:none}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;overflow:auto;min-width:0}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer;border:1.5px solid transparent}
+.steps li .n{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:13px;color:var(--muted);background:var(--paper)}
+.steps li b{display:block;font-size:17.5px;line-height:1.4}
+.steps li p{font-size:15.5px;color:var(--muted);line-height:1.55;display:none;margin-top:4px}
+.steps li.cur{background:var(--soft);border-color:var(--ink)}
+.steps li.cur .n{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.steps li.cur p{display:block}
+.steps li .inl{display:none}
+.steps li.done .n{background:var(--lime);border-color:var(--lime);color:#18181B}
+.shot{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.shot .frame{flex:1;min-height:0;border-radius:10px;overflow:hidden;background:#0F1012;border:1px solid var(--line);display:grid;place-items:center;cursor:zoom-in;position:relative}
+.shot .frame img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain;display:block}
+body.scroll .shot .frame img{position:static;width:100%;height:auto}
+.shot figcaption{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.shot .hint{font-family:var(--f-display);font-weight:700;white-space:nowrap}
+.stepbar{display:flex;gap:4px}.stepbar i{height:4px;flex:1;border-radius:2px;background:var(--line)}.stepbar i.on{background:var(--ink)}
+
+/* ── prompt block ── */
+.prompt{position:relative;background:var(--code);border-radius:10px;padding:14px 16px 14px 16px;font-family:var(--f-body);font-size:15.5px;line-height:1.7;white-space:pre-wrap;border:1px solid var(--line);min-width:0}
+.prompt .lab{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--f-display);font-weight:800;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:6px;white-space:normal}
+.copy{border:1.5px solid var(--ink);background:var(--paper);border-radius:999px;font-size:12px;font-weight:700;padding:2px 12px;cursor:pointer;letter-spacing:0;text-transform:none;font-family:var(--f-body)}
+.copy.ok{background:var(--lime);border-color:var(--lime);color:#18181B}
+
+/* callouts */
+.note{display:flex;gap:12px;align-items:flex-start;border-radius:10px;padding:12px 16px;background:color-mix(in srgb,var(--c,var(--amber)) 14%,var(--paper));border:1px solid color-mix(in srgb,var(--c,var(--amber)) 40%,var(--paper));font-size:14.5px}
+.note b:first-child{flex:none;font-weight:900}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;color:var(--muted);font-weight:800}
+td.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.tbl{overflow-x:auto}
+
+.check{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;font-size:17px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--blue);margin-top:3px;flex:none}
+.check input:checked+span{color:var(--muted);text-decoration:line-through}
+
+/* floating CTAs (webtech) */
+.ctas{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;gap:10px}
+.cta{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 18px;font-weight:900;font-size:14px;text-decoration:none;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.cta.o{background:var(--amber);color:#18181B}.cta.g{background:var(--green);color:#fff}
+
+/* toc */
+.toc{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--bg) 96%,transparent);display:none;overflow:auto;padding:calc(76px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.toc.on{display:block}
+.toc ol{max-width:980px;margin:0 auto;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.toc a{display:flex;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--paper)}
+.toc a i{font-style:normal;font-family:var(--f-display);font-weight:900;color:var(--muted);width:26px}
+.toc a.cur{border-color:var(--ink)}
+.lightbox{position:fixed;inset:0;z-index:60;background:rgba(10,10,12,.88);display:none;place-items:center;padding:24px;cursor:zoom-out}
+.lightbox.on{display:grid}.lightbox img{max-width:100%;max-height:100%;border-radius:8px}
+
+.endqrs,.slide>.cols>.endqrs{display:flex;flex-direction:row;justify-content:flex-start;gap:16px}.endqrs .fbcard{width:210px;padding:18px 14px}.endqrs .fbcard.survey{border:2px solid var(--mag)}
+.qr{width:150px;height:150px;background:#fff;border-radius:10px;padding:6px;flex:none}
+.big-poster{height:100%;max-height:560px;border-radius:8px;border:1px solid var(--line)}
+
+@media (max-width:900px){
+  h2{font-size:28px}.cover h1{font-size:44px}.cover h1 .en{font-size:18px;letter-spacing:.2em}
+  .cols,.stepper{grid-template-columns:minmax(0,1fr)!important}
+  .works{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;max-height:none}.work .ph{flex:none;aspect-ratio:16/9}
+  .agenda{grid-template-columns:minmax(0,1fr)}
+  .shot .frame{min-height:200px}
+  .brand span,.prog{display:none}
+  .stats b{font-size:30px}.stats div{padding:4px 14px}
+  .cover .meta{gap:10px 24px}.cover .meta strong{font-size:16px}
+  .ctas .cta{padding:9px 14px;font-size:13px}
+  .cover .confetti{display:none}
+  .slide>.cols{max-height:none}.slide>.cols>div,.slide>.cols>ul{justify-content:flex-start}.slide>.cols>div>.note,.slide>.cols>.check>li{flex:none}
+  .ai3{grid-template-columns:minmax(0,1fr);max-height:none}
+  .intro{grid-template-columns:minmax(0,1fr);max-height:none}.intro-cols{grid-template-columns:minmax(0,1fr)}.intro-photo{max-width:320px}.introqrs{flex-direction:row;flex-wrap:wrap}.introqrs .fbcard{flex:1 1 140px}.intro-bio h2{font-size:26px}.fbcard{max-width:320px}
+  .cover h1{font-size:36px}
+  body.scroll .steps{overflow:visible}
+  body.scroll .steps li{cursor:default;border-color:var(--line);background:var(--paper)}
+  body.scroll .steps li p{display:block}
+  body.scroll .steps li .n{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  body.scroll .steps li .inl{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);margin-top:10px;cursor:zoom-in}
+  body.scroll .stepper .shot{display:none}
+  body.scroll .stepper>*{min-height:auto}
+  body.scroll .stepper .prompt{max-height:none}
+  .cover-grid{grid-template-columns:minmax(0,1fr);gap:24px}.endqrs{flex-wrap:wrap}.endqrs .fbcard{width:100%;max-width:280px}.coverqr{justify-self:start;padding:16px}.coverqrs{justify-self:start;flex-wrap:wrap}.coverqr img{width:150px;height:150px}
+}
+@media (max-width:520px){.works{grid-template-columns:minmax(0,1fr)}.ctas .cta.o{display:none}}
+
+/* ── 教案範例卡（截圖＋QR） ── */
+.exgrid{display:grid;grid-template-columns:repeat(var(--m,3),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:12px 14px;min-height:0;flex:1;max-height:560px}
+.ex{display:flex;flex-direction:column;gap:6px;min-height:0;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--paper);text-decoration:none;color:var(--ink);transition:border-color .2s}
+.ex:hover{border-color:var(--ink)}
+.ex .ph{flex:1;min-height:60px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.ex .ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.ex .row{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:8px;align-items:center}
+.ex b{display:block;font-size:15px;line-height:1.3}
+.ex small{display:block;font-size:12.5px;color:var(--muted);line-height:1.4}
+.ex .q{width:62px;height:62px;background:#fff;border-radius:4px}
+.slide>.cols>.exgrid{display:grid;justify-content:stretch;gap:12px 14px}.slide>.cols>.typecol{justify-content:flex-start}
+.embed{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:22px;flex:1;min-height:0;max-height:560px}
+.embed iframe{width:100%;height:100%;min-height:420px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.embed aside{display:flex;flex-direction:column;gap:12px}
+.cmp td,.cmp th{font-size:15px;padding:8px 10px}.cmp td:first-child{font-weight:900;white-space:nowrap;width:12%}
+.cmp th:nth-child(2){color:#1A73E8}.cmp th:nth-child(3){color:var(--ink)}
+.exgrid.tight .ex .ph{display:none}.exgrid.tight{grid-auto-rows:auto;align-content:start}
+.typecol{display:flex;flex-direction:column;gap:12px;min-width:0}
+.keys{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.keys li{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:16px;line-height:1.5}
+.keys li i{font-style:normal;width:24px;height:24px;border-radius:6px;background:var(--c);color:#fff;display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:12px;margin-top:2px}
+.tools{display:flex;flex-wrap:wrap;gap:6px}.tools .tag{background:color-mix(in srgb,var(--c) 14%,var(--paper))}
+.typeslide .prompt{font-size:14.5px;line-height:1.6}
+/* 四大機制 */
+.mech{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;flex:1;min-height:0;max-height:520px}
+.mech .box{display:flex;flex-direction:column;gap:8px;padding:16px;border-top:6px solid var(--c)}
+.mech h3{font-size:28px;color:var(--c)}
+.mech p{font-size:16.5px;line-height:1.55}.mech .ig{border-top:1px dashed var(--line);padding-top:8px}.mech p b{color:var(--ink)}
+.mech .say{margin-top:auto;font-size:15.5px!important;background:color-mix(in srgb,var(--c) 12%,var(--paper));border-radius:8px;padding:8px 10px;font-size:14.5px;font-weight:700}
+/* 發展 */
+.dev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;flex:1;min-height:0;max-height:540px}
+.ladder{display:flex;flex-direction:column;gap:8px}
+.ladder div{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--paper)}
+.ladder div i{font-style:normal;width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-family:var(--f-display);font-weight:900;color:#fff;background:var(--c)}
+.ladder div b{font-size:17px}.ladder div small{display:block;color:var(--muted);font-size:13.5px;line-height:1.45}
+.ladder div.mid{border:2px solid var(--ink)}
+.excol{display:flex;flex-direction:column;gap:10px;min-height:0}.slide>.cols>.excol{justify-content:flex-start}.excol>.exgrid{flex:1;min-height:0}
+.easy{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:8px}
+.easy .elab{writing-mode:vertical-rl;background:var(--c);color:#fff;font-weight:700;font-size:13px;letter-spacing:.1em;border-radius:8px;padding:8px 4px;text-align:center}
+.ez{display:grid;grid-template-columns:62px minmax(0,1fr) 50px;gap:7px;align-items:center;border:2px dashed color-mix(in srgb,var(--c) 70%,var(--paper));border-radius:10px;padding:6px;background:color-mix(in srgb,var(--c) 6%,var(--paper));text-decoration:none;color:var(--ink)}
+.ez:hover{border-style:solid}
+.ez .t{width:62px;height:46px;object-fit:cover;object-position:top;border-radius:4px;display:block}
+.ez b{display:block;font-size:13.5px;line-height:1.25}.ez small{display:block;font-size:11.5px;color:var(--muted);line-height:1.3}
+.ez .q{width:50px;height:50px;background:#fff;border-radius:3px}
+@media (max-width:900px){.easy{grid-template-columns:minmax(0,1fr)}.easy .elab{writing-mode:horizontal-tb}}
+/* 七種教案總覽 */
+.types7{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;flex:1;min-height:0;max-height:540px}
+.t7{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:12px;background:color-mix(in srgb,var(--c) 10%,var(--paper));border:1px solid color-mix(in srgb,var(--c) 35%,var(--paper));text-decoration:none;color:var(--ink)}
+.t7:hover{border-color:var(--ink)}
+.t7 i{font-style:normal;font-family:var(--f-display);font-weight:900;font-size:28px;color:var(--c);line-height:1}
+.t7 b{font-size:20px}.t7 small{font-size:14px;color:var(--muted);line-height:1.5}
+.t7 .tag{align-self:flex-start;margin-top:auto;background:var(--paper)}
+@media (max-width:900px){
+  .embed{grid-template-columns:minmax(0,1fr);max-height:none}.embed iframe{height:70vh}
+  .exgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;max-height:none}.ex .ph{flex:none;aspect-ratio:16/10}
+  .mech,.types7{grid-template-columns:minmax(0,1fr);max-height:none}.dev{grid-template-columns:minmax(0,1fr);max-height:none}
+}
+@media (max-width:520px){.exgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<header class="bar">
+  <div class="brand"><span class="mark"><i></i><i></i><i></i><i></i></span><b>TEACH × AI × TALK</b><span>AI 在教學應用及互動簡報設計・溝通技巧提升</span></div>
+  <div class="sp"></div>
+  <span class="prog" id="prog">1 / 20</span>
+  <button class="pill" id="btnToc" title="目錄 (T)">目錄</button>
+  <button class="pill" id="btnMode" title="切換逐頁／捲動">捲動閱讀</button>
+  <button class="pill" id="btnFs" title="全螢幕 (F)">全螢幕</button>
+</header>
+<div class="progress" id="bar"></div>
+
+<main class="viewport" id="vp"><div class="stage" id="stage">
+
+<section class="slide cover" data-title="封面">
+  <div class="confetti" aria-hidden="true"><i style="left:62%;top:7%;width:46px;height:46px;background:var(--blue);animation-delay:0s"></i><i style="left:76%;top:12%;width:20px;height:20px;background:var(--lime);animation-delay:-2s"></i><i style="left:92%;top:8%;width:30px;height:30px;background:var(--mag);animation-delay:-1s"></i><i style="left:58%;top:52%;width:16px;height:16px;background:var(--mag);animation-delay:-2.5s"></i><i style="left:62%;top:84%;width:56px;height:56px;background:var(--amber);animation-delay:-3s"></i><i style="left:91%;top:84%;width:34px;height:34px;background:var(--sky);animation-delay:-1.5s"></i></div>
+  <div class="cover-grid">
+  <div class="cover-main">
+  <div class="eyebrow"><span class="sq"></span>臨床藥學會中區雙月會｜大甲李綜合醫院藥劑科</div>
+  <h1><span class="en">TEACH <b>×</b> AI <b>×</b> TALK</span>AI 教學 × 溝通力</h1>
+  <p class="lede" style="font-size:24px;color:var(--ink);font-weight:900">第一堂　AI 在教學應用及互動簡報設計<br>第二堂　溝通技巧提升</p>
+  <p class="lede">用 Gemini、ChatGPT、NotebookLM 備課、出題、做互動簡報；再用聽、白話、確認、同理、引導五把鑰匙，把話說進病人、家屬與團隊心裡。</p>
+  <div class="meta">
+    <div><small>日期</small><strong>12/19（六）</strong></div>
+    <div><small>時間</small><strong>09:00–11:50　Webex</strong></div>
+    <div><small>對象</small><strong>藥師</strong></div>
+    <div><small>講師</small><strong>鍾孟修 職能治療師</strong></div>
+  </div>
+  </div>
+  <div class="coverqrs">
+  <div class="coverqr"><img src="img/qr-deck.svg" alt="掃描開啟本網頁型簡報"><span><b>帶走簡報</b>mattsue1003.github.io/pharm-ai-communication</span></div>
+  </div>
+  </div>
+</section>
+<section class="slide" data-title="講師介紹">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>講師</div>
+  <div class="intro">
+    <img class="intro-photo" src="img/speaker.jpg" alt="鍾孟修 職能治療師">
+    <div class="intro-bio">
+      <h2>大家好！我是鍾孟修 職能治療師</h2>
+      <div class="intro-cols">
+        <div>
+          <h3>協會與機構</h3>
+          <ul class="bio">
+            <li>社團法人台灣生活復能健康促進協會 理事長</li>
+            <li>愛迪樂有限公司（105/08）</li>
+            <li>愛迪樂居家職能治療所（107/01）</li>
+            <li>愛迪樂物理治療所（107/12）</li>
+            <li>愛迪樂中山聯合治療所（111/12）</li>
+            <li>愛迪樂新北長期照顧服務機構（108/01）</li>
+            <li>愛迪樂三重失智症據點（111/01）</li>
+            <li>新北市私立愛迪樂東湖國小社區長照機構（112/05）</li>
+            <li>銀光復能咖啡館 C 單位巷弄長照站（108/11）</li>
+            <li>五股日間照顧中心及身障日間照顧中心（115）</li>
+          </ul>
+        </div>
+        <div>
+          <h3>角色與專長</h3>
+          <ul class="bio">
+            <li>職能治療師／執行長</li>
+            <li>Homeseen 失智症遊戲包 共同創辦人</li>
+            <li>關懷小丑協會 監事</li>
+            <li>長庚大學職能治療系系友會 監事</li>
+            <li>銀髮體適能教練、皮拉提斯教練 ABC 級</li>
+            <li>認知桌遊活動遊戲設計</li>
+            <li>MAT 功能性評估國際認證</li>
+            <li>簡報遊戲化教學設計</li>
+          </ul>
+          <div class="intro-tags"><span class="tag">長照復能</span><span class="tag">銀髮體適能</span><span class="tag">認知及體智</span><span class="tag">遊戲化教學</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="introqrs">
+      <a class="fbcard site" href="https://mattsue1003.github.io/matt-intro/" target="_blank" rel="noopener">
+        <img src="img/qr-intro.svg" alt="鍾孟修 自我介紹網站 QR code">
+        <b>認識我<br>自我介紹網站</b>
+        <span class="fbbtn" style="background:var(--ink)">開啟網站 ↗</span>
+      </a>
+      <a class="fbcard" href="https://www.facebook.com/profile.php?id=100063748491881" target="_blank" rel="noopener">
+        <img src="img/qr-fb.svg" alt="鍾孟修Matt-職能治療師 粉絲專頁 QR code">
+        <b>加入粉絲專頁<br>看更多作品</b>
+        <span class="fbbtn">前往粉絲專頁 ↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="今天的地圖">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>今天的地圖　09:00–11:50</div>
+  <h2>兩堂課：先讓 AI 幫你備課，再把話說到對方心裡</h2>
+  <nav class="agenda" aria-label="課程地圖">
+<div class="brk">第一堂　AI 在教學應用及互動簡報設計　09:00–10:20</div>
+<a href="#s5"><span class="no" style="--c:var(--mag)">1</span><span><strong>開場：Webex 也能互動</strong><small>聊天室約定、暖身投票</small></span><em>8′</em></a>
+<a href="#s7"><span class="no" style="--c:var(--blue)">2</span><span><strong>AI 在教學的五個用途＋安全線</strong><small>備課、出題、教材、演練、簡報；個資與藥物資訊</small></span><em>8′</em></a>
+<a href="#s10"><span class="no" style="--c:var(--blue)">3</span><span><strong>實作：用說的、請 AI 讀資料</strong><small>語音輸入的關鍵、Chrome 問問 Gemini、NotebookLM</small></span><em>12′</em></a>
+<a href="#s14"><span class="no" style="--c:var(--green)">4</span><span><strong>出題與案例</strong><small>案例題、OSCE 劇本、審題三步驟</small></span><em>4′</em></a>
+<a href="#s15"><span class="no" style="--c:var(--amber)">5</span><span><strong>互動設計與網頁範例</strong><small>問玩做、四大機制、三個示範、搶答網頁</small></span><em>13′</em></a>
+<a href="#s23"><span class="no" style="--c:var(--mag)">6</span><span><strong>簡報設計四個面向</strong><small>做圖、模板、圖片與網頁、Gemini Notebook＋Canva</small></span><em>20′</em></a>
+<a href="#s32"><span class="no" style="--c:var(--ink)">7</span><span><strong>工具與上傳</strong><small>Gemini 任務、ChatGPT 工作、桌機代理人、GitHub</small></span><em>10′</em></a>
+<a href="#s39"><span class="no" style="--c:var(--sky)">8</span><span><strong>線上互動六招＋提示詞庫＋測驗</strong><small>帶回去直接用</small></span><em>5′</em></a>
+<div class="brk">休息 10 分鐘　10:20–10:30</div>
+<div class="brk">第二堂　溝通技巧提升　10:30–11:50</div>
+<a href="#s44"><span class="no" style="--c:var(--mag)">9</span><span><strong>為什麼說了，對方沒聽進去</strong><small>投票、病人記得多少、一個迷思</small></span><em>12′</em></a>
+<a href="#s47"><span class="no" style="--c:var(--blue)">10</span><span><strong>五把鑰匙</strong><small>聽、白話、確認、同理、引導，每把都有演練</small></span><em>30′</em></a>
+<a href="#s56"><span class="no" style="--c:var(--green)">11</span><span><strong>高齡、聽力不好、失智</strong><small>職能治療師的現場做法</small></span><em>8′</em></a>
+<a href="#s58"><span class="no" style="--c:var(--ink)">12</span><span><strong>跨團隊與帶教</strong><small>SBAR、CUS、一分鐘教學法</small></span><em>15′</em></a>
+<a href="#s61"><span class="no" style="--c:var(--sky)">13</span><span><strong>用 AI 練溝通</strong><small>扮演病人、當教練、改寫衛教</small></span><em>8′</em></a>
+<a href="#s64"><span class="no dk" style="--c:var(--lime)">14</span><span><strong>情境演練、測驗、帶走清單</strong><small>明天上班就能用</small></span><em>7′</em></a>
+</nav>
+</section>
+<section class="slide cover" data-title="第一堂：AI 在教學應用及互動簡報設計">
+  <div class="confetti" aria-hidden="true"><i style="left:70%;top:10%;width:40px;height:40px;background:var(--mag);animation-delay:0s"></i><i style="left:88%;top:16%;width:22px;height:22px;background:var(--amber);animation-delay:-2s"></i><i style="left:60%;top:78%;width:26px;height:26px;background:var(--sky);animation-delay:-1s"></i><i style="left:82%;top:70%;width:60px;height:60px;background:var(--blue);animation-delay:-3s"></i><i style="left:94%;top:50%;width:18px;height:18px;background:var(--lime);animation-delay:-1.5s"></i></div>
+  <div class="cover-main" style="max-width:820px;position:relative">
+  <div class="eyebrow"><span class="sq"></span>第一堂　09:00–10:20</div>
+  <h1 style="font-size:72px"><span class="en">LESSON <b>1</b></span>AI 在教學應用<br>及互動簡報設計</h1>
+  <p class="lede" style="font-size:22px">帶實習生、新進藥師、院內在職教育、病人衛教，都是教學。這一堂把備課時間省下來，把互動放進去。</p>
+  <div class="meta" style="grid-template-columns:repeat(3,minmax(0,max-content))"><div><small>你會帶走</small><strong>5 個 AI 用途</strong></div><div><small>一起玩</small><strong>3 個互動示範</strong></div><div><small>簡報設計</small><strong>4 個面向</strong></div></div>
+  </div>
+</section>
+<section class="slide" data-title="Webex 互動約定">
+  <div class="eyebrow" style="--c:var(--lime)"><span class="sq"></span>開始前 3 分鐘</div>
+  <h2>300 人的 Webex，一樣可以互動：先約好四件事</h2>
+  <div class="cols" style="--n:2">
+    <ul class="check" id="prep">
+      <li><label><input type="checkbox" id="p1"><span><b>打開聊天室</b><br><small class="muted">今天的搶答都在聊天室：看到題目，直接打數字 1、2、3。</small></span></label></li>
+      <li><label><input type="checkbox" id="p2"><span><b>手機掃封面 QR，打開這份簡報</b><br><small class="muted">講到範例時，手機可以同步點進去玩；提示詞也能直接複製。</small></span></label></li>
+      <li><label><input type="checkbox" id="p3"><span><b>電腦另開分頁：gemini.google.com、chatgpt.com</b><br><small class="muted">免費帳號就可以。聽到想試的，當場貼提示詞。</small></span></label></li>
+      <li><label><input type="checkbox" id="p4"><span><b>先在聊天室打一個數字</b><br><small class="muted">1＝AI 新手　2＝偶爾問問　3＝每天都在用</small></span></label></li>
+    </ul>
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <div class="note" style="--c:var(--blue)"><b>為什麼先約定</b><span>線上課最怕單向聽講。先讓每個人動一次手指，後面的投票和搶答才會有人回。這也是今天要教的第一個互動設計。</span></div>
+      <div class="note" style="--c:var(--amber)"><b>操作方式</b><span>按 <span class="kbd">→</span> 下一頁、<span class="kbd">↓</span> 下一個步驟、<span class="kbd">T</span> 目錄、<span class="kbd">F</span> 全螢幕。截圖點一下可以放大。</span></div>
+      <div class="note" style="--c:var(--mag)"><b>今天的原則</b><span>AI 做的是<b>草稿</b>。藥名、劑量、交互作用、衛教說法，用之前一定回到仿單與院內資料核對。</span></div>
+      <div class="note" style="--c:var(--lime)"><b>簡報可以帶走</b><span>這份簡報是一個網頁，課後一樣打得開，所有提示詞都有「複製」按鈕。</span></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="暖身投票：你怎麼用 AI">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>暖身投票　聊天室打數字，講師幫大家按</div>
+  <h2>你現在最常請 AI 幫忙做什麼？</h2>
+  <div class="poll" data-poll style="--n:5">
+    <button style="--c:var(--blue)"><span><em>1</em>查資料<br>問問題</span><b>0</b><i></i></button>
+    <button style="--c:var(--mag)"><span><em>2</em>寫文字<br>改文章</span><b>0</b><i></i></button>
+    <button style="--c:var(--amber)"><span><em>3</em>做簡報<br>做圖</span><b>0</b><i></i></button>
+    <button style="--c:var(--green)"><span><em>4</em>出題目<br>做教材</span><b>0</b><i></i></button>
+    <button style="--c:var(--sky)"><span><em>5</em>還沒<br>開始用</span><b>0</b><i></i></button>
+  </div>
+  <div class="pollbar"><span class="muted">點一下加 1 票，右鍵減 1 票</span><button class="pill" data-pollreset>歸零</button></div>
+  <div class="note" style="--c:var(--mag)"><b>這一頁就是互動簡報</b><span>沒有外掛、不用註冊：一個網頁、五個按鈕，講師看聊天室幫大家計票。等一下教你用 Gemini 做出一樣的東西。</span></div>
+</section>
+<section class="slide" data-title="AI 在教學的五個用途">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>總覽　藥師的教學現場</div>
+  <h2>AI 在教學的五個用途：從備課到上台</h2>
+  <div class="types7">
+    <a class="t7" href="#s12" style="--c:var(--blue)"><i>1</i><b>備課讀資料</b><small>指引、仿單、論文、影片，請 AI 先整理重點，附頁碼讓你核對。</small><span class="tag">Chrome 問問 Gemini・NotebookLM</span></a>
+    <a class="t7" href="#s14" style="--c:var(--green)"><i>2</i><b>出題與案例</b><small>選擇題、案例題、OSCE 劇本、標準化病人台詞。</small><span class="tag">ChatGPT・Gemini</span></a>
+    <a class="t7" href="#s62" style="--c:var(--amber)"><i>3</i><b>教材白話化</b><small>把專業內容改成病人聽得懂的版本、長者大字版。</small><span class="tag">ChatGPT・Gemini</span></a>
+    <a class="t7" href="#s61" style="--c:var(--mag)"><i>4</i><b>模擬演練</b><small>AI 扮演生氣的病人、不想吃藥的阿伯，讓學員先練一次。</small><span class="tag">ChatGPT 語音對話</span></a>
+    <a class="t7" href="#s22" style="--c:var(--sky)"><i>5</i><b>簡報與互動</b><small>搶答網頁、互動簡報、PPT，兩分鐘到十五分鐘做出來。</small><span class="tag">Gemini Canvas・任務模式</span></a>
+  </div>
+  <div class="note" style="--c:var(--amber)"><b>順序有意義</b><span>前兩項省備課時間，中間兩項提升教學品質，最後一項讓學員願意聽。今天每一項都有可以直接複製的提示詞。</span></div>
+</section>
+<section class="slide" data-title="安全線：三件事先講清楚">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>安全線　先講在前面</div>
+  <h2>用 AI 之前，藥師先守住三條線</h2>
+  <div class="cols" style="--n:3">
+    <div class="box rule" style="--c:var(--mag)"><i>1</i><h3>病人資料不進 AI</h3><p>姓名、病歷號、身分證字號、生日、電話、藥袋照片，都不貼、不上傳。要討論個案，先改成「70 多歲男性、腎功能不佳」這種描述。</p><p class="say">可以貼：去識別後的情境<br>不能貼：畫面截圖、藥歷原檔</p></div>
+    <div class="box rule" style="--c:var(--blue)"><i>2</i><h3>藥物資訊一定核對</h3><p>AI 會把劑量、交互作用、禁忌說得很肯定，但可能是錯的，也可能是國外的規格。回到仿單、院內處方集、你平常信任的藥物資料庫。</p><p class="say">請 AI 附出處與頁碼<br>沒有出處的，當作還沒查</p></div>
+    <div class="box rule" style="--c:var(--amber)"><i>3</i><h3>專業判斷是你的</h3><p>AI 幫你整理、起草、出點子。給病人的建議、給醫師的回覆、放進考卷的答案，簽名負責的是藥師。</p><p class="say">AI 是實習生<br>你是指導藥師</p></div>
+  </div>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,3fr) minmax(0,2fr);flex:none;max-height:none">
+    <div class="note" style="--c:var(--lime)"><b>院內規定優先</b><span>各醫院對生成式 AI 的使用規定不同，有的限定可用的工具或帳號。先查院內資訊安全規定，照規定走。</span></div>
+    <a class="note" style="--c:var(--sky);text-decoration:none;color:var(--ink)" href="https://mattsue1003.github.io/ltc-deid-workbench/" target="_blank" rel="noopener"><b>工具</b><span>去識別化工作台：在自己電腦上把姓名、證號、電話遮掉，資料不會傳出去。<b>開啟 ↗</b></span></a>
+  </div>
+</section>
+<section class="slide" data-title="Gemini、ChatGPT、NotebookLM 怎麼選">
+  <div class="eyebrow" style="--c:var(--ink)"><span class="sq"></span>今天會用到的工具</div>
+  <h2>三個工具各做什麼：挑對的，比較省時間</h2>
+  <div class="ai3">
+    <div class="box ai" style="--c:var(--blue)"><div class="ai-h"><h3>Gemini</h3><span>gemini.google.com</span></div>
+      <p class="ai-best">最適合：互動網頁、讀影片、做 PPT</p>
+      <ul class="bio"><li>Canvas 做搶答遊戲、互動衛教網頁</li><li>讀 YouTube，整理重點附時間碼</li><li>「任務」模式做有插圖的 PPT</li></ul>
+      <p class="ai3-today"><b>今天做</b>讀指引與影片、搶答網頁、網頁型簡報、PPT</p></div>
+    <div class="box ai" style="--c:#10A37F"><div class="ai-h"><h3>ChatGPT</h3><span>chatgpt.com</span></div>
+      <p class="ai-best">最適合：出題、改寫、語音演練、做圖</p>
+      <ul class="bio"><li>出案例題、寫演練劇本、改寫成白話</li><li>語音對話：扮演病人讓你練溝通</li><li>畫衛教圖卡、直接產出 Word 與 PPT</li></ul>
+      <p class="ai3-today"><b>今天做</b>案例題、衛教白話版、模擬病人、工作模式做 PPT</p></div>
+    <div class="box ai" style="--c:var(--ink)"><div class="ai-h"><h3>NotebookLM</h3><span>notebooklm.google.com</span></div>
+      <p class="ai-best">最適合：只根據你給的資料回答</p>
+      <ul class="bio"><li>上傳指引、仿單、院內教材 PDF</li><li>每一句回答都標出處，點了跳回原文</li><li>同一批資料變成語音摘要、測驗、簡報</li></ul>
+      <p class="ai3-today"><b>今天做</b>把一份指引變成教學重點、測驗題與簡報</p></div>
+  </div>
+  <div class="note" style="--c:var(--amber)"><b>三家都會出錯</b><span>免費帳號就能上手。差別在「資料從哪來」：Gemini、ChatGPT 會用自己學過的知識回答；NotebookLM 只用你上傳的資料，最適合有標準答案的藥學內容。</span></div>
+</section>
+<section class="slide" data-title="實作① 語音輸入">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>實作①　用說的</div>
+  <h2>備課、寫衛教稿，用講的就打完</h2>
+  <div class="stepper" data-stepper>
+    <ol class="steps">
+      <li data-img="img/t_typeless.jpg" data-cap="typeless.com：Mac、Windows、iPhone、Android 都有"><span class="n">1</span><div><b>下載 Typeless：建議裝在桌機</b><p>官網 typeless.com 下載安裝，用 Google 帳號登入。<b>桌機、筆電體驗最好</b>：任何輸入框（Gemini、ChatGPT、Canva、Word）都能直接講。手機同帳號，個人字典會同步。</p></div></li>
+      <li data-img="img/cv_10_typeless_steps.jpg" data-cap="第一次使用：登入、允許麥克風與輔助使用、測試"><span class="n">2</span><div><b>允許兩個權限</b><p>麥克風（聽你說話）＋輔助使用（把文字貼進任何輸入框）。設定裡把語言改成「繁體中文（台灣）」。</p></div></li>
+      <li data-img="img/cv_09_typeless.jpg" data-cap="和一般語音輸入的差別：自動去掉贅字、只留最後的意思"><span class="n">3</span><div><b>按一下快捷鍵開始講</b><p>Windows 按 <span class="kbd">右 Alt</span>、Mac 按 <span class="kbd">Fn</span>；講完再按一下，整理好的文字直接貼上。不能裝軟體的電腦：Windows 按 <span class="kbd">Win</span>＋<span class="kbd">H</span> 用內建聽寫。</p></div></li>
+      <li data-img="img/cv_09_typeless.jpg" data-cap="口述完，貼上下方提示詞，整理成一份教學大綱"><span class="n">4</span><div><b>教學情境：把想法講出來</b><p>查房後、衛教完，趁還記得直接口述：對象、想教的三個重點、學員常錯的地方。回座把文字貼給 AI，加上下方提示詞。病人姓名不要講進去。</p></div></li>
+    </ol>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <figure class="shot" style="flex:1"><div class="stepbar"></div><div class="frame"><img alt=""></div><figcaption><span class="cap"></span><span class="hint">↓ 下一步</span></figcaption></figure>
+      <div class="prompt"><div class="lab">提示詞・口述變教學大綱<button class="copy">複製</button></div>以下是我用語音口述的教學想法，請整理成一份 20 分鐘的教學大綱：
+1. 對象與教學目標（最多 3 個）
+2. 內容順序，每段寫幾分鐘
+3. 每段放一個互動（提問、投票或小演練）
+4. 學員常見的錯誤與提醒
+不確定的藥名、劑量、數字用【？】標出，不要加入我沒說的內容。
+口述內容：（貼上）</div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="實作① 不用安裝：ChatGPT、Gemini 的麥克風">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>實作①　用說的：不用安裝</div>
+  <h2>沒有 Typeless？ChatGPT、Gemini 的麥克風就能語音轉文字</h2>
+  <div class="stepper" data-stepper>
+    <ol class="steps">
+      <li data-img="img/v01_gpt_mic.jpg" data-cap="ChatGPT 輸入框右邊的麥克風＝「聽寫」（快捷鍵 Ctrl＋Shift＋D）"><span class="n">1</span><div><b>ChatGPT：按麥克風「聽寫」</b><p>按一下開始說，說完再按一下。文字會出現在輸入框，可以先修改再送出。最接近 Typeless 的用法。</p></div></li>
+      <li data-img="img/v02_gpt_voice.jpg" data-cap="藍色圓形按鈕＝「開始語音對話」：像講電話一樣一來一往"><span class="n">2</span><div><b>ChatGPT：藍色按鈕是「語音對話」</b><p>跟 AI 直接聊天，邊講邊釐清想法。聊完對話紀錄會留成文字，可以回頭複製。</p></div></li>
+      <li data-img="img/v03_gem_mic.jpg" data-cap="Gemini 輸入框右邊的麥克風＝「語音輸入」（快捷鍵 ⌘＋Shift＋D）"><span class="n">3</span><div><b>Gemini：按麥克風「語音輸入」</b><p>一樣按一下開始、再按一下結束。手機 Gemini App 的麥克風也一樣。</p></div></li>
+      <li data-img="img/v01_gpt_mic.jpg" data-cap="第一次使用時，瀏覽器會問能不能用麥克風：按「允許」"><span class="n">4</span><div><b>第一次用：允許麥克風</b><p>瀏覽器跳出詢問就按「允許」。電腦沒有麥克風，就用手機 App 練習。</p></div></li>
+    </ol>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <figure class="shot" style="flex:1"><div class="stepbar"></div><div class="frame"><img alt=""></div><figcaption><span class="cap"></span><span class="hint">↓ 下一步</span></figcaption></figure>
+      <div class="prompt"><div class="lab">提示詞・口述整理（貼在語音內容前面）<button class="copy">複製</button></div>以下是我用語音口述的內容，請：1. 去掉口語贅詞與重複，保留原意 2. 整理成條列 3. 不確定的專有名詞與數字用【？】標出 4. 全部使用繁體中文（台灣用語）。
+口述內容：</div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="實作② Chrome 問問 Gemini">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>實作②　Chrome 的應用</div>
+  <h2>長文件、網頁、影片，請 Chrome 的 Gemini 幫你讀</h2>
+  <div class="stepper" data-stepper>
+    <ol class="steps">
+      <li data-img="img/cv_13_who.jpg" data-cap="WHO ICOPE 第二版：who.int/publications/b/71300"><span class="n">1</span><div><b>先打開你要讀的資料</b><p>治療指引、仿單 PDF、期刊論文、YouTube 影片都可以。用 Chrome 直接開啟，AI 讀的是官方原文，回答才有根據。（截圖示範：WHO 長者照護手冊）</p></div></li>
+      <li data-img="img/cv_12_chrome_gemini.jpg" data-cap="Chrome 右上角「問問 Gemini」：讀網頁、PDF、YouTube"><span class="n">2</span><div><b>按右上角「問問 Gemini」</b><p>Chrome 更新到最新版、登入 Google 帳號後，網址列右側會出現按鈕，右邊打開側邊欄。</p></div></li>
+      <li data-img="img/cv_14_icope_pdf_side.jpg" data-cap="左邊是 PDF，右邊直接問「重點整理」"><span class="n">3</span><div><b>問「這一份」的內容</b><p>貼上下方提示詞，請它整理成教學重點與考題。回答會附頁碼，點開核對。</p></div></li>
+      <li data-img="img/cv_17_yt_gemini.jpg" data-cap="YouTube 影片也能直接問，回答附時間碼"><span class="n">4</span><div><b>YouTube 衛教影片也一樣</b><p>打開影片，問「重點整理，附時間碼」。挑出可以停格提問的片段，就是影片教學的素材。</p></div></li>
+    </ol>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <figure class="shot" style="flex:1"><div class="stepbar"></div><div class="frame"><img alt=""></div><figcaption><span class="cap"></span><span class="hint">↓ 下一步</span></figcaption></figure>
+      <div class="prompt"><div class="lab">提示詞・資料變教學重點與考題<button class="copy">複製</button></div>請只根據這份資料回答：
+1. 用 5 點整理給新進藥師的教學重點，每點標出頁碼或時間碼
+2. 出 3 題單選題（四個選項），附答案、解析與出處頁碼
+3. 列出這份資料裡最容易被誤解的 2 個地方
+資料沒有提到的，請寫「資料未提及」。</div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="NotebookLM：只根據你的資料">
+  <div class="eyebrow" style="--c:var(--ink)"><span class="sq"></span>實作②　有標準答案的內容，用 NotebookLM</div>
+  <h2>NotebookLM：把指引丟進去，回答每一句都有出處</h2>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,6fr) minmax(0,5fr)">
+    <figure class="shot" style="margin:0;height:100%"><div class="frame" style="background:var(--soft)"><img src="img/nlm01_studio.jpg" alt="NotebookLM 畫面：左邊來源、中間對話、右邊 Studio"></div><figcaption><span>左邊放來源、中間問問題、右邊 Studio 把資料變成各種教材</span></figcaption></figure>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <ul class="keys big" style="--c:var(--ink)">
+        <li><i>1</i><span><b>新增來源</b>：指引 PDF、仿單、院內教材、網頁、YouTube。只放可以公開或院內允許的資料。</span></li>
+        <li><i>2</i><span><b>直接問</b>：回答後面的數字就是出處，點一下跳回原文那一段。</span></li>
+        <li><i>3</i><span><b>Studio 變教材</b>：語音摘要、心智圖、學習卡、測驗、簡報，同一批資料一次做完。</span></li>
+        <li><i>4</i><span><b>分享給學員</b>：新進藥師自己問、自己測驗，問到的都是你選的資料。</span></li>
+      </ul>
+      <div class="prompt"><div class="lab">提示詞・貼在 NotebookLM 對話框<button class="copy">複製</button></div>請只根據來源，整理成新進藥師的學習單：
+1. 三個一定要記住的重點
+2. 兩個臨床上容易做錯的地方
+3. 五題自我檢核題（附答案與出處）</div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="出題：案例題與演練劇本">
+  <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>用途②　出題與案例</div>
+  <h2>請 AI 出題：給它情境、難度、格式，再由你審題</h2>
+  <div class="cols" style="--n:2">
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="prompt"><div class="lab">提示詞・案例選擇題<button class="copy">複製</button></div>你是臨床藥學教師。請針對（主題，例：高齡病人多重用藥），出 5 題案例式單選題，對象是（PGY 藥師）。
+每題：一段 3–4 句的虛構案例、四個選項、正確答案、每個選項對或錯的理由。
+難度：2 題記憶、2 題應用、1 題判斷。
+凡是劑量、檢驗數值、交互作用，請標註「需核對」，不要編造文獻。</div>
+      <div class="prompt"><div class="lab">提示詞・用藥指導演練劇本<button class="copy">複製</button></div>請寫一份 8 分鐘的用藥指導演練劇本，主題（吸入劑第一次使用）。
+包含：病人背景（虛構）、病人會說的 5 句話（含一個擔心、一個誤解）、評分表 6 項（每項 0–2 分）、給扮演病人的人的提醒。</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="box rule" style="--c:var(--green)"><i>1</i><h3>先對答案</h3><p>每一題自己做一次。答案與解析回到仿單、指引核對，標「需核對」的地方優先看。</p></div>
+      <div class="box rule" style="--c:var(--blue)"><i>2</i><h3>再看誘答選項</h3><p>錯的選項要「看起來合理」。太離譜的請它重出：「第 3 題的 B、D 太容易排除，換成臨床上真的會犯的錯」。</p></div>
+      <div class="box rule" style="--c:var(--amber)"><i>3</i><h3>換成院內情境</h3><p>藥品品項、劑型、流程改成自己醫院的。AI 出的常是國外商品名與規格。</p></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="互動設計：問、玩、做">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>互動簡報設計　原則</div>
+  <h2>互動不是加動畫，是讓學員每隔幾分鐘動一次</h2>
+  <div class="cols" style="--n:3">
+    <div class="box rule tall" style="--c:var(--blue)"><i>問</i><h3>讓他先猜</h3><p>講答案之前先問一題。猜對猜錯都好，猜過的人會想知道答案。</p><p class="say">工具：聊天室打數字、投票、是非題<br>時間：30 秒</p></div>
+    <div class="box rule tall" style="--c:var(--mag)"><i>玩</i><h3>把內容變成遊戲</h3><p>同一份內容，換成配對、排序、找錯、猜謎。規則越簡單越好，一句話講得完。</p><p class="say">工具：搶答網頁、一題多玩、簡報遊戲<br>時間：2–3 分鐘</p></div>
+    <div class="box rule tall" style="--c:var(--green)"><i>做</i><h3>當場做一次</h3><p>聽懂不等於會做。讓學員寫一句話、說一次、操作一次，你才知道他學到哪裡。</p><p class="say">工具：聊天室寫一句、兩人演練、回示教<br>時間：3–5 分鐘</p></div>
+  </div>
+  <div class="note" style="--c:var(--amber)"><b>怎麼排進 20 分鐘</b><span>開場<b>問</b>一題 → 講 5 分鐘 → <b>玩</b>一個小遊戲 → 講 5 分鐘 → 當場<b>做</b>一次 → 收尾再<b>問</b>同一題。前後同一題，學員自己看得到進步。</span></div>
+</section>
+<section class="slide" data-title="四大機制：藥學版">
+  <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>互動簡報設計　四大機制</div>
+  <h2>四個機制，任何藥學內容都能變成遊戲</h2>
+  <div class="mech">
+    <div class="box" style="--c:var(--mag)"><h3>配對</h3><p>把兩樣有關係的東西連起來。</p><p class="ig"><b>藥學例</b>：藥名與適應症、縮寫與白話、副作用與處理方式、看似聽似藥品找不同。</p><p class="say">「這個縮寫，病人聽到的應該是哪一句？」</p></div>
+    <div class="box" style="--c:var(--blue)"><h3>排序</h3><p>把步驟或大小排出先後。</p><p class="ig"><b>藥學例</b>：吸入器操作步驟、胰島素注射流程、調劑覆核流程、處理給藥異常的順序。</p><p class="say">「這五個步驟，哪一個先？」</p></div>
+    <div class="box" style="--c:var(--amber)"><h3>組合</h3><p>把零件拼成完整的一份，或從一份裡找出錯。</p><p class="ig"><b>藥學例</b>：處方找錯、把衛教重點拼成一張單張、把 SBAR 四段拼成一通電話。</p><p class="say">「這張處方有三個地方要確認，找得到嗎？」</p></div>
+    <div class="box" style="--c:var(--green)"><h3>線索</h3><p>提示一個一個給，越早猜到越厲害。</p><p class="ig"><b>藥學例</b>：猜藥品、猜交互作用、案例一步一步揭露，猜下一步要問什麼。</p><p class="say">「第一個提示：我是一種果汁。」</p></div>
+  </div>
+  <div class="note" style="--c:var(--green)"><b>接下來三頁一起玩</b><span>排序、配對、線索各示範一次。都是這份簡報裡的小按鈕，請在聊天室回答，講師照大家的答案按。</span></div>
+</section>
+<section class="slide" data-title="示範① 排序：吸入器步驟">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>一起玩①　排序　聊天室打你覺得的下一步</div>
+  <h2>定量噴霧吸入器（MDI）：請排出正確順序</h2>
+  <div class="sortg" data-sort>
+    <div class="pool">
+      <button data-n="3">含住吸嘴，開始慢慢吸氣的同時按壓一下</button>
+      <button data-n="5">使用類固醇吸入劑後漱口</button>
+      <button data-n="1">打開蓋子，上下搖勻</button>
+      <button data-n="4">閉氣約 10 秒，再慢慢吐氣</button>
+      <button data-n="2">先把氣慢慢吐乾淨</button>
+    </div>
+    <ol class="slots"><li class="ph">點左邊的步驟，從第 1 步開始排</li></ol>
+  </div>
+  <div class="note" style="--c:var(--blue)"><b>設計重點</b><span>點錯會晃一下、不扣分，學員敢猜。五個步驟剛好：太少沒挑戰，太多會亂。實際操作細節依各產品仿單為準。</span></div>
+</section>
+<section class="slide" data-title="示範② 配對：縮寫變白話">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>一起玩②　配對　先點左邊，再點右邊</div>
+  <h2>處方上的縮寫，病人應該聽到哪一句？</h2>
+  <div class="matchg" data-match>
+    <div class="l">
+      <button data-k="a">QD</button><button data-k="b">TID</button><button data-k="c">AC</button><button data-k="d">HS</button><button data-k="e">PRN</button>
+    </div>
+    <div class="r">
+      <button data-k="d">睡覺前吃</button><button data-k="a">一天吃一次，每天固定同一個時間</button><button data-k="e">不舒服的時候才吃，沒有症狀不用吃</button><button data-k="c">吃飯前吃</button><button data-k="b">一天吃三次，早上、中午、晚上各一次</button>
+    </div>
+  </div>
+  <div class="note" style="--c:var(--mag)"><b>設計重點</b><span>配對完順便帶出第二堂的重點：我們習慣的縮寫，病人一個都聽不懂。互動本身就是教學內容。</span></div>
+</section>
+<section class="slide" data-title="示範③ 線索：猜猜我是誰">
+  <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>一起玩③　線索　猜到的人在聊天室打答案</div>
+  <h2>提示一個一個開：最早猜到的人最厲害</h2>
+  <div class="flips big" style="--n:4;--mh:400px">
+    <button class="flip" style="--c:var(--green)"><span class="f">提示 1</span><span class="b">我是早餐店、便利商店都買得到的一種<b>果汁</b>。</span><span class="tap">點一下開提示</span></button>
+    <button class="flip" style="--c:var(--amber)"><span class="f">提示 2</span><span class="b">我的味道<b>酸酸苦苦</b>，有人愛、有人怕。</span><span class="tap">點一下開提示</span></button>
+    <button class="flip" style="--c:var(--blue)"><span class="f">提示 3</span><span class="b">我會抑制腸道的 <b>CYP3A4</b>，讓某些藥在血中的濃度升高。</span><span class="tap">點一下開提示</span></button>
+    <button class="flip" style="--c:var(--mag)"><span class="f">答案</span><span class="b"><b style="font-size:30px">葡萄柚汁</b><br>部分降血脂藥、鈣離子阻斷劑等，服藥期間要提醒病人避開。</span><span class="tap">點一下公布答案</span></button>
+  </div>
+  <div class="note" style="--c:var(--green)"><b>設計重點</b><span>提示從「人人都知道」排到「專業才知道」。前面讓所有人都敢猜，後面讓專業的人有成就感。同一招可以用在猜藥品、猜副作用、猜案例診斷。</span></div>
+</section>
+<section class="slide" data-title="先體驗：教室螢幕">
+  <div class="eyebrow" style="--c:var(--sky)"><span class="sq"></span>先體驗　上課就用得到的小工具</div>
+  <h2>教室螢幕：計時、抽籤、分組，一個網頁全部搞定</h2>
+  <div class="embed">
+    <iframe src="https://mattsue1003.github.io/classroom-screen/" title="教室螢幕 Classroom Screen" loading="lazy" allow="microphone; camera; fullscreen"></iframe>
+    <aside>
+      <a class="fbcard" href="https://mattsue1003.github.io/classroom-screen/" target="_blank" rel="noopener" style="padding:14px"><img src="img/qr/classroom-screen.svg" alt="教室螢幕 QR code" style="max-width:150px"><b style="font-size:18px">手機掃描<br>或電腦開啟</b><span class="fbbtn" style="background:var(--sky)">開新視窗 ↗</span></a>
+      <div class="note" style="--c:var(--sky)"><b>試試看</b><span>點下方工具列或上方情境：計時、倒數、抽籤、分組、投票。投影到教室大螢幕就能用。</span></div>
+      <div class="note" style="--c:var(--lime)"><b>也是 AI 做的</b><span>33 個小工具，一個單一網頁，今天教的方法就做得出來。</span></div>
+    </aside>
+  </div>
+</section>
+<section class="slide" data-title="先體驗：一題多玩">
+  <div class="eyebrow" style="--c:var(--c1,#E4572E)"><span class="sq"></span>先體驗　打一次題目，換 27 種玩法</div>
+  <h2>一題多玩：同一份題目，快問快答、翻牌、大富翁、賓果都能玩</h2>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,7fr) minmax(0,4fr)">
+    <a class="work" href="https://mattsue1003.github.io/one-set-many-games/" target="_blank" rel="noopener" style="height:100%"><div class="ph" style="flex:1"><img src="img/ex/one-set-many-games.jpg" alt="一題多玩 首頁：題組與 24 種玩法" loading="lazy"></div><div class="t">mattsue1003.github.io/one-set-many-games</div></a>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <a class="fbcard" href="https://mattsue1003.github.io/one-set-many-games/" target="_blank" rel="noopener" style="padding:14px"><img src="img/qr/one-set-many-games.svg" alt="一題多玩 QR code" style="max-width:150px"><b style="font-size:18px">掃描一起玩</b><span class="fbbtn" style="background:#E4572E">開啟一題多玩 ↗</span></a>
+      <ul class="keys" style="--c:#E4572E">
+        <li><i>1</i><span><b>選題組</b>：先用內建題組試玩，再換成自己的題目（藥名、適應症、衛教重點）</span></li>
+        <li><i>2</i><span><b>挑玩法</b>：27 種：搶答、配對、反應、大富翁、選邊站、少了誰</span></li>
+        <li><i>3</i><span><b>投影玩</b>：分隊計分、倒數、字可調到「特大」</span></li>
+      </ul>
+      <div class="note" style="--c:#E4572E"><b>出題</b><span>請 ChatGPT 依「題目｜答案｜錯誤選項｜分類」出 10 題用藥常識題，核對後整段貼上就好。</span></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="實作③ Gemini Canvas 做搶答網頁">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>實作③　互動網頁</div>
+  <h2>Gemini Canvas：講清楚玩法，兩分鐘做出搶答遊戲</h2>
+  <div class="stepper" data-stepper>
+    <ol class="steps">
+      <li data-img="img/c01_prompt.jpg" data-cap="新對話直接描述：誰用、題目、互動、外觀"><span class="n">1</span><div><b>開新對話，描述你要的網頁</b><p>想要特定外觀，一樣先上傳喜歡的網頁截圖。寫清楚四件事：給誰用（病人衛教或新進藥師）、內容（題目與題數）、互動（大按鈕、煙火、兩組計分）、外觀（大字、溫暖配色）。</p></div></li>
+      <li data-img="img/c02_toolbar.jpg" data-cap="Gemini 寫完程式會直接顯示預覽；上方有「程式碼／預覽／匯出／分享」"><span class="n">2</span><div><b>等它寫完，看預覽</b><p>約 1～2 分鐘。上方工具列：程式碼、預覽、匯出、分享、全螢幕。</p></div></li>
+      <li data-img="img/c03_full.jpg" data-cap="全螢幕預覽：兩隊計分、朗讀題目、選題清單"><span class="n">3</span><div><b>按全螢幕試玩</b><p>Gemini 還自己加了「朗讀題目」與「選題清單」。不要的功能直接說「拿掉朗讀」。</p></div></li>
+      <li data-img="img/c04_question.jpg" data-cap="題目用大字顯示，是／否兩個大按鈕"><span class="n">4</span><div><b>逐題檢查內容</b><p>題目的醫療說法由你把關。發現不對就說「第 3 題改成…」，它會只改那一題。</p></div></li>
+      <li data-img="img/c05_correct.jpg" data-cap="答對：彩帶動畫＋加 10 分＋一句衛教小錦囊"><span class="n">5</span><div><b>答對有煙火、有衛教重點</b><p>投影到電視就能帶活動。要帶走：按「分享」產生連結，或「匯出」程式碼，再放上 GitHub Pages。</p></div></li>
+    </ol>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <figure class="shot" style="flex:1"><div class="stepbar"></div><div class="frame"><img alt=""></div><figcaption><span class="cap"></span><span class="hint">↓ 下一步</span></figcaption></figure>
+      <div class="prompt"><div class="lab">提示詞・用藥迷思搶答網頁<button class="copy">複製</button></div>幫我做一個互動網頁：「用藥迷思大挑戰」是非題搶答，給社區民眾衛教用。10 題是非題（例：藥吃到症狀好了就可以自己停？），大字、大按鈕，答完顯示一句 30 字內的說明，可分兩隊計分，答對放煙火。題目與說明請保守、不要寫劑量，我會自己核對。繁體中文，溫暖配色。</div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="簡報設計：四個面向">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>簡報設計　總覽</div>
+  <h2>簡報設計四個面向：都從「丟一個參考給 AI」開始</h2>
+  <div class="mech">
+    <a class="box" href="#s24" style="--c:var(--mag);text-decoration:none;color:var(--ink)"><h3>① 簡報圖片</h3><p>把喜歡的網頁設計、簡報畫面截圖丟給 AI，請它照這個風格畫你要的圖。</p><p class="ig"><b>做出來</b>：封面圖、衛教海報、資訊圖、插圖。</p><p class="say">ChatGPT 做圖・Gemini 建立圖像</p></a>
+    <a class="box" href="#s27" style="--c:var(--blue);text-decoration:none;color:var(--ink)"><h3>② 簡報模板</h3><p>把醫院或自己常用的簡報模板丟給 AI，請它依模板的 UI 設計配套的圖。</p><p class="ig"><b>做出來</b>：跟模板同色系的章節圖、圖示、內頁配圖。</p><p class="say">模板截圖 2–3 頁＋色碼</p></a>
+    <a class="box" href="#s28" style="--c:var(--amber);text-decoration:none;color:var(--ink)"><h3>③ 圖片與網頁</h3><p>丟圖片，做出同風格的簡報 UI；丟一個網頁，做出同風格的網頁型簡報。</p><p class="ig"><b>做出來</b>：像今天這份可以點、可以玩的網頁簡報。</p><p class="say">Gemini Canvas・桌機代理人</p></a>
+    <a class="box" href="#s30" style="--c:var(--green);text-decoration:none;color:var(--ink)"><h3>④ Gemini Notebook</h3><p>NotebookLM 的簡報最漂亮，但每頁偏向一張圖，字改不動。</p><p class="ig"><b>解法</b>：Canva 魔法圖層把字和圖分開，再改成自己的內容。</p><p class="say">NotebookLM＋Canva 圖層分離</p></a>
+  </div>
+  <div class="note" style="--c:var(--amber)"><b>工具原則</b><span>不要只在一般「對話」裡做簡報。Gemini 切到<b>任務</b>、ChatGPT 切到<b>工作</b>，或下載<b>桌機版代理人</b>（Antigravity），成品好很多，也能一步一步修正。</span></div>
+</section>
+<section class="slide" data-title="方法：參考別人的 UI 風格">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>面向①②③　共同方法：先給參考</div>
+  <h2>先找一個你喜歡的設計，丟給 AI 參考</h2>
+  <p class="lede">不用自己想配色和版面。找一個好看的網站或海報，截圖給 AI，說清楚「參考什麼、不要什麼、換成我的內容」。</p>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,6fr) minmax(0,5fr);flex:1;min-height:0;max-height:560px">
+    <figure class="shot" style="margin:0;height:100%"><div class="frame" style="background:var(--soft)"><img src="img/ref_webtech_hero.jpg" alt="參考網站截圖：米洛科技首頁"></div><figcaption><span>參考範例：米洛科技 webtech.com.tw 首頁截圖</span></figcaption></figure>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="box"><h3><span class="tag" style="background:var(--mag);color:#fff">1</span>　找參考</h3><p class="muted" style="margin-top:6px">喜歡的網站、Pinterest、Dribbble、別單位的海報。截 1～2 張最有代表性的畫面（Mac：<span class="kbd">⌘</span><span class="kbd">⇧</span><span class="kbd">4</span>，Windows：<span class="kbd">Win</span><span class="kbd">⇧</span><span class="kbd">S</span>）。</p></div>
+      <div class="box"><h3><span class="tag" style="background:var(--blue);color:#fff">2</span>　說出你看到的風格</h3><p class="muted" style="margin-top:6px">白底、粗黑字、彩色小方塊、圓角卡片、膠囊按鈕、數字統計列。講得越具體，AI 越像。</p></div>
+      <div class="box"><h3><span class="tag" style="background:var(--amber)">3</span>　換成你的內容，劃好界線</h3><p class="muted" style="margin-top:6px">「只參考配色與版面，不要畫截圖裡的人和商標」。參考風格可以，照抄別人的照片、文字、標誌不行。</p></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="面向① ChatGPT 參考風格做圖">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>面向①　簡報圖片：ChatGPT 參考風格</div>
+  <h2>拿一張喜歡的畫面當參考，做出同風格的簡報圖片、衛教海報</h2>
+  <div class="stepper" data-stepper>
+    <ol class="steps">
+      <li data-img="img/ref_hpa_poster.jpg" data-cap="參考海報：國健署「從兒童發展篩檢到聯合評估 家長指南」（只參考版面與配色）"><span class="n">1</span><div><b>找一張版面喜歡的海報</b><p>右側直排大標題、粉彩配色、手繪人物、彩色小標籤、左下「溫馨提醒」。截圖或存下來。</p></div></li>
+      <li data-img="img/q02_prompt.jpg" data-cap="chatgpt.com：上傳參考海報，貼提示詞（參考什麼、不要什麼、我的內容）"><span class="n">2</span><div><b>上傳參考圖，說清楚要參考什麼</b><p>寫出你看到的版面特徵，加一句「不要複製它的文字、QR code 和標誌」，再放進自己的內容。</p></div></li>
+      <li data-img="img/m03_drawing.jpg" data-cap="約 1 分鐘：畫面顯示正在勾勒草圖"><span class="n">3</span><div><b>等它畫</b><p>約 1 分鐘。這段時間可以先想要怎麼檢查內容。</p></div></li>
+      <li data-img="img/q04_poster.jpg" data-cap="實際產出（11/11 實測）：直排標題、彩色標籤、溫馨提醒框都照參考，內容是 ICOPE"><span class="n">4</span><div><b>檢查成品</b><p>版面跟參考海報一樣好讀，內容換成自己的（示範主題：長者量六力）。逐字看：錯字、數字、說法。</p></div></li>
+      <li data-img="img/q03_viewer.jpg" data-cap="點圖片：標註、擦除、移除背景、調整大小；下方輸入要改什麼"><span class="n">5</span><div><b>小地方用 ChatGPT 改，大改到 Canva</b><p>點圖片 → 「標註」圈起來說要改什麼。要改多處文字，下一頁用 Canva 魔法圖層更快。</p></div></li>
+    </ol>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <figure class="shot" style="flex:1"><div class="stepbar"></div><div class="frame" style="background:var(--soft)"><img alt=""></div><figcaption><span class="cap"></span><span class="hint">↓ 下一步</span></figcaption></figure>
+      <div class="prompt"><div class="lab">提示詞・參考畫面做圖<button class="copy">複製</button></div>請參考這張圖的 UI 設計（右側直排大標題、粉彩粉橘配淡藍、手繪線條人物、彩色小標籤標題、左下圓角「溫馨提醒」框），只參考版面與配色，不要複製它的文字、QR code 和標誌。幫我做一張 A4 直式衛教海報：右側直排標題「領藥三件事」。三個標籤段落：核對：藥袋上的姓名是不是自己；看清楚：一天吃幾次、什麼時候吃；問藥師：有不懂的地方當場問。溫馨提醒：看病、買藥時，記得帶著藥袋。繁體中文、字要大、不要錯字。</div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="面向① 免費版：Gemini 建立圖像">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>面向①　簡報圖片：免費用 Gemini</div>
+  <h2>沒有付費帳號？Gemini 免費也做得到</h2>
+  <div class="stepper" data-stepper>
+    <ol class="steps">
+      <li data-img="img/cv_24_health99.jpg" data-cap="健康九九＋衛教資源：搜尋 ICOPE，先找正確內容"><span class="n">1</span><div><b>先備好正確內容</b><p>衛教圖先到國健署「健康九九＋」找正確資料，挑出 6 個重點（示範：聽力保健）。AI 負責畫，內容由你決定。</p></div></li>
+      <li data-img="img/g01_menu.jpg" data-cap="gemini.google.com → 輸入框左邊「＋」→ 建立圖像"><span class="n">2</span><div><b>打開 Gemini，點「＋」→ 建立圖像</b><p>網址 gemini.google.com。輸入框出現「圖片」標籤，就是製圖模式。</p></div></li>
+      <li data-img="img/g02b_ratio.jpg" data-cap="下方比例選單：選 3:4 直式（接近 A4）"><span class="n">3</span><div><b>選比例 3:4 直式</b><p>A4 是直式，選 3:4 最接近；做 FB 貼文選 1:1，簡報用選 16:9。</p></div></li>
+      <li data-img="img/g02_prompt.jpg" data-cap="貼上提示詞：對象、主題、風格、6 格內容、大字"><span class="n">4</span><div><b>貼上提示詞，送出</b><p>四個要素：對象（長者）、主題、風格（溫暖繪本風）、每格內容。最後加「字要大、繁體中文、不要錯字」。</p></div></li>
+      <li data-img="img/g05_poster.jpg" data-cap="實際產出：約 20 秒，6 格內容完整、繁體中文"><span class="n">5</span><div><b>檢查成品</b><p>逐字看：錯字、數字、醫療說法對不對。這張「每年做一次聽力檢查」等說法，要和衛教單張一致。</p></div></li>
+      <li data-img="img/g04_editor.jpg" data-cap="點圖片進入編輯：素描圈選、文字修改，只改局部"><span class="n">6</span><div><b>局部修改，不用整張重來</b><p>點圖片 → 用「素描」圈出要改的地方 → 說「這裡的字改成…」。改好按「儲存」或右上角下載。</p></div></li>
+    </ol>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <figure class="shot" style="flex:1"><div class="stepbar"></div><div class="frame"><img alt=""></div><figcaption><span class="cap"></span><span class="hint">↓ 下一步</span></figcaption></figure>
+      <div class="prompt"><div class="lab">提示詞・A4 衛教圖<button class="copy">複製</button></div>幫我製作一張衛教圖片，A4 直式大小，對象是長者。主題：用藥安全。風格：溫暖繪本風。內容分 6 格：領藥先核對姓名、照藥袋上的時間吃、不自己停藥、不吃別人的藥、藥品放在陰涼乾燥處、看病記得帶藥袋。字要大、繁體中文、不要錯字。</div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="面向② 丟簡報模板，設計同風格的圖">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>面向②　簡報模板設計</div>
+  <h2>把簡報模板丟給 AI：請它照模板的 UI 設計配套圖片</h2>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,5fr) minmax(0,6fr)">
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="box rule row" style="--c:var(--blue)"><i>1</i><div><h3>截模板的 2–3 頁</h3><p>封面、內頁、章節頁各一張。醫院公版、學會模板、Canva 模板都可以。</p></div></div>
+      <div class="box rule row" style="--c:var(--mag)"><i>2</i><div><h3>說出模板的特徵</h3><p>主色與輔色（有色碼最好）、字體粗細、圓角或直角、圖放在左邊還是右邊。</p></div></div>
+      <div class="box rule row" style="--c:var(--amber)"><i>3</i><div><h3>指定圖的用途與比例</h3><p>封面圖 16:9、內頁配圖 1:1 或 4:3，並說「右邊留白放標題」。</p></div></div>
+      <div class="box rule row" style="--c:var(--green)"><i>4</i><div><h3>一次做一整組</h3><p>同一個對話連續做，風格才會一致。做完貼回模板，字留給 PowerPoint 打。</p></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="prompt"><div class="lab">提示詞・依模板做一組配圖<button class="copy">複製</button></div>這三張是我的簡報模板（封面、內頁、章節頁）。請先用 3 句話描述這個模板的 UI 風格（配色、線條、留白），等我確認。
+確認後，請依同樣的風格做一組配圖，主題「高齡病人用藥安全」：
+1. 封面圖 16:9：藥師與長輩在櫃台對話，右邊三分之一留白放標題
+2. 章節圖 3 張 16:9：多重用藥、吞嚥與劑型、居家藥品整理
+3. 圖示 6 個 1:1：早、中、晚、睡前、飯前、飯後
+圖上不要放任何文字，不要出現真實藥品商標，顏色只用模板裡的顏色。</div>
+      <div class="note" style="--c:var(--blue)"><b>為什麼圖上不放字</b><span>AI 畫的字容易錯，也改不動。字交給 PowerPoint 或 Canva 打，之後要換內容只改文字框。</span></div>
+      <div class="note" style="--c:var(--mag)"><b>模板是別人的</b><span>只參考配色與版面。醫院標誌、別人的照片與插圖不要請 AI 重畫，直接用原檔。</span></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="面向③ 丟圖片或丟網址">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>面向③　圖片與網頁應用</div>
+  <h2>丟圖片，還是丟網址？兩種都可以，結果不一樣</h2>
+  <div class="cols" style="--n:2">
+    <div class="box rule tall" style="--c:var(--amber)"><i>圖</i><h3>丟截圖：外觀最準</h3><p>AI 直接「看到」配色、字體、版面。封面一張、內頁一張，有幾種版型就各截一張。</p><p class="say">適合：Gemini Canvas、ChatGPT<br>做出：同風格的簡報 UI、網頁型簡報</p><p>下一頁示範：兩張截圖，做出 8 頁網頁型簡報。</p></div>
+    <div class="box rule tall" style="--c:var(--blue)"><i>網</i><h3>丟網址：連結構一起學</h3><p>桌機版代理人會自己打開網頁，看版面、看有哪些頁面類型、怎麼換頁，再照著做。</p><p class="say">適合：Antigravity 等桌機代理人<br>做出：整份網頁型簡報，還能幫你上傳</p><p>今天這份簡報就是這樣做的：給一個舊簡報的網址，說「參考這個 UI，內容換成藥師的兩堂課」。</p></div>
+  </div>
+  <div class="prompt"><div class="lab">提示詞・丟網址做網頁型簡報（桌機代理人）<button class="copy">複製</button></div>請打開這個網頁（貼網址），參考它的 UI 設計（配色、字體、版型、換頁方式），幫我做一份網頁型簡報，存成一個 index.html。主題（吸入劑怎麼用），對象（新進藥師），共 10 頁：封面、今天的重點、5 頁步驟、2 頁點選作答的小測驗、帶走清單。只參考設計，不要複製它的文字、圖片與標誌。做完先開給我看，我確認內容後再上傳。</div>
+</section>
+<section class="slide" data-title="面向③ 參考設計做網頁型簡報">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>面向③　截圖變網頁型簡報</div>
+  <h2>把別人的網頁設計丟進去，生出你的網頁型簡報</h2>
+  <div class="stepper" data-stepper>
+    <ol class="steps">
+      <li data-img="img/ref_webtech_stats.jpg" data-cap="參考第 2 張：數字統計列。網頁有幾種版型，就各截一張"><span class="n">1</span><div><b>截 2 張參考畫面</b><p>封面一張、內頁一張（例如數字統計列）。版型截得越完整，AI 越抓得到。</p></div></li>
+      <li data-img="img/x00_upload.jpg" data-cap="Gemini「＋」→ 檔案：兩張截圖一起上傳"><span class="n">2</span><div><b>上傳到 Gemini（或 ChatGPT）</b><p>gemini.google.com →「＋」→ 檔案，兩張一起選。</p></div></li>
+      <li data-img="img/x01_prompt.jpg" data-cap="提示詞：參考的風格＋頁數與每頁內容＋操作方式＋不要的東西"><span class="n">3</span><div><b>說清楚每一頁要放什麼</b><p>頁數、每頁內容、換頁方式（左右鍵、頁碼、進度條），最後加「不要用截圖裡的人和商標」。</p></div></li>
+      <li data-img="img/x02_cover.jpg" data-cap="實際產出（11/11 實測）：白底粗黑字、彩色方塊、頁碼進度條、右下懸浮按鈕"><span class="n">4</span><div><b>約 2 分鐘，看預覽</b><p>按右上「全螢幕」，用左右鍵翻頁。參考網站的感覺都在，內容是你的。</p></div></li>
+      <li data-img="img/x03_stats.jpg" data-cap="第 2 頁：照著參考的數字統計列排版"><span class="n">5</span><div><b>每一頁照參考的版型排</b><p>參考圖的「數字統計列」被直接用在第 2 頁。</p></div></li>
+      <li data-img="img/x04_cards.jpg" data-cap="注意：五次起立坐下寫「≥14 秒」是 WHO 版本；國健署手冊以 12 秒為切點"><span class="n">6</span><div><b>內容一定要核對</b><p>這頁寫 14 秒，是 WHO 的切點；台灣國健署手冊用 12 秒。AI 不會主動告訴你用了哪一版。藥學內容也一樣：國外與台灣的建議、規格可能不同。</p></div></li>
+      <li data-img="img/c02_toolbar.jpg" data-cap="上方工具列：程式碼／匯出／分享。匯出 HTML 後放上 GitHub Pages"><span class="n">7</span><div><b>匯出、上架</b><p>「匯出」下載 HTML，或切到「程式碼」複製，再放上 GitHub Pages（後面會教）。今天這份簡報就是這樣做出來的。</p></div></li>
+    </ol>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <figure class="shot" style="flex:1"><div class="stepbar"></div><div class="frame"><img alt=""></div><figcaption><span class="cap"></span><span class="hint">↓ 下一步</span></figcaption></figure>
+      <div class="prompt"><div class="lab">提示詞・參考設計做網頁型簡報<button class="copy">複製</button></div>參考這兩張網站截圖的設計風格（白底、粗黑字、彩色小方塊、數字統計列、膠囊按鈕），幫我做一份 8 頁的網頁型簡報：「吸入劑怎麼用」，給新進藥師教學用。用左右鍵換頁、上方有頁碼和進度條，第 1 頁封面、第 2 頁用數字統計列、中間每頁一個步驟卡片，最後 2 頁是點選作答的小測驗。內容我會自己核對。繁體中文，不要用截圖裡的人和商標。</div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="面向④ Gemini Notebook 簡報">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>面向④　Gemini Notebook（NotebookLM）簡報</div>
+  <h2>NotebookLM 的簡報最漂亮，但字畫在圖上，很難改</h2>
+  <div class="stepper" data-stepper>
+    <ol class="steps">
+      <li data-img="img/nlm01_studio.jpg" data-cap="NotebookLM（現在叫 Gemini Notebook）→ Studio → 簡報"><span class="n">1</span><div><b>Studio → 簡報</b><p>notebooklm.google.com 打開筆記本，切到「Studio」，點「簡報」。</p></div></li>
+      <li data-img="img/nlm02_custom.jpg" data-cap="自訂簡報：選「簡報投影片」、長度、語言，寫對象與要求"><span class="n">2</span><div><b>選「簡報投影片」，寫要求</b><p>「詳細簡報」字多適合閱讀；上台用選「簡報投影片」。約 6 分鐘。</p></div></li>
+      <li data-img="img/nlm06_new.jpg" data-cap="成品：整頁像海報一樣漂亮，但標題和插圖是同一張圖"><span class="n">3</span><div><b>成品很美，但像一張張海報</b><p>標題、插圖都畫在同一張圖上，想改一個字很麻煩。</p></div></li>
+      <li data-img="img/nlm05_pptx.jpg" data-cap="⋮ 選單：下載 PDF 文件、下載 PowerPoint (.pptx)（舊的簡報只有 PDF）"><span class="n">4</span><div><b>⋮ → 下載 PowerPoint (.pptx)</b><p>新做的簡報可以下載 PPTX；以前做的只有 PDF，重做一次就有。</p></div></li>
+      <li data-img="img/cm03_layers.jpg" data-cap="Canva 魔法圖層拆好後：每段字都變回文字框，插圖變成獨立圖片（紙本那一段的示範）"><span class="n">5</span><div><b>丟到 Canva「魔法圖層」拆開</b><p>把每頁圖片上傳 Canva → 魔法圖層，字變回可以改的文字框。比較慢，但改得動。</p></div></li>
+    </ol>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <figure class="shot" style="flex:1"><div class="stepbar"></div><div class="frame"><img alt=""></div><figcaption><span class="cap"></span><span class="hint">↓ 下一步</span></figcaption></figure>
+      <div class="note" style="--c:var(--mag)"><b>怎麼選</b><span>要<b>好改</b>：Gemini 任務模式（後面會教）。要<b>最漂亮、不太改</b>：NotebookLM 自己做，再用 Canva 魔法圖層修字。</span></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="面向④ Canva 魔法圖層改字改圖">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>面向④　Canva 魔法圖層（圖層分離）</div>
+  <h2>AI 圖上的字改不了？Canva「魔法圖層」拆開來改</h2>
+  <div class="stepper" data-stepper>
+    <ol class="steps">
+      <li data-img="img/cm01_home.jpg" data-cap="canva.com 首頁：上方工具列最右邊「魔法圖層」"><span class="n">1</span><div><b>canva.com 首頁點「魔法圖層」</b><p>在「你今天要設計些什麼呢？」下方那排，往右滑就看得到。</p></div></li>
+      <li data-img="img/cm02_picker.jpg" data-cap="選取媒體：點「上傳」，選 AI 做好的海報（只支援影像）"><span class="n">2</span><div><b>上傳 AI 做好的圖或簡報頁</b><p>NotebookLM 的簡報先把每一頁存成圖片。點「上傳」選圖片。處理好會跳出「你的設計已準備就緒」，按「開啟編輯器」。</p></div></li>
+      <li data-img="img/cm03_layers.jpg" data-cap="拆好了：每段文字變成可以改的文字框，人物和圖示變成獨立圖片"><span class="n">3</span><div><b>文字、圖片都拆成獨立圖層</b><p>紫框就是拆出來的每一塊。標題、標籤、說明文字都變成真的文字框，字型也幫你配好。</p></div></li>
+      <li data-img="img/cm04_text.jpg" data-cap="改字：雙擊文字框 → 全選 → 打新的字；上方可改字型、大小、顏色"><span class="n">4</span><div><b>改字：雙擊文字，直接打</b><p>把「溫馨提醒」改成你的單位要說的話。字太長就調小字級或拉寬文字框。</p></div></li>
+      <li data-img="img/cm05_select.jpg" data-cap="改圖：點一下圖片，上方出現 編輯／取代／背景移除／橡皮擦／顏色"><span class="n">5</span><div><b>改圖：點一下圖片</b><p>可以移動、放大縮小、刪除，或用「取代」換成別的圖、「橡皮擦」擦掉一部分。</p></div></li>
+      <li data-img="img/cm06_color.jpg" data-cap="圖片的顏色也能換：例如把醫院的紅十字換成單位代表色"><span class="n">6</span><div><b>換顏色，對上單位色系</b><p>上方的色票就是圖裡的顏色，點一下換成品牌色。改完右上「分享」→ 下載 PNG／PDF。</p></div></li>
+    </ol>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <figure class="shot" style="flex:1"><div class="stepbar"></div><div class="frame"><img alt=""></div><figcaption><span class="cap"></span><span class="hint">↓ 下一步</span></figcaption></figure>
+      <div class="note" style="--c:var(--amber)"><b>完成圖</b><span>溫馨提醒改成「一年一次 顧好健康」、醫院十字改成藍綠色，其他照原樣保留。點「步驟 6」右邊截圖可放大。</span></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="工具怎麼選：對話、任務、桌機代理人">
+  <div class="eyebrow" style="--c:var(--ink)"><span class="sq"></span>工具與工作流程</div>
+  <h2>同一段提示詞，放在哪裡做，成品差很多</h2>
+  <div class="cols" style="--n:3">
+    <div class="box rule tall" style="--c:var(--muted)"><i>✗</i><h3>一般對話</h3><p>回得快，但簡報很陽春：版面單調、配圖是灰色方框，要你自己換。</p><p class="say">適合：問問題、改文字、出題<br>不適合：做簡報</p></div>
+    <div class="box rule tall" style="--c:var(--blue)"><i>✓</i><h3>任務／工作模式</h3><p>Gemini 切「任務」、ChatGPT 切「工作」。它會自己規劃、找資料、畫插圖、檢查版面，再給你檔案。</p><p class="say">Gemini 任務：約 5 分鐘<br>ChatGPT 工作：約 15 分鐘<br>做完可以說「第 3 頁改成…」慢慢修</p></div>
+    <div class="box rule tall" style="--c:var(--green)"><i>★</i><h3>桌機版代理人</h3><p>下載到電腦的 AI 代理人（Antigravity 等）。直接在你的資料夾裡建檔案、開瀏覽器檢查，還能幫你上傳到 GitHub。</p><p class="say">適合：網頁型簡報、要反覆修改的作品<br>一定要下載桌機版，網頁版做不到</p></div>
+  </div>
+  <div class="note" style="--c:var(--amber)"><b>建議順序</b><span>先用 Gemini <b>任務</b>做出第一份（最快上手）→ 想要網頁型、想放上網，再裝<b>桌機版代理人</b>。接下來四頁依序示範。</span></div>
+</section>
+<section class="slide" data-title="做 PPT：Gemini 要用「任務」">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>工具　Gemini 任務模式</div>
+  <h2>Gemini 做 PPT：切到「任務」，不要用「對話」</h2>
+  <div class="stepper" data-stepper>
+    <ol class="steps">
+      <li data-img="img/sl01_task_prompt.jpg" data-cap="輸入框上方「對話｜任務」，點「任務」，提示詞框變成「說明要執行的任務」"><span class="n">1</span><div><b>點輸入框上方的「任務」</b><p>同一段提示詞貼進去送出。任務模式會自己規劃、找資料、畫插圖、檢查版面。</p></div></li>
+      <li data-img="img/sl03_chat_plain.jpg" data-cap="同一段提示詞用「對話」：配圖位置只有灰色方框「點擊右鍵＞變更圖片」（11/11 實測）"><span class="n">2</span><div><b>對照：用「對話」做出來很陽春</b><p>深色底、黃字，插圖全是灰色方框要你自己換。這就是「用對話做簡報很爛」的原因。</p></div></li>
+      <li data-img="img/sl02_task_done.jpg" data-cap="任務模式：約 5 分鐘，完成後給一個 presentation.pptx 檔"><span class="n">3</span><div><b>任務完成，出現 PPTX 檔</b><p>過程會顯示「Using skill: presentation-designer」等，它在照設計規則排版。約 5 分鐘。</p></div></li>
+      <li data-img="img/sl05_task_cover.jpg" data-cap="任務模式的封面：手繪風台灣長輩插圖，標題大、留白夠"><span class="n">4</span><div><b>封面：每頁都有手繪插圖</b><p>插圖是它自己畫的，配色一致，字也夠大。</p></div></li>
+      <li data-img="img/sl06_task_slide.jpg" data-cap="內頁：重點＋三條說明＋大數字「5 次」，左右排版"><span class="n">5</span><div><b>內頁版面也排好了</b><p>左邊重點、右邊插圖。文字都是 PPT 文字框，下載後可以直接改。</p></div></li>
+      <li data-img="img/sl07_task_last.jpg" data-cap="最後一頁：衛生所、特約醫療院所、社區據點、LINE @hpaicope，數字與帳號都要核對"><span class="n">6</span><div><b>最後一頁：數字和帳號要核對</b><p>「400 家」「LINE ID」這類資料它寫得很肯定，上台前到官方網站確認一次。藥學簡報的劑量與數值也一樣。</p></div></li>
+      <li data-img="img/sl04_export.jpg" data-cap="右上角「匯出」→「下載」存成 .pptx，或「雲端硬碟」存成 Google 簡報"><span class="n">7</span><div><b>匯出 → 下載 PPT</b><p>打開預覽，右上角「匯出」：下載 .pptx 用 PowerPoint 改，或存到雲端硬碟用 Google 簡報改。</p></div></li>
+    </ol>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <figure class="shot" style="flex:1"><div class="stepbar"></div><div class="frame"><img alt=""></div><figcaption><span class="cap"></span><span class="hint">↓ 下一步</span></figcaption></figure>
+      <div class="prompt"><div class="lab">提示詞・任務模式做簡報<button class="copy">複製</button></div>幫我做一份 8 頁的 PowerPoint 簡報（.pptx）：「高齡病人用藥安全」，對象是新進藥師的在職教育。每頁一個重點、字要大，配一張溫暖的手繪插圖；第 4 頁與第 7 頁各放一題互動提問（下一頁公布答案）；最後一頁是「明天上班可以做的三件事」。內容保守、不寫具體劑量，繁體中文，做好提供下載。</div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="做 PPT：ChatGPT 工作模式">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>工具　ChatGPT 工作模式</div>
+  <h2>ChatGPT「工作」模式：查官方資料、自己生圖，再排成 PPT</h2>
+  <div class="stepper" data-stepper>
+    <ol class="steps">
+      <li data-img="img/sl08_gpt_prompt.jpg" data-cap="ChatGPT 上方「對話｜工作」，切到「工作」再貼提示詞"><span class="n">1</span><div><b>切到上方的「工作」</b><p>同一段提示詞，多加一句「每頁配一張你自己生成的插圖」。</p></div></li>
+      <li data-img="img/sl10_gpt_list.jpg" data-cap="完成後的 6 頁：每頁都有 ChatGPT 自己生成的照片風插圖（約 15 分鐘）"><span class="n">2</span><div><b>等它查資料、生圖、排版</b><p>它先查國健署資料，再生成 6 張插圖。比較久，約 15 分鐘，可以先做別的事。</p></div></li>
+      <li data-img="img/sl09_gpt_cover.jpg" data-cap="封面：照片風的台灣長輩，右上角 ⤓ 是下載"><span class="n">3</span><div><b>插圖是照片風</b><p>Gemini 偏手繪，ChatGPT 偏照片。依對象挑你喜歡的風格。</p></div></li>
+      <li data-img="img/sl11_gpt_last.jpg" data-cap="最後一頁：衛生所、縣市合作醫療機構、LINE「@hpaicope」，並提醒先打電話"><span class="n">4</span><div><b>右上角 ⤓ 下載 .pptx</b><p>預覽右上角下載。檔案也會存在左側「檔案庫」，之後找得到。</p></div></li>
+    </ol>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <figure class="shot" style="flex:1"><div class="stepbar"></div><div class="frame"><img alt=""></div><figcaption><span class="cap"></span><span class="hint">↓ 下一步</span></figcaption></figure>
+      <div class="note" style="--c:var(--mag)"><b>怎麼選</b><span>兩個都要用<b>任務／工作</b>模式，不要在一般對話裡做。Gemini 任務約 5 分鐘、手繪插圖；ChatGPT 工作約 15 分鐘、照片風插圖，內容會先查官方網站。下載後都是可以改字的 PPT。</span></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="Antigravity 下載與畫面">
+  <div class="eyebrow" style="--c:#1A73E8"><span class="sq"></span>工具　桌機版代理人：Antigravity</div>
+  <h2>下載 Antigravity：左邊管專案，下面選模型就開工</h2>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,7fr) minmax(0,4fr)">
+    <figure class="shot" style="margin:0;height:100%"><div class="frame"><img src="img/ag01_home.jpg" alt="Antigravity 主畫面：左側新對話、Automations、Projects，下方輸入框與模型選單"></div><figcaption><span>Antigravity 實機畫面（11/15）：正在做「台灣流行歌曲猜歌遊戲網頁」</span></figcaption></figure>
+    <ul class="keys" style="--c:#1A73E8">
+      <li><i>1</i><span><b>下載安裝</b>：antigravity.google/download，用個人 Google 帳號登入。<b>建議裝在桌機</b>。</span></li>
+      <li><i>2</i><span><b>New Conversation</b>：像聊天一樣說要做什麼，它會先列計畫。</span></li>
+      <li><i>3</i><span><b>Projects</b>：選一個資料夾，做好的檔案都存在這裡。</span></li>
+      <li><i>4</i><span><b>選模型</b>：輸入框左下（畫面是 Gemini 4 Argon）。做網頁、做簡報選強一點的模型，不要選 Flash。</span></li>
+      <li><i>5</i><span><b>Default</b>：權限模式，執行指令前會問你；新手不要改成全自動。</span></li>
+      <li><i>6</i><span><b>Automations</b>：排程，例如每週一自動整理活動照片。</span></li>
+    </ul>
+  </div>
+</section>
+<section class="slide" data-title="Antigravity、ChatGPT、Claude 都能當代理人嗎">
+  <div class="eyebrow" style="--c:var(--ink)"><span class="sq"></span>AI 代理人　三家比一比</div>
+  <h2>Antigravity、ChatGPT、Claude：三家都能當代理人，入口不一樣</h2>
+  <div class="tbl"><table class="cmp">
+    <tr><th></th><th>Antigravity（Google）</th><th style="color:#10A37F">ChatGPT（OpenAI）</th><th style="color:#C2410C">Claude（Anthropic）</th></tr>
+    <tr><td>入口</td><td>Antigravity App（要下載）</td><td>對話框上方切「工作」；電腦版 App 裡的 Codex</td><td>Claude 電腦版 App（Cowork）、Claude in Chrome 外掛、Claude Code</td></tr>
+    <tr><td>能幫你做</td><td>多個代理人同時做；建資料夾、寫網頁；內建瀏覽器測試；內建生圖</td><td>「工作」：長任務、查資料、做出 Word／Excel／PPT 成品；Codex：在 Mac 上操作 App</td><td>讀寫電腦裡的資料夾、用瀏覽器、操作電腦上的 App（測試版，每個 App 先問你）</td></tr>
+    <tr><td>網頁登入</td><td>App 用內建瀏覽器；也能接你自己的 Chrome</td><td>「工作」用雲端瀏覽器，<b>不能</b>用你已登入的網站（舊的「代理人模式」已停用）</td><td>Chrome 外掛在<b>你自己的</b> Chrome 裡操作，已登入的網站也行；銀行、健保等敏感網站不要交給它</td></tr>
+    <tr><td>費用</td><td>免費版有每週額度</td><td>依方案，以自己帳號畫面為準</td><td>Cowork、Chrome 外掛要<b>付費方案</b>（Pro 起）</td></tr>
+    <tr><td>最適合</td><td>做有圖片的網頁、遊戲教案</td><td>要一份可以交出去的檔案</td><td>整理電腦裡的教案、在瀏覽器裡代辦；這份簡報就是用 Claude 電腦版做的</td></tr>
+  </table></div>
+  <div class="note" style="--c:var(--ink)"><b>共同原則</b><span>代理人會真的動你的檔案和帳號：先給一個<b>練習用資料夾</b>、要它<b>先列計畫</b>、登入和付款<b>自己來</b>、做完<b>自己驗收</b>。功能和方案每個月在變（11/15 查證）。</span></div>
+</section>
+<section class="slide" data-title="請代理人幫你上傳 GitHub">
+  <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>工具　桌機版代理人：上傳</div>
+  <h2>做好的網頁簡報，請代理人直接幫你放上網</h2>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,5fr) minmax(0,6fr)">
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="box rule row" style="--c:var(--ink)"><i>1</i><div><h3>你先做一次</h3><p>到 github.com 免費註冊帳號。登入、授權這些步驟自己按，不要把密碼打給 AI。</p></div></div>
+      <div class="box rule row" style="--c:var(--blue)"><i>2</i><div><h3>說一句話</h3><p>在代理人裡選好簡報所在的資料夾，貼上右邊的提示詞。</p></div></div>
+      <div class="box rule row" style="--c:var(--amber)"><i>3</i><div><h3>它會先問你</h3><p>儲存庫名稱、公開或私人、要執行的指令，每一步都會請你按同意。看清楚再按。</p></div></div>
+      <div class="box rule row" style="--c:var(--green)"><i>4</i><div><h3>拿到網址</h3><p>帳號.github.io/名稱。之後要改內容，說「第 5 頁改成…，改完重新上傳」。</p></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="prompt"><div class="lab">提示詞・請代理人上傳到 GitHub Pages<button class="copy">複製</button></div>請把這個資料夾裡的網頁簡報上傳到我的 GitHub，並開啟 GitHub Pages：
+1. 上傳前先檢查：檔案裡有沒有病人資料、個資、帳號密碼，有的話先告訴我
+2. 儲存庫名稱用（med-slides），設為公開
+3. 首頁檔名要是 index.html
+4. 開啟 GitHub Pages（main 分支），等網址可以打開後把網址給我
+需要登入或授權的步驟請停下來，讓我自己操作。</div>
+      <div class="note" style="--c:var(--mag)"><b>公開就是全世界看得到</b><span>GitHub Pages 的網址任何人都能開。病人資料、院內未公開的文件、別人的照片，都不要放進去。</span></div>
+      <div class="note" style="--c:var(--green)"><b>沒有桌機版也可以</b><span>下一頁是手動上傳的六個步驟，只用瀏覽器就能完成。</span></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="上架 GitHub Pages">
+  <div class="eyebrow" style="--c:var(--lime)"><span class="sq"></span>工具　手動上傳：只用瀏覽器</div>
+  <h2>做好的網頁，變成一個網址</h2>
+  <div class="stepper" data-stepper>
+    <ol class="steps">
+      <li data-img="img/cv_46_gh_new.jpg" data-cap="github.com 右上角「＋」→ New repository"><span class="n">1</span><div><b>註冊 GitHub，新增儲存庫</b><p>github.com 免費註冊 → 右上角「＋」→ New repository。</p></div></li>
+      <li data-img="img/r_gh-name.jpg" data-cap="輸入英文名稱，例如 med-quiz"><span class="n">2</span><div><b>取英文名稱，選 Public</b><p>名稱會變成網址的一部分：帳號.github.io/<b>med-quiz</b>。</p></div></li>
+      <li data-img="img/cv_48_gh_quick.jpg" data-cap="建好後點「creating a new file」"><span class="n">3</span><div><b>點「creating a new file」</b><p>或「uploading an existing file」上傳 Gemini 匯出的檔案。</p></div></li>
+      <li data-img="img/cv_50_gh_paste.jpg" data-cap="檔名輸入 index.html，貼上程式碼，按 Commit changes"><span class="n">4</span><div><b>檔名 index.html，貼上程式碼</b><p>Gemini 預覽上方切到「程式碼」→ 全選複製 → 貼上 → 右上角 Commit changes。</p></div></li>
+      <li data-img="img/cv_51_gh_pages.jpg" data-cap="Settings → Pages → Branch 選 main → Save"><span class="n">5</span><div><b>Settings → Pages → main → Save</b><p>過 1～2 分鐘重新整理，上方會出現網址。</p></div></li>
+      <li data-img="img/r_gh-pages.jpg" data-cap="「Your site is live at …」：這就是可以分享的網址"><span class="n">6</span><div><b>複製網址，做成 QR 分享</b><p>傳到 LINE、印在單張上。之後改內容，只要改 index.html。</p></div></li>
+    </ol>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <figure class="shot" style="flex:1"><div class="stepbar"></div><div class="frame"><img alt=""></div><figcaption><span class="cap"></span><span class="hint">↓ 下一步</span></figcaption></figure>
+      <div class="prompt"><div class="lab">提示詞・整理成可上架的檔案<button class="copy">複製</button></div>請把這個網頁整理成一個完整的 index.html 單一檔案（CSS、JavaScript 都放在同一個檔案），可以直接上傳到 GitHub Pages。不要放任何個資。</div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="Webex 線上互動六招">
+  <div class="eyebrow" style="--c:var(--sky)"><span class="sq"></span>線上教學　Webex 互動</div>
+  <h2>線上課的互動六招：從最不需要準備的開始</h2>
+  <div class="cols six" style="--n:3">
+    <div class="box rule" style="--c:var(--mag)"><i>1</i><h3>聊天室打數字</h3><p>選項編號 1、2、3，請大家直接打數字。300 人也能在 10 秒內看到答案分布。</p></div>
+    <div class="box rule" style="--c:var(--blue)"><i>2</i><h3>投票</h3><p>Webex 內建投票，事先把題目建好，上課按一下就發出去，結果可以分享給所有人。</p></div>
+    <div class="box rule" style="--c:var(--amber)"><i>3</i><h3>舉手與表情</h3><p>「做過的請按舉手」。最輕鬆的互動，適合開場和確認進度。</p></div>
+    <div class="box rule" style="--c:var(--green)"><i>4</i><h3>手機掃 QR 一起玩</h3><p>畫面放 QR，學員用手機打開同一個互動網頁，各自作答、各自看到回饋。</p></div>
+    <div class="box rule" style="--c:var(--sky)"><i>5</i><h3>聊天室寫一句</h3><p>「請寫一句你會怎麼跟病人說」。講師挑兩三句唸出來，比講十分鐘有效。</p></div>
+    <div class="box rule" style="--c:var(--ink)"><i>6</i><h3>分組討論</h3><p>人數少的課可以分組，每組 3–4 人、給一個明確任務與時間。人多時改用第 5 招。</p></div>
+  </div>
+  <div class="note" style="--c:var(--sky)"><b>共同原則</b><span>指令只給一個動作、給明確時間（「30 秒」）、一定回應大家的答案。沒有被回應的互動，下一次就沒人理你。</span></div>
+</section>
+<section class="slide" data-title="提示詞庫：藥師教學版">
+  <div class="eyebrow" style="--c:var(--sky)"><span class="sq"></span>帶回去用　第一堂</div>
+  <h2>提示詞庫：把（ ）換掉就能用</h2>
+  <div class="cols" style="--n:2">
+    <div class="prompt"><div class="lab">先問我再做<button class="copy">複製</button></div>在開始之前，請先問我 5 個你需要知道的問題（對象、人數、時間、場地或線上、最想讓學員學會的一件事），等我回答完再做。</div>
+    <div class="prompt"><div class="lab">一堂課加上互動<button class="copy">複製</button></div>這是我 30 分鐘的教學大綱（貼上）。請在不增加時間的前提下，加入 3 個互動：開場一題投票、中間一個配對或排序小遊戲、結尾一題回示教提問。每個互動寫指令怎麼說、學員怎麼回答、要花幾秒。</div>
+    <div class="prompt"><div class="lab">一份內容玩四種<button class="copy">複製</button></div>主題（抗凝血劑衛教重點），請依「配對、排序、組合找錯、線索猜謎」四個機制各設計一個 3 分鐘的互動，每個寫：題目、答案、線上（聊天室）怎麼玩、變簡單與變難的方法。答案請標註需核對的地方。</div>
+    <div class="prompt"><div class="lab">互動搶答網頁<button class="copy">複製</button></div>幫我做一個（是非題／四選一）搶答網頁，主題（ ），共 10 題、前易後難，答對顯示一句說明，可分兩隊計分。字要大、繁體中文。題目不寫具體劑量，我會自己核對。</div>
+    <div class="prompt"><div class="lab">影片教學切段提問<button class="copy">複製</button></div>把這支影片（網址）切成 4–6 段，每段寫時間碼、重點、一題可以停下來問學員的問題，最後設計一個 3 分鐘的演練。看不到的寫「影片未提及」。</div>
+    <div class="prompt"><div class="lab">投影片瘦身<button class="copy">複製</button></div>這是我一頁投影片的文字（貼上）。請改成：一句 20 字內的標題（講結論）、最多 3 個重點（每點 15 字內）、一句我口頭要補充的話。刪掉的內容列在最後，讓我決定要不要放到下一頁。</div>
+  </div>
+</section>
+<section class="slide" data-title="第一堂測驗">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>第一堂　課後測驗　聊天室打答案</div>
+  <h2>第一堂：三題確認帶走了什麼</h2>
+  <div class="cols" style="--n:3">
+    <div class="box quiz" data-quiz><p class="q">1. 想討論一位病人的用藥問題，下列哪一種做法可以貼給 AI？</p><div class="opts"><button>把藥歷畫面截圖上傳</button><button data-ok>改成「70 多歲男性、腎功能不佳」再描述</button><button>只遮住姓名，留下病歷號</button></div><p class="exp" hidden>去識別後的情境描述才可以。截圖和病歷號都能回推到個人。</p></div>
+    <div class="box quiz" data-quiz><p class="q">2. 有標準答案的內容（指引、仿單），希望 AI 只根據這些資料回答並附出處，最適合用哪一個？</p><div class="opts"><button data-ok>NotebookLM</button><button>隨便一個聊天機器人</button><button>搜尋引擎</button></div><p class="exp" hidden>NotebookLM 只用你上傳的來源回答，每句標出處，點了能跳回原文核對。</p></div>
+    <div class="box quiz" data-quiz><p class="q">3. 「把吸入器五個步驟打散，請學員排出順序」用的是哪一個機制？</p><div class="opts"><button>配對</button><button data-ok>排序</button><button>線索</button></div><p class="exp" hidden>排序。同一份內容也可以改成配對（步驟與目的）或找錯（哪一步做錯了）。</p></div>
+  </div>
+</section>
+<section class="slide cover" data-title="休息 10 分鐘">
+  <div class="confetti" aria-hidden="true"><i style="left:66%;top:12%;width:34px;height:34px;background:var(--amber);animation-delay:0s"></i><i style="left:90%;top:10%;width:46px;height:46px;background:var(--mag);animation-delay:-2s"></i><i style="left:74%;top:80%;width:22px;height:22px;background:var(--lime);animation-delay:-1s"></i><i style="left:88%;top:74%;width:52px;height:52px;background:var(--sky);animation-delay:-3s"></i><i style="left:58%;top:60%;width:16px;height:16px;background:var(--blue);animation-delay:-1.5s"></i></div>
+  <div class="cover-main" style="position:relative;align-items:flex-start">
+  <div class="eyebrow"><span class="sq"></span>中場休息　10:20–10:30</div>
+  <h1 style="font-size:72px"><span class="en">BREAK <b>×</b> 10 MIN</span>休息一下，10:30 見</h1>
+  <div class="timer xl" data-sec="600"><b>10:00</b><button class="pill">開始</button><button class="pill" data-r>重設</button></div>
+  <p class="lede" style="font-size:22px">回來先做一題投票：<b style="color:var(--ink)">工作上，你覺得誰最難溝通？</b>可以先想一個最近的例子。</p>
+  </div>
+</section>
+<section class="slide cover" data-title="第二堂：溝通技巧提升">
+  <div class="confetti" aria-hidden="true"><i style="left:62%;top:7%;width:46px;height:46px;background:var(--blue);animation-delay:0s"></i><i style="left:76%;top:12%;width:20px;height:20px;background:var(--lime);animation-delay:-2s"></i><i style="left:92%;top:8%;width:30px;height:30px;background:var(--mag);animation-delay:-1s"></i><i style="left:58%;top:52%;width:16px;height:16px;background:var(--mag);animation-delay:-2.5s"></i><i style="left:62%;top:84%;width:56px;height:56px;background:var(--amber);animation-delay:-3s"></i><i style="left:91%;top:84%;width:34px;height:34px;background:var(--sky);animation-delay:-1.5s"></i></div>
+  <div class="cover-main" style="max-width:820px;position:relative">
+  <div class="eyebrow"><span class="sq"></span>第二堂　10:30–11:50</div>
+  <h1 style="font-size:72px"><span class="en">LESSON <b>2</b></span>溝通技巧提升</h1>
+  <p class="lede" style="font-size:22px">藥師每天都在溝通：對病人、對家屬、對醫師和護理師、對學生。這一堂不講大道理，給你五把鑰匙和可以直接說出口的句子。</p>
+  <div class="meta" style="grid-template-columns:repeat(3,minmax(0,max-content))"><div><small>五把鑰匙</small><strong>聽・白話・確認・同理・引導</strong></div><div><small>對話對照</small><strong>6 組</strong></div><div><small>演練</small><strong>4 次</strong></div></div>
+  </div>
+</section>
+<section class="slide" data-title="暖身投票：誰最難溝通">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>暖身投票　聊天室打數字</div>
+  <h2>工作上，你覺得誰最難溝通？</h2>
+  <div class="poll" data-poll style="--n:6">
+    <button style="--c:var(--mag)"><span><em>1</em>病人</span><b>0</b><i></i></button>
+    <button style="--c:var(--amber)"><span><em>2</em>家屬</span><b>0</b><i></i></button>
+    <button style="--c:var(--blue)"><span><em>3</em>醫師</span><b>0</b><i></i></button>
+    <button style="--c:var(--sky)"><span><em>4</em>護理師</span><b>0</b><i></i></button>
+    <button style="--c:var(--green)"><span><em>5</em>藥局同事</span><b>0</b><i></i></button>
+    <button style="--c:var(--ink)"><span><em>6</em>學生<br>新人</span><b>0</b><i></i></button>
+  </div>
+  <div class="pollbar"><span class="muted">點一下加 1 票，右鍵減 1 票</span><button class="pill" data-pollreset>歸零</button></div>
+  <div class="note" style="--c:var(--mag)"><b>投完請多打一句</b><span>在聊天室補一句「難在哪裡」。等一下的五把鑰匙，會對著大家寫的情況來講。</span></div>
+</section>
+<section class="slide" data-title="病人記得多少">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>為什麼說了，對方沒聽進去</div>
+  <h2>我們講得很清楚，病人走出藥局還記得多少？</h2>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,5fr) minmax(0,6fr)">
+    <div class="box bigstat">
+      <div><b>40–80%</b><span>醫療人員當面說的資訊，病人很快就忘記</span></div>
+      <div><b>近一半</b><span>病人記得的內容裡，有將近一半是記錯的</span></div>
+      <small class="muted">Kessels RPC. Patients' memory for medical information. J R Soc Med 2003;96:219–222.</small>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <div class="ladder">
+        <div style="--c:var(--blue)"><i>1</i><span><b>聽到</b><small>環境吵、聽力不好、講太快、正在擔心別的事</small></span></div>
+        <div style="--c:var(--amber)"><i>2</i><span><b>聽懂</b><small>術語、縮寫、一次講太多</small></span></div>
+        <div style="--c:var(--mag)"><i>3</i><span><b>記得</b><small>沒有重點順序、沒有寫下來、沒有請他說一次</small></span></div>
+        <div style="--c:var(--green)" class="mid"><i>4</i><span><b>做到</b><small>不覺得需要、怕副作用、生活配合不了</small></span></div>
+      </div>
+      <div class="note" style="--c:var(--blue)"><b>溝通的目標</b><span>我們常停在「我講完了」。溝通的終點是第 4 層：他回家真的做到。每往上一層，都需要不同的方法。</span></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="迷思：溝通 93% 靠非語言？">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>一個常見的迷思　聊天室打 1 或 2</div>
+  <h2>「溝通 55% 靠表情、38% 靠語氣、只有 7% 靠內容」，對嗎？</h2>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,5fr) minmax(0,6fr)">
+    <div class="box quiz" data-quiz><p class="q">你覺得這句話可以用在用藥指導嗎？</p><div class="opts"><button>1　可以，所以態度比內容重要</button><button data-ok>2　不行，這個數字被用錯地方了</button></div><p class="exp" hidden>這組數字來自 Mehrabian 1967 年的實驗，情境是「說的話和語氣、表情互相矛盾時，聽的人相信哪一個」，談的是好惡與情緒。研究者本人也說過，不能套用到一般的訊息傳遞。</p></div>
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <div class="box rule row" style="--c:var(--amber)"><i>1</i><div><h3>內容與態度都要</h3><p>內容錯了，態度再好也沒用；態度不對，內容再正確，病人也聽不進去。</p></div></div>
+      <div class="box rule row" style="--c:var(--blue)"><i>2</i><div><h3>不一致時，對方信態度</h3><p>嘴巴說「有問題再問我」，眼睛看著螢幕、手在拿下一張處方。病人收到的是「不要問」。</p></div></div>
+      <div class="box rule row" style="--c:var(--green)"><i>3</i><div><h3>數字要回頭看出處</h3><p>培訓課常引用的數字，不一定是原本研究的意思。這也是藥師最擅長的事。</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="五把鑰匙">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>第二堂的地圖</div>
+  <h2>五把鑰匙：對病人、對團隊都用得上</h2>
+  <div class="types7">
+    <a class="t7" href="#s48" style="--c:var(--blue)"><i>1</i><b>聽</b><small>先問一句開放的問題，讓他講完，再開始說明。</small><span class="tag">開場問句</span></a>
+    <a class="t7" href="#s49" style="--c:var(--amber)"><i>2</i><b>白話</b><small>把術語換成生活的話，一次最多講三件事。</small><span class="tag">術語翻譯</span></a>
+    <a class="t7" href="#s50" style="--c:var(--green)"><i>3</i><b>確認</b><small>請他用自己的話說一次，確認的是我有沒有講清楚。</small><span class="tag">回示教 Teach-back</span></a>
+    <a class="t7" href="#s52" style="--c:var(--mag)"><i>4</i><b>同理</b><small>先接住情緒，再處理事情。</small><span class="tag">NURSE</span></a>
+    <a class="t7" href="#s54" style="--c:var(--sky)"><i>5</i><b>引導</b><small>不勸、不嚇，讓他自己說出想改變的理由。</small><span class="tag">動機式晤談 OARS</span></a>
+  </div>
+  <div class="note" style="--c:var(--blue)"><b>怎麼用</b><span>前三把處理「聽懂、記得」，後兩把處理「願意做」。忙的時候至少用第 3 把：請他說一次，30 秒就能做。</span></div>
+</section>
+<section class="slide" data-title="鑰匙① 聽：先讓他講完">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>鑰匙①　聽</div>
+  <h2>先聽 30 秒：你會知道接下來該講哪一句</h2>
+  <div class="vs">
+    <div class="bad"><h3>✗ 直接開始講</h3>
+      <p class="bub me"><small>藥師</small>王先生，這是降血壓的藥，一天一次早上吃，可能會頭暈，起來要慢一點…</p>
+      <p class="bub pt"><small>病人</small>（點頭）好。</p>
+      <p class="why">病人其實已經吃三年了。他今天想問的是「最近腳會腫」，但沒有機會開口。</p></div>
+    <div class="good"><h3>✓ 先問一句</h3>
+      <p class="bub me"><small>藥師</small>王先生，這幾種藥您之前吃過嗎？吃的時候有沒有什麼不舒服，或想問的？</p>
+      <p class="bub pt"><small>病人</small>吃很久了啦，只是最近腳會腫，不知道有沒有關係。</p>
+      <p class="why">30 秒就找到今天真正要處理的事，省下重講一遍的時間。</p></div>
+  </div>
+  <div class="cols" style="--n:3;flex:none;max-height:none">
+    <div class="note" style="--c:var(--blue)"><b>停</b><span>手上的事停一下，身體轉向他。</span></div><div class="note" style="--c:var(--amber)"><b>看</b><span>看著他，不看螢幕。戴口罩時眼神更重要。</span></div><div class="note" style="--c:var(--green)"><b>應</b><span>用他的話回一句：「所以是最近腳會腫」。</span></div>
+  </div>
+</section>
+<section class="slide" data-title="鑰匙② 白話：一次三件事">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>鑰匙②　白話　先在心裡翻譯，再點開看</div>
+  <h2>把我們習慣的說法，換成病人聽得懂的話</h2>
+  <div class="flips" style="--n:3;--mh:430px">
+    <button class="flip" style="--c:var(--amber)"><span class="f">「這個藥要空腹吃」</span><span class="b">「吃飯<b>前一小時</b>，或吃完飯<b>兩小時後</b>再吃。」<br><small>「空腹」每個人理解不同，給時間最清楚。實際間隔依藥品而定。</small></span><span class="tap">點一下看答案</span></button>
+    <button class="flip" style="--c:var(--mag)"><span class="f">「有副作用要回診」</span><span class="b">「如果出現<b>（具體症狀）</b>，先停藥，<b>當天</b>打這支電話或回來找我們。」<br><small>講出看得到的症狀、該做的動作、時間。</small></span><span class="tap">點一下看答案</span></button>
+    <button class="flip" style="--c:var(--blue)"><span class="f">「這是 PRN 的藥」</span><span class="b">「這包是<b>痛的時候才吃</b>，不痛不用吃。兩次之間至少隔<b>（幾）小時</b>。」</span><span class="tap">點一下看答案</span></button>
+    <button class="flip" style="--c:var(--green)"><span class="f">「要注意交互作用」</span><span class="b">「這個藥<b>不要跟（某樣東西）一起吃</b>。去別的地方看病或買藥，記得把藥袋給對方看。」</span><span class="tap">點一下看答案</span></button>
+    <button class="flip" style="--c:var(--sky)"><span class="f">「請遵照醫囑服用」</span><span class="b">「<b>每天早上吃一顆</b>。就算覺得好了，也要吃到<b>回診那天</b>，不要自己停。」</span><span class="tap">點一下看答案</span></button>
+    <button class="flip" style="--c:var(--ink)"><span class="f">「這個藥要長期控制」</span><span class="b">「這個藥不是吃了馬上有感覺，是<b>每天保養</b>用的。沒有不舒服也要吃，才不會突然出狀況。」</span><span class="tap">點一下看答案</span></button>
+  </div>
+  <div class="note" style="--c:var(--amber)"><b>三個原則</b><span><b>一次最多三件事</b>，最重要的先講。<b>用數字和時間</b>取代「適量、定時、偶爾」。<b>指著藥袋講</b>，眼睛和耳朵一起收。</span></div>
+</section>
+<section class="slide" data-title="鑰匙③ 確認：回示教">
+  <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>鑰匙③　確認　回示教 Teach-back</div>
+  <h2>「這樣聽得懂嗎？」得到的答案永遠是「懂」</h2>
+  <div class="vs">
+    <div class="bad"><h3>✗ 問他懂不懂</h3>
+      <p class="bub me"><small>藥師</small>這樣聽得懂嗎？有沒有問題？</p>
+      <p class="bub pt"><small>病人</small>懂、懂，沒有問題。</p>
+      <p class="why">是非題只能回答「懂」。不懂的人不好意思說，也不知道自己哪裡不懂。</p></div>
+    <div class="good"><h3>✓ 請他說一次，責任放在自己身上</h3>
+      <p class="bub me"><small>藥師</small>我剛剛講得比較快，怕有漏掉。您回家之後，這個藥打算怎麼吃？說給我聽聽看。</p>
+      <p class="bub pt"><small>病人</small>早上吃一顆…晚上那個是…痛才吃？</p>
+      <p class="why">馬上知道哪裡要補講。只補他說錯的那一句，再請他說一次。</p></div>
+  </div>
+  <div class="cols" style="--n:3;flex:none;max-height:none">
+    <div class="note" style="--c:var(--green)"><b>講一小段就確認</b><span>講兩三句，停一下確認，再往下。不要整段講完才問。</span></div><div class="note" style="--c:var(--blue)"><b>問、說、再問</b><span>先問他已經知道什麼，補他不知道的，再問他聽到什麼。</span></div><div class="note" style="--c:var(--amber)"><b>操作型的請他做一次</b><span>吸入器、胰島素筆、眼藥水：請他做給你看。</span></div>
+  </div>
+  <p class="src">Agency for Healthcare Research and Quality. Health Literacy Universal Precautions Toolkit, Tool 5: Use the Teach-Back Method.</p>
+</section>
+<section class="slide" data-title="演練：寫一句回示教">
+  <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>演練①　聊天室寫一句　60 秒</div>
+  <h2>換你寫：不讓病人覺得被考試的回示教問句</h2>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,6fr) minmax(0,5fr)">
+    <div class="box" style="display:flex;flex-direction:column;justify-content:space-evenly;gap:14px">
+      <h3 style="font-size:24px">情境</h3>
+      <p style="font-size:22px;line-height:1.6">72 歲的陳阿嬤第一次領骨質疏鬆的口服藥，<b>一週吃一次</b>。你剛說明完：早上起床空腹、配一大杯白開水、吃完半小時內不要躺下。</p>
+      <p style="font-size:22px;line-height:1.6;font-weight:900">請在聊天室寫一句：你會怎麼請阿嬤說一次？</p>
+      <div class="timer" data-sec="60"><b>1:00</b><button class="pill">開始</button><button class="pill" data-r>重設</button></div>
+    </div>
+    <div class="flips" style="--n:1;--mh:none;max-height:none">
+      <button class="flip" style="--c:var(--green)"><span class="f">參考說法 A</span><span class="b">「阿嬤，這個藥比較特別，我怕我沒講清楚。您下次要吃的那天早上，會怎麼做？從起床開始說給我聽。」</span><span class="tap">點一下看</span></button>
+      <button class="flip" style="--c:var(--blue)"><span class="f">參考說法 B</span><span class="b">「回去如果女兒問您這個藥怎麼吃，您會怎麼跟她說？」</span><span class="tap">點一下看</span></button>
+      <button class="flip" style="--c:var(--mag)"><span class="f">要避開的說法</span><span class="b">「我剛剛講的，您重複一次給我聽。」聽起來像考試，阿嬤答不出來會很難堪。</span><span class="tap">點一下看</span></button>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="鑰匙④ 同理：NURSE">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>鑰匙④　同理　NURSE 五句話</div>
+  <h2>情緒沒有被接住，後面講什麼都進不去</h2>
+  <div class="nurse">
+    <div style="--c:var(--mag)"><i>N</i><b>說出情緒</b><small>Naming</small><p>「等這麼久，真的會很火大。」</p></div>
+    <div style="--c:var(--amber)"><i>U</i><b>表示理解</b><small>Understanding</small><p>「藥一下子變這麼多種，會擔心是正常的。」</p></div>
+    <div style="--c:var(--blue)"><i>R</i><b>肯定對方</b><small>Respecting</small><p>「您每天幫媽媽排藥，真的很用心。」</p></div>
+    <div style="--c:var(--green)"><i>S</i><b>表示支持</b><small>Supporting</small><p>「我們一種一種看，我陪您弄清楚。」</p></div>
+    <div style="--c:var(--sky)"><i>E</i><b>多問一點</b><small>Exploring</small><p>「您最擔心的是哪一個部分？」</p></div>
+  </div>
+  <div class="note" style="--c:var(--mag)"><b>怎麼用</b><span>不用五句都說。聽到情緒時，先挑一句說出口，停兩秒，再處理事情。最常用的是 N 和 E：說出情緒，再問他最擔心什麼。</span></div>
+  <p class="src">NURSE statements：Back AL, Arnold RM, Tulsky JA. Mastering Communication with Seriously Ill Patients. Cambridge University Press, 2009.</p>
+</section>
+<section class="slide" data-title="情境：等很久、很生氣的病人">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>對話對照　生氣的病人</div>
+  <h2>「我等了四十分鐘！你們到底在幹嘛！」</h2>
+  <div class="vs">
+    <div class="bad"><h3>✗ 先解釋</h3>
+      <p class="bub me"><small>藥師</small>先生，今天病人真的很多，我們都是照號碼來，每個人都在等。</p>
+      <p class="bub pt"><small>病人</small>所以是我的錯嗎？！</p>
+      <p class="why">解釋的內容都是真的，但他聽到的是「你不應該生氣」。</p></div>
+    <div class="good"><h3>✓ 先接情緒，再給能做的事</h3>
+      <p class="bub me"><small>藥師</small>等了四十分鐘，真的很久，換作是我也會生氣，不好意思。我現在馬上幫您看進度。</p>
+      <p class="bub me"><small>藥師</small>您的藥有一項需要再跟醫師確認，大概還要五分鐘。您要在這裡等，還是我好了叫您？</p>
+      <p class="why">說出情緒 → 具體道歉 → 說明現在能做什麼 → 給他一個選擇。</p></div>
+  </div>
+  <div class="note" style="--c:var(--amber)"><b>保護自己也很重要</b><span>同理是接住情緒，不是接受辱罵或威脅。對方出現人身攻擊、推擠、威脅時，依院內暴力事件處理流程，離開現場、通知主管與警衛。</span></div>
+</section>
+<section class="slide" data-title="鑰匙⑤ 引導：動機式晤談">
+  <div class="eyebrow" style="--c:var(--sky)"><span class="sq"></span>鑰匙⑤　引導　動機式晤談 OARS</div>
+  <h2>病人不吃藥，越勸越不吃：換一個方法</h2>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,5fr) minmax(0,6fr)">
+    <div class="nurse col" >
+      <div style="--c:var(--blue)"><i>O</i><b>開放式問句</b><p>「您對吃這個藥，是怎麼想的？」</p></div>
+      <div style="--c:var(--green)"><i>A</i><b>肯定</b><p>「您會擔心傷腎，表示您很在意自己的身體。」</p></div>
+      <div style="--c:var(--amber)"><i>R</i><b>回映</b><p>「一方面怕血壓高出事，一方面又怕藥吃多了傷身。」</p></div>
+      <div style="--c:var(--mag)"><i>S</i><b>摘要</b><p>「所以您最希望的是藥越少越好，但也不想中風。」</p></div>
+    </div>
+    <div class="box scalebox">
+      <h3 style="font-size:22px">改變量尺：拉拉看</h3>
+      <p style="font-size:19px">「如果 0 分是完全不想吃、10 分是一定會每天吃，您現在大概幾分？」</p>
+      <div class="scale" data-scale><input type="range" min="0" max="10" value="4" aria-label="改變量尺 0 到 10 分"><output>4</output></div>
+      <p class="ask" data-ask></p>
+      <p class="muted" style="font-size:16px">重點在下一句：問他「為什麼不是更低」，他會自己說出想吃藥的理由。問「為什麼不是 10 分」，他只會說出更多不吃的理由。</p>
+    </div>
+  </div>
+  <p class="src">Miller WR, Rollnick S. Motivational Interviewing: Helping People Change. Guilford Press.</p>
+</section>
+<section class="slide" data-title="對話對照：勸說與引導">
+  <div class="eyebrow" style="--c:var(--sky)"><span class="sq"></span>對話對照　不想吃降血壓藥的林伯伯</div>
+  <h2>「吃西藥會洗腎，我血壓不高的時候就不吃。」</h2>
+  <div class="vs">
+    <div class="bad"><h3>✗ 糾正與嚇</h3>
+      <p class="bub me"><small>藥師</small>伯伯，那是錯的觀念。血壓藥不會讓你洗腎，你不吃才會中風、才會洗腎。</p>
+      <p class="bub pt"><small>病人</small>我隔壁就是吃藥吃到洗腎的啦。（把藥袋收起來）</p>
+      <p class="why">我們越用力推，他越用力擋。他開始替「不吃藥」找理由。</p></div>
+    <div class="good"><h3>✓ 回映，再徵求同意給資訊</h3>
+      <p class="bub me"><small>藥師</small>您很怕腎臟壞掉，所以才想說能少吃就少吃。</p>
+      <p class="bub pt"><small>病人</small>對啊，我就怕洗腎。</p>
+      <p class="bub me"><small>藥師</small>我這邊有一些關於血壓和腎臟的資料，您想聽聽看嗎？…聽完之後，您覺得呢？</p>
+      <p class="why">先站到他那一邊，他才聽得進去。資訊要給，但先問他要不要聽。</p></div>
+  </div>
+  <div class="note" style="--c:var(--sky)"><b>三個字提醒自己</b><span><b>不勸</b>：不急著糾正。<b>不嚇</b>：恐嚇只有短期效果。<b>先問</b>：「我可以分享一個資訊嗎？」得到同意再說。</span></div>
+</section>
+<section class="slide" data-title="高齡與聽力不好的病人">
+  <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>特別情境　高齡、聽力不好</div>
+  <h2>阿公聽不清楚：不要喊，換個方式講</h2>
+  <div class="cols six" style="--n:3">
+    <div class="box rule" style="--c:var(--green)"><i>1</i><h3>面對面，讓他看到嘴型</h3><p>走到他前面再開口。隔著櫃台玻璃和口罩，他只收到一半的訊息。</p></div>
+    <div class="box rule" style="--c:var(--blue)"><i>2</i><h3>放慢、壓低，不要拉高</h3><p>年紀大通常先聽不到高音。喊得越尖越聽不到，聲音放低、一句一句說。</p></div>
+    <div class="box rule" style="--c:var(--amber)"><i>3</i><h3>一次一件事</h3><p>一句話只放一個指令，講完停一下，等他點頭或回應，再講下一句。</p></div>
+    <div class="box rule" style="--c:var(--mag)"><i>4</i><h3>寫下來、圈起來</h3><p>在藥袋上用粗筆寫大字、圈出時間。回家之後，藥袋就是你的替身。</p></div>
+    <div class="box rule" style="--c:var(--sky)"><i>5</i><h3>先確認眼鏡和助聽器</h3><p>「阿公，您的助聽器今天有戴嗎？」少了這一句，後面都白講。</p></div>
+    <div class="box rule" style="--c:var(--ink)"><i>6</i><h3>對他說，不是只對家屬說</h3><p>家屬在旁邊也先看著長輩講。他是吃藥的人，被跳過會不想配合。</p></div>
+  </div>
+  <div class="note" style="--c:var(--green)"><b>職能治療師的做法</b><span>吃藥是一項「日常活動」：看得到藥袋的字嗎？打得開瓶蓋嗎？記得住時間嗎？問一句「在家都是誰幫您排藥、怎麼排？」常常就找到問題。</span></div>
+</section>
+<section class="slide" data-title="失智者與家屬">
+  <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>特別情境　失智者與家屬</div>
+  <h2>失智的長輩不吃藥：三個原則，先不爭對錯</h2>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,7fr) minmax(0,3fr)">
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <div class="box rule row" style="--c:var(--mag)"><i>1</i><div><h3>不爭辯、不糾正</h3><p>「我已經吃過了！」不回「你明明沒吃」。改成「好，那我們配這杯水，把這顆也一起吃。」</p></div></div>
+      <div class="box rule row" style="--c:var(--blue)"><i>2</i><div><h3>一次一個動作，東西拿到眼前</h3><p>不說「把早上的藥吃一吃」。把一顆藥和水杯放到手上，說「來，喝水」。</p></div></div>
+      <div class="box rule row" style="--c:var(--green)"><i>3</i><div><h3>先接情緒，換個時間再試</h3><p>他生氣、害怕時先停。過十分鐘、換個人、換個說法再來一次，常常就願意了。</p></div></div>
+      <div class="note" style="--c:var(--amber)"><b>對家屬多問一句</b><span>「在家餵藥最困難的是什麼？」磨粉、劑型、次數、時間能不能簡化，是藥師最能幫上忙的地方，可以和醫師討論。</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0;justify-content:center">
+      <a class="fbcard" href="https://mattsue1003.github.io/dementia-talk/" target="_blank" rel="noopener" style="padding:14px"><img src="img/qr/dementia-talk.svg" alt="失智溝通紙偶劇場<br>29 個情境對話動畫 QR code" style="max-width:150px"><b style="font-size:18px">失智溝通紙偶劇場<br>29 個情境對話動畫</b><span class="fbbtn" style="background:var(--green)">開啟網站 ↗</span></a>
+      <p class="muted" style="font-size:15px;text-align:center">不肯吃藥、重複問、說東西被偷…每個情境都有「這樣說會卡住／這樣說比較順」的對照，可以給家屬看。</p>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="跨團隊：SBAR 疑義照會">
+  <div class="eyebrow" style="--c:var(--ink)"><span class="sq"></span>跨團隊　疑義照會　先排順序</div>
+  <h2>打給醫師之前，先把四句話排好</h2>
+  <div class="sortg" data-sort>
+    <div class="pool">
+      <button data-n="3"><b>評估</b>　依目前的腎功能，這個劑量可能偏高。</button>
+      <button data-n="1"><b>現況</b>　醫師您好，我是藥師○○，想跟您確認 5A 病房 12 床的一筆抗生素醫囑。</button>
+      <button data-n="4"><b>建議</b>　建議調整為（劑量與頻次），請問您的想法？</button>
+      <button data-n="2"><b>背景</b>　病人 78 歲，今天的腎功能數值比入院時下降。</button>
+    </div>
+    <ol class="slots"><li class="ph">點左邊的句子，排出打電話的順序</li></ol>
+  </div>
+  <div class="cols" style="--n:4;flex:none;max-height:none">
+    <div class="note" style="--c:var(--mag)"><b>S 現況</b><span>我是誰、哪一位病人、什麼事。</span></div><div class="note" style="--c:var(--amber)"><b>B 背景</b><span>只講跟這件事有關的資料。</span></div><div class="note" style="--c:var(--blue)"><b>A 評估</b><span>我看到的問題是什麼。</span></div><div class="note" style="--c:var(--green)"><b>R 建議</b><span>我建議怎麼做，再問對方的想法。</span></div>
+  </div>
+  <p class="src">SBAR：Institute for Healthcare Improvement. SBAR Tool: Situation-Background-Assessment-Recommendation.</p>
+</section>
+<section class="slide" data-title="被打斷或被拒絕時：CUS">
+  <div class="eyebrow" style="--c:var(--ink)"><span class="sq"></span>跨團隊　意見沒有被聽到的時候</div>
+  <h2>講了一次沒被聽到：用三句話逐步加重</h2>
+  <div class="cols" style="--n:3">
+    <div class="box rule tall" style="--c:var(--amber)"><i>C</i><h3>我擔心</h3><p>I am <b>C</b>oncerned.</p><p class="say">「醫師，這個劑量我有點擔心。」</p></div>
+    <div class="box rule tall" style="--c:var(--mag)"><i>U</i><h3>我覺得不妥</h3><p>I am <b>U</b>ncomfortable.</p><p class="say">「以他現在的腎功能，我覺得這樣給不太妥當。」</p></div>
+    <div class="box rule tall" style="--c:var(--ink)"><i>S</i><h3>這是安全問題</h3><p>This is a <b>S</b>afety issue.</p><p class="say">「這是病人安全的問題，我需要跟您確認之後才能發藥。」</p></div>
+  </div>
+  <div class="cols" style="--n:2;flex:none;max-height:none">
+    <div class="note" style="--c:var(--blue)"><b>說兩次</b><span>第一次沒有得到回應，就再清楚說一次。兩次都沒有結果，依院內流程往上報告，不要自己吞下來。</span></div><div class="note" style="--c:var(--green)"><b>對事、給選項</b><span>講看到的數據，不評論對方。帶著建議方案去，對方比較容易說好。</span></div>
+  </div>
+  <p class="src">CUS、Two-Challenge Rule：Agency for Healthcare Research and Quality. TeamSTEPPS.</p>
+</section>
+<section class="slide" data-title="帶教回饋：一分鐘教學法">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>帶教　實習生與新進藥師</div>
+  <h2>帶學生沒時間：一分鐘，五個步驟</h2>
+  <div class="nurse">
+    <div style="--c:var(--blue)"><i>1</i><b>請他先下判斷</b><p>「這張處方，你覺得有什麼問題？」</p></div>
+    <div style="--c:var(--sky)"><i>2</i><b>問他的依據</b><p>「你是看到什麼，才這樣想？」</p></div>
+    <div style="--c:var(--amber)"><i>3</i><b>教一個通則</b><p>「遇到腎功能變差的病人，先看這幾類藥。」</p></div>
+    <div style="--c:var(--green)"><i>4</i><b>說出他做對的</b><p>「你有主動去查檢驗值，這一步很關鍵。」</p></div>
+    <div style="--c:var(--mag)"><i>5</i><b>修正一個地方</b><p>「下次先確認病人的體重，再算劑量。」</p></div>
+  </div>
+  <div class="note" style="--c:var(--blue)"><b>為什麼有效</b><span>先讓他說，你才知道他卡在哪裡。稱讚要具體到「哪一個動作」，修正一次只給一個。五步驟走完不到兩分鐘，在櫃台旁邊就能做。</span></div>
+  <p class="src">Neher JO, Gordon KC, Meyer B, Stevens N. A five-step "microskills" model of clinical teaching. J Am Board Fam Pract 1992;5:419–424.</p>
+</section>
+<section class="slide" data-title="用 AI 練溝通：扮演病人">
+  <div class="eyebrow" style="--c:var(--sky)"><span class="sq"></span>兩堂課接起來　用 AI 練溝通</div>
+  <h2>請 ChatGPT 扮演病人：先在 AI 身上練，再上櫃台</h2>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,5fr) minmax(0,6fr)">
+    <figure class="shot" style="margin:0;height:100%"><div class="frame"><img src="img/v02_gpt_voice.jpg" alt="ChatGPT 語音對話按鈕"></div><figcaption><span>ChatGPT 輸入框右邊的圓形按鈕＝語音對話，像講電話一樣一來一往</span></figcaption></figure>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="prompt"><div class="lab">提示詞・AI 扮演病人<button class="copy">複製</button></div>請你扮演一位病人，跟我練習用藥指導。
+角色：林伯伯，70 歲，高血壓，覺得「西藥吃多會洗腎」，血壓不高的時候就自己停藥。講話直、有點不耐煩，用台灣人講話的口氣。
+規則：一次只說 1–2 句，等我回應；不要主動配合，我說得讓你覺得被理解，你才慢慢鬆口。
+我說「練習結束」時，請跳出角色，依「傾聽、白話、回示教、同理、引導」五項各給 1–5 分和一句具體建議。</div>
+      <div class="note" style="--c:var(--sky)"><b>怎麼帶學員</b><span>新進藥師各自用手機練 5 分鐘，再把 AI 給的回饋貼到群組討論。角色可以換：生氣的家屬、聽力不好的阿嬤、趕時間的醫師。</span></div>
+      <div class="note" style="--c:var(--mag)"><b>記得</b><span>角色用虛構的，不要拿真實病人的資料當劇本。AI 的評分是參考，最後由帶教藥師給回饋。</span></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="用 AI 改寫衛教：白話、長者版">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>兩堂課接起來　AI 幫你白話</div>
+  <h2>同一份衛教內容，請 AI 改成三個版本</h2>
+  <div class="cols" style="--n:2">
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="prompt"><div class="lab">提示詞・白話與長者版<button class="copy">複製</button></div>以下是一段衛教內容（貼上）。請不要增加或改變任何醫藥資訊，只改寫說法，產出三個版本：
+1. 白話版：國中程度看得懂，不用術語和縮寫
+2. 長者口語版：像面對面跟阿公阿嬤講話，一句一個重點，最多三個重點
+3. 藥袋小抄：三行以內，每行 12 字內，可以用粗筆寫在藥袋上
+最後列出你改寫時不確定意思的地方。</div>
+      <div class="prompt"><div class="lab">提示詞・幫我檢查說明稿<button class="copy">複製</button></div>這是我準備對病人說的話（貼上）。請用病人的角度讀一次，告訴我：哪些詞他可能聽不懂、哪一句太長、我一次講了幾件事、哪裡可以加一句回示教。只給建議，不要改動醫藥內容。</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="box rule" style="--c:var(--amber)"><i>1</i><h3>你提供內容，AI 只改說法</h3><p>貼上你核對過的衛教內容，明確寫「不要增加資訊」。不要請它從零寫藥品衛教。</p></div>
+      <div class="box rule" style="--c:var(--blue)"><i>2</i><h3>改完對照原文</h3><p>逐句看數字、時間、禁忌有沒有被改掉或漏掉。白話之後意思跑掉，是最常見的錯。</p></div>
+      <div class="box rule" style="--c:var(--green)"><i>3</i><h3>找一個人試讀</h3><p>請非醫療背景的同事或家人看一次，請他說說看「這個藥怎麼吃」。這就是回示教。</p></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="情境演練：你會怎麼說">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>演練②　聊天室寫一句　每題 60 秒</div>
+  <h2>三個情境：先寫你的說法，再看參考</h2>
+  <div class="flips" style="--n:3;--mh:470px">
+    <button class="flip" style="--c:var(--mag)"><span class="f">情境 1　家屬<br><small>「我媽這麼多藥，一定是你們醫院亂開！我要全部停掉！」</small></span><span class="b"><b>同理＋多問</b><br>「藥這麼多種，您看了一定很擔心。您最不放心的是哪幾種？我們一種一種對，看哪些可以跟醫師討論調整。」</span><span class="tap">點一下看參考說法</span></button>
+    <button class="flip" style="--c:var(--blue)"><span class="f">情境 2　醫師<br><small>電話那頭很忙：「照開就對了，我在開刀。」</small></span><span class="b"><b>SBAR 精簡版＋CUS</b><br>「醫師，只要 20 秒。12 床腎功能今天下降，這個劑量我擔心偏高，建議先減量，可以嗎？這是病人安全的問題，我需要您確認。」</span><span class="tap">點一下看參考說法</span></button>
+    <button class="flip" style="--c:var(--green)"><span class="f">情境 3　新進藥師<br><small>發錯藥被你攔下，低著頭說：「對不起，我很笨。」</small></span><span class="b"><b>一分鐘教學法</b><br>「還好有攔下來。你覺得是哪一步出狀況？…你有主動核對藥名，這個很好。下次拿藥的時候，多做一次『指著唸出來』。」</span><span class="tap">點一下看參考說法</span></button>
+  </div>
+  <div class="pollbar"><div class="timer" data-sec="60"><b>1:00</b><button class="pill">開始</button><button class="pill" data-r>重設</button></div><span class="muted">參考說法只是其中一種。聊天室裡大家寫的，常常比這裡的更好。</span></div>
+</section>
+<section class="slide" data-title="第二堂測驗">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>第二堂　課後測驗　聊天室打答案</div>
+  <h2>第二堂：三題確認帶走了什麼</h2>
+  <div class="cols" style="--n:3">
+    <div class="box quiz" data-quiz><p class="q">1. 下列哪一句是比較好的回示教問法？</p><div class="opts"><button>「這樣聽得懂嗎？」</button><button data-ok>「我怕我沒講清楚，您回家會怎麼吃？說給我聽聽看。」</button><button>「我剛講的重複一次。」</button></div><p class="exp" hidden>把責任放在自己身上，請他用自己的話說。是非題和命令句都得不到真正的答案。</p></div>
+    <div class="box quiz" data-quiz><p class="q">2. 病人很生氣地抱怨等太久，第一句話最適合說什麼？</p><div class="opts"><button>解釋今天病人很多</button><button>請他冷靜一點</button><button data-ok>說出他的情緒並道歉，再說現在能做什麼</button></div><p class="exp" hidden>先接情緒，再處理事情。解釋和「請冷靜」都會讓他覺得沒有被聽到。</p></div>
+    <div class="box quiz" data-quiz><p class="q">3. 用 SBAR 做疑義照會，「建議調整為某劑量，請問您的想法？」是哪一段？</p><div class="opts"><button>S 現況</button><button>A 評估</button><button data-ok>R 建議</button></div><p class="exp" hidden>R 建議。帶著具體方案去，並留一個問句給對方，溝通會快很多。</p></div>
+  </div>
+</section>
+<section class="slide" data-title="帶走清單">
+  <div class="eyebrow" style="--c:var(--lime)"><span class="sq"></span>明天上班就能做</div>
+  <h2>挑三件事，明天就試一次</h2>
+  <div class="cols" style="--n:2">
+    <ul class="check">
+      <li><label><input type="checkbox" id="h1"><span><b>把一份常用的衛教內容</b>，請 AI 改成白話版與藥袋小抄，再自己核對</span></label></li>
+      <li><label><input type="checkbox" id="h2"><span><b>下一次教學前</b>，先放一題投票或是非題當開場</span></label></li>
+      <li><label><input type="checkbox" id="h3"><span><b>用 Gemini Canvas 做一個搶答網頁</b>，科內會議試玩一次</span></label></li>
+      <li><label><input type="checkbox" id="h4"><span><b>明天第一位病人</b>，說明前先問一句「有沒有想問的」</span></label></li>
+      <li><label><input type="checkbox" id="h5"><span><b>把「聽得懂嗎」換成「您回家會怎麼吃」</b>，做三次回示教</span></label></li>
+      <li><label><input type="checkbox" id="h6"><span><b>下一通疑義照會電話</b>，先在紙上寫好 SBAR 四句再撥</span></label></li>
+    </ul>
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <div class="note" style="--c:var(--blue)"><b>第一堂一句話</b><span>AI 幫你省下備課的時間，省下來的時間拿去設計互動：問、玩、做。</span></div>
+      <div class="note" style="--c:var(--mag)"><b>第二堂一句話</b><span>溝通的終點是對方做到。先聽、說白話、請他說一次、接住情緒、讓他自己說出理由。</span></div>
+      <div class="note" style="--c:var(--amber)"><b>兩條線</b><span>病人資料不進 AI；AI 給的藥物資訊一定核對。</span></div>
+      <div class="note" style="--c:var(--lime)"><b>勾選</b><span>打勾會記在這台電腦的瀏覽器裡，下次打開還在。</span></div>
+    </div>
+  </div>
+</section>
+<section class="slide cover" data-title="謝謝聆聽">
+  <div class="confetti" aria-hidden="true">
+    <i style="left:6%;top:10%;width:30px;height:30px;background:var(--mag)"></i>
+    <i style="left:93%;top:72%;width:22px;height:22px;background:var(--lime);animation-delay:-2s"></i>
+    <i style="left:48%;top:6%;width:18px;height:18px;background:var(--sky);animation-delay:-1s"></i>
+    <i style="left:56%;top:84%;width:40px;height:40px;background:var(--amber);animation-delay:-3s"></i>
+  </div>
+  <div class="eyebrow"><span class="sq"></span>謝謝聆聽　歡迎在聊天室提問</div>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,1fr) auto;align-items:center;position:relative">
+    <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+      <h2 style="font-size:44px;font-family:var(--f-display)">Happiness is not a goal…<br>it's a by-product of a life well lived.</h2>
+      <p class="lede">快樂不是一個目標，它是踏實人生的副產品。（Eleanor Roosevelt）</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a class="pill" href="https://www.facebook.com/chungmenghsiu" target="_blank" rel="noopener" style="text-decoration:none;color:var(--ink)">鍾孟修 臉書</a>
+        <a class="pill" href="https://www.facebook.com/profile.php?id=100063748491881" target="_blank" rel="noopener" style="text-decoration:none;color:var(--ink)">粉絲專頁</a>
+      </div>
+    </div>
+    <div class="endqrs">
+      <a class="fbcard" href="https://mattsue1003.github.io/pharm-ai-communication/" target="_blank" rel="noopener"><img src="img/qr-deck.svg" alt="本簡報 QR code"><b>帶走<br>這份簡報</b><span class="fbbtn" style="background:var(--ink)">開啟簡報 ↗</span></a>
+      <a class="fbcard" href="https://www.facebook.com/profile.php?id=100063748491881" target="_blank" rel="noopener"><img src="img/qr-fb.svg" alt="粉絲專頁 QR code"><b>加入粉絲專頁<br>看更多作品</b><span class="fbbtn">前往粉絲專頁 ↗</span></a>
+      <a class="fbcard" href="https://mattsue1003.github.io/matt-intro/" target="_blank" rel="noopener"><img src="img/qr-intro.svg" alt="自我介紹網站 QR code"><b>認識講師<br>自我介紹網站</b><span class="fbbtn" style="background:var(--blue)">開啟網站 ↗</span></a>
+    </div>
+  </div>
+  <p class="muted" style="font-size:13px;position:relative">設計｜愛迪樂 鍾孟修 職能治療師　簡報內的藥學例子為教學示意，臨床應用請依仿單與院內規範</p>
+</section>
+<style>
+/* 審查修正 11/15：手機版 */
+@media (max-width:900px){
+  body.scroll .slide>.cols{max-height:none!important}
+  body.scroll .slide>.cols>figure.shot{height:auto!important}
+  .note{flex-direction:column;align-items:stretch!important;gap:4px}
+  .note>*{text-align:left}
+  .copy{min-height:36px;padding:6px 16px;font-size:13px}
+  .cover h2[style*="font-size:44px"]{font-size:30px!important}
+  .tbl:has(table.cards){overflow:visible}
+  table.cmp.cards tr.hd{display:none}
+  table.cmp.cards,table.cmp.cards tbody,table.cmp.cards tr,table.cmp.cards td{display:block;width:auto!important}
+  table.cmp.cards tr{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:10px;background:var(--paper)}
+  table.cmp.cards td{border:0;padding:4px 0;white-space:normal!important}
+  table.cmp.cards td:first-child{font-size:17px;padding-bottom:6px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+  table.cmp.cards td[data-label]::before{content:attr(data-label);display:block;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--lc,var(--muted))}
+}
+</style>
+<style>
+/* ── 藥師版新增元件 ── */
+.src{font-size:12.5px;color:var(--muted);line-height:1.4}
+.slide>.cols>.note{justify-content:center;gap:4px}
+.agenda .brk{font-size:15px;color:var(--ink);font-weight:900;padding:2px 0}
+.agenda a{padding:2px 0}.agenda{gap:3px 28px}.agenda small{font-size:12.5px;line-height:1.3}.agenda strong{font-size:16.5px}
+.slide[data-title^="出題"] .prompt,.slide[data-title^="用 AI 改寫"] .prompt{font-size:15.5px;line-height:1.6;padding:10px 14px}
+.slide[data-title^="出題"] .box.rule,.slide[data-title^="用 AI 改寫"] .box.rule{padding:12px 18px;gap:6px}.slide[data-title^="出題"] .box.rule p,.slide[data-title^="用 AI 改寫"] .box.rule p{font-size:17.5px;line-height:1.5}
+
+/* 規則卡 */
+.box.rule{display:flex;flex-direction:column;justify-content:space-evenly;gap:10px;border-top:6px solid var(--c);padding:20px 22px}
+.box.rule>i{font-style:normal;width:44px;height:44px;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:22px;flex:none}
+.box.rule h3{font-size:25px;line-height:1.3}
+.box.rule p{font-size:18.5px;line-height:1.6}
+.box.rule .say{background:color-mix(in srgb,var(--c) 12%,var(--paper));border-radius:8px;padding:10px 12px;font-weight:700;font-size:17.5px}
+.box.rule.tall h3{font-size:30px}.box.rule.tall p{font-size:20px}.box.rule.tall .say{font-size:19px}
+.box.rule.row{flex-direction:row;align-items:center;gap:18px;border-top:1px solid var(--line);border-left:6px solid var(--c);flex:1}
+.box.rule.row h3{margin-bottom:4px}
+.slide>.cols.six{grid-auto-rows:minmax(0,1fr)}
+.cols.six .box.rule{padding:14px 18px;gap:6px}.cols.six .box.rule>i{width:36px;height:36px;font-size:18px}.cols.six .box.rule h3{font-size:22px}.cols.six .box.rule p{font-size:17.5px;line-height:1.5}
+.keys.big li{font-size:18.5px;line-height:1.55}.keys.big{gap:12px;flex:1;justify-content:space-evenly}
+.types7 .t7 b{font-size:24px}.types7 .t7 small{font-size:17px;line-height:1.55}.types7 .t7 i{font-size:40px}.types7 .t7{gap:10px;padding:20px 18px}.types7 .t7 .tag{white-space:normal;font-size:13px}
+.mech p{font-size:17.5px}.mech h3{font-size:32px}
+
+/* 投票 */
+.poll{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:16px;flex:1;min-height:0;max-height:400px}
+.poll button{position:relative;overflow:hidden;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);padding:18px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;min-height:180px}
+.poll button:hover{border-color:var(--ink)}
+.poll button span{position:relative;z-index:1;font-size:25px;font-weight:900;line-height:1.35}
+.poll button em{display:grid;place-items:center;font-style:normal;width:40px;height:40px;border-radius:10px;background:var(--c);color:#fff;font-family:var(--f-display);font-size:22px;margin-bottom:10px}
+.poll button b{position:relative;z-index:1;font-family:var(--f-display);font-weight:900;font-size:64px;line-height:1;font-variant-numeric:tabular-nums}
+.poll button i{position:absolute;left:0;right:0;bottom:0;height:var(--h,0%);background:color-mix(in srgb,var(--c) 24%,var(--paper));transition:height .35s}
+.pollbar{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px}
+
+/* 測驗 */
+.box.quiz{display:flex;flex-direction:column;justify-content:flex-start!important;gap:14px;padding:22px}
+.quiz .q{font-size:21px;font-weight:900;line-height:1.5}
+.quiz .opts{display:flex;flex-direction:column;gap:10px}
+.quiz .opts button{text-align:left;border:1.5px solid var(--line);border-radius:10px;padding:12px 16px;font-size:19px;line-height:1.45;background:var(--paper);cursor:pointer}
+.quiz .opts button:hover{border-color:var(--ink)}
+.quiz .opts button.ok{background:color-mix(in srgb,var(--green) 20%,var(--paper));border-color:var(--green);font-weight:900}
+.quiz .opts button.no{background:color-mix(in srgb,var(--mag) 10%,var(--paper));border-color:var(--mag);color:var(--muted);text-decoration:line-through}
+.quiz .exp{font-size:17.5px;line-height:1.6;background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:auto}
+
+/* 排序 */
+.sortg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;flex:1;min-height:0;max-height:440px}
+.sortg .pool,.sortg .slots{display:flex;flex-direction:column;gap:10px;margin:0;padding:16px;border-radius:14px;list-style:none;justify-content:space-evenly}
+.sortg .pool{background:var(--soft)}.sortg .slots{border:2px dashed var(--line)}
+.sortg .pool button,.sortg .slots li{font-size:20px;font-weight:700;line-height:1.45;padding:12px 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--paper);text-align:left}
+.sortg .pool button{cursor:pointer}.sortg .pool button:hover{background:var(--ink);color:var(--paper)}
+.sortg .slots li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;border-color:var(--green);background:color-mix(in srgb,var(--green) 10%,var(--paper))}
+.sortg .slots li i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-family:var(--f-display);font-weight:900}
+.sortg .slots li.ph{display:block;border:0;background:none;color:var(--muted);font-weight:500;text-align:center}
+.sortg .slots li.fin{display:block;border:0;background:var(--lime);text-align:center;font-weight:900}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* 配對 */
+.matchg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:40px;flex:1;min-height:0;max-height:440px}
+.matchg>div{display:flex;flex-direction:column;gap:10px;justify-content:space-evenly}
+.matchg button{font-size:21px;font-weight:700;padding:12px 18px;border-radius:10px;border:1.5px solid var(--ink);background:var(--paper);text-align:left;cursor:pointer;line-height:1.4}
+.matchg .l button{font-family:var(--f-display);font-weight:900;font-size:28px;text-align:center}
+.matchg button.sel{background:var(--ink);color:var(--paper)}
+.matchg button.ok{background:color-mix(in srgb,var(--green) 20%,var(--paper));border-color:var(--green);cursor:default}
+
+/* 翻開卡 */
+.flips{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:16px;flex:1;min-height:0;max-height:var(--mh,520px)}
+.flip{border:1.5px solid var(--line);border-top:6px solid var(--c);border-radius:14px;background:var(--paper);padding:18px 20px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:10px;justify-content:space-between;min-height:0}
+.flip:hover{border-color:var(--ink);border-top-color:var(--c)}
+.flip .f{font-weight:900;font-size:23px;line-height:1.4}.flip .f small{display:block;font-weight:500;font-size:18px;line-height:1.55;margin-top:8px;color:var(--ink)}
+.flip .b{display:none;font-size:19.5px;line-height:1.6;background:color-mix(in srgb,var(--c) 12%,var(--paper));border-radius:10px;padding:12px 14px}
+.flip .b small{display:block;font-size:15px;color:var(--muted);margin-top:6px;line-height:1.5}
+.flip.open .b{display:block}
+.flip .tap{font-size:13px;color:var(--muted);font-weight:800;letter-spacing:.06em}.flip.open .tap{display:none}
+
+/* 對話對照 */
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;flex:1;min-height:0;max-height:480px}
+.vs>div{border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:10px;justify-content:space-evenly;border:1px solid}
+.vs .bad{background:color-mix(in srgb,var(--mag) 7%,var(--paper));border-color:color-mix(in srgb,var(--mag) 35%,var(--paper))}
+.vs .good{background:color-mix(in srgb,var(--green) 9%,var(--paper));border-color:color-mix(in srgb,var(--green) 45%,var(--paper))}
+.vs h3{font-size:24px}.vs .bad h3{color:var(--mag)}.vs .good h3{color:#078a3d}
+.bub{font-size:19.5px;line-height:1.55;background:var(--paper);border-radius:14px;padding:10px 16px;border:1px solid var(--line);max-width:92%}
+.bub.me{align-self:flex-start;border-bottom-left-radius:4px}.bub.pt{align-self:flex-end;background:var(--soft);border-bottom-right-radius:4px}
+.bub small{display:block;font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.06em}
+.vs .why{font-size:17.5px;font-weight:700;line-height:1.55}
+
+/* NURSE／步驟條 */
+.nurse{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;flex:1;min-height:0;max-height:400px}
+.nurse>div{display:flex;flex-direction:column;gap:8px;justify-content:space-evenly;border:1px solid var(--line);border-top:6px solid var(--c);border-radius:12px;padding:18px 16px;background:var(--paper)}
+.nurse i{font-style:normal;font-family:var(--f-display);font-weight:900;font-size:52px;line-height:1;color:var(--c)}
+.nurse b{font-size:23px}.nurse small{font-family:var(--f-display);font-size:14px;color:var(--muted);font-weight:800;letter-spacing:.06em}
+.nurse p{font-size:19px;line-height:1.55;background:color-mix(in srgb,var(--c) 10%,var(--paper));border-radius:8px;padding:10px 12px}
+.nurse.col{grid-template-columns:minmax(0,1fr);max-height:none;gap:10px}
+.nurse.col>div{display:grid;grid-template-columns:54px 110px 1fr;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--line);border-left:6px solid var(--c)}
+.nurse.col i{font-size:40px}.nurse.col b{font-size:20px}.nurse.col p{font-size:18px}
+
+/* 量尺 */
+.scalebox{display:flex;flex-direction:column;justify-content:space-evenly!important;gap:12px;padding:22px 24px}
+.scale{display:grid;grid-template-columns:1fr 84px;gap:18px;align-items:center}
+.scale input{width:100%;accent-color:var(--blue);height:32px}
+.scale output{font-family:var(--f-display);font-weight:900;font-size:60px;line-height:1;text-align:center}
+.ask{font-size:21px;font-weight:900;line-height:1.5;background:color-mix(in srgb,var(--sky) 16%,var(--paper));border-radius:10px;padding:12px 16px}
+
+/* 大數字 */
+.box.bigstat{display:flex;flex-direction:column;justify-content:space-evenly!important;gap:16px;padding:26px 28px}
+.bigstat b{display:block;font-family:var(--f-display);font-weight:900;font-size:88px;line-height:1;color:var(--blue)}
+.bigstat div:nth-child(2) b{color:var(--mag);font-family:var(--f-body);font-size:76px}
+.bigstat span{display:block;font-size:22px;font-weight:700;line-height:1.45;margin-top:8px}
+.ladder div b{font-size:21px}.ladder div small{font-size:16px}.ladder{flex:1;justify-content:space-evenly}.ladder div{padding:12px 16px}
+.ladder div span{display:block}
+
+/* 計時 */
+.timer{display:flex;align-items:center;gap:12px}
+.timer b{font-family:var(--f-display);font-weight:900;font-size:48px;line-height:1;font-variant-numeric:tabular-nums;min-width:128px}
+.timer.xl b{font-size:120px;min-width:330px}.timer.xl .pill{font-size:18px;padding:8px 22px}
+.timer.end b{color:var(--mag)}
+
+@media (max-width:900px){
+  .poll,.sortg,.matchg,.flips,.vs,.nurse{grid-template-columns:minmax(0,1fr)!important;max-height:none}
+  .poll{grid-template-columns:repeat(2,minmax(0,1fr))!important}.poll button{min-height:130px}.poll button b{font-size:44px}
+  .flips{grid-auto-rows:auto}
+  .nurse.col>div{grid-template-columns:44px 1fr}.nurse.col p{grid-column:1/-1}
+  .box.rule.row{flex-direction:column;align-items:flex-start}
+  .timer.xl b{font-size:64px;min-width:0}
+  .bigstat b{font-size:60px}.bigstat div:nth-child(2) b{font-size:52px}
+  .pollbar{flex-direction:column;align-items:flex-start}
+}
+.flips.big .flip{justify-content:center;align-items:center;text-align:center}.flips.big .flip .f{font-family:var(--f-display),var(--f-body);font-size:46px;color:var(--c)}.flips.big .flip.open .f{font-size:24px}.flips.big .flip .b{font-size:22px;text-align:left}
+.mech p{font-size:19px}.mech .say{font-size:17.5px!important}
+.quiz .q{font-size:23px}.quiz .opts button{font-size:21px;padding:14px 18px}.quiz .opts{gap:12px}.quiz .exp{font-size:19px}
+.types7 .t7 b{font-size:30px}.types7 .t7 small{font-size:20px;line-height:1.6;color:var(--ink)}.types7 .t7 .tag{font-size:14px}
+.quiz .exp{margin-top:0}
+.box.rule.row{justify-content:flex-start}.box.rule.row>div{flex:1;min-width:0}
+.slide[data-title^="鑰匙②"] .flip .b{font-size:18px;padding:10px 12px;line-height:1.5}.slide[data-title^="鑰匙②"] .flip{padding:14px 18px;gap:6px}
+.slide[data-title^="演練："] .flip .b{font-size:18.5px;padding:10px 12px}.slide[data-title^="演練："] .flip{padding:12px 18px;gap:6px}
+.flip .f small{font-size:20px}
+.slide[data-title^="面向②"] .box.rule.row,.slide[data-title^="請代理人"] .box.rule.row{padding:8px 18px}
+.slide[data-title^="面向②"] .box.rule.row p,.slide[data-title^="請代理人"] .box.rule.row p{font-size:17.5px;line-height:1.5}
+.slide[data-title^="面向②"] .box.rule.row h3,.slide[data-title^="請代理人"] .box.rule.row h3{font-size:22px}
+.slide[data-title^="面向②"] .prompt,.slide[data-title^="請代理人"] .prompt{font-size:15px;line-height:1.6}
+a.box{transition:border-color .2s}a.box:hover{border-color:var(--ink)}
+</style>
+</div></main>
+
+<button class="navbtn prev" id="prev" aria-label="上一頁">←</button>
+<button class="navbtn next" id="next" aria-label="下一頁">→</button>
+<div class="ctas">
+  <a class="cta o" href="https://www.facebook.com/profile.php?id=100063748491881" target="_blank" rel="noopener">粉絲專頁</a>
+</div>
+<nav class="toc" id="toc" aria-label="目錄"><ol id="tocList"></ol></nav>
+<div class="lightbox" id="lb"><img alt=""></div>
+
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  const stage=document.getElementById('stage'), vp=document.getElementById('vp');
+  let cur=0;
+  const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  slides.forEach((s,i)=>s.id='s'+(i+1));
+  // TOC
+  const tl=document.getElementById('tocList');
+  slides.forEach((s,i)=>{const li=document.createElement('li');li.innerHTML=`<a href="#s${i+1}"><i>${i+1}</i><span>${s.dataset.title||''}</span></a>`;tl.appendChild(li)});
+  const toc=document.getElementById('toc');
+  function toggleToc(v){toc.classList.toggle('on',v??!toc.classList.contains('on'));}
+  document.getElementById('btnToc').onclick=()=>toggleToc();
+  toc.addEventListener('click',e=>{if(e.target.closest('a'))toggleToc(false)});
+  // mode
+  const mq=matchMedia('(max-width:900px)');
+  let scroll=mq.matches||store.get('pharmai-mode')==='scroll';
+  function applyMode(){document.body.classList.toggle('scroll',scroll);document.getElementById('btnMode').textContent=scroll?'逐頁簡報':'捲動閱讀';fit();if(!scroll)show(cur,false)}
+  document.getElementById('btnMode').onclick=()=>{scroll=!scroll;store.set('pharmai-mode',scroll?'scroll':'deck');applyMode();if(scroll)slides[cur].scrollIntoView()};
+  function fit(){if(scroll){stage.style.transform='';stage.style.width='';stage.style.height='';return}
+    const r=vp.getBoundingClientRect();const s=Math.min(r.width/1280,r.height/720);
+    stage.style.width=(r.width/s)+'px';stage.style.height=(r.height/s)+'px';stage.style.transform=`scale(${s})`}
+  addEventListener('resize',fit);
+  function show(i,push=true){cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach((s,j)=>s.classList.toggle('on',j===cur||scroll));
+    document.getElementById('prog').textContent=`${cur+1} / ${slides.length}`;
+    document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+    [...tl.querySelectorAll('a')].forEach((a,j)=>a.classList.toggle('cur',j===cur));
+    if(push&&location.hash!=='#s'+(cur+1))history.replaceState(null,'','#s'+(cur+1));
+    if(scroll&&push)slides[cur].scrollIntoView({behavior:'smooth'});}
+  function fromHash(){const m=location.hash.match(/^#s(\d+)$/);if(m)show(+m[1]-1,false)}
+  addEventListener('hashchange',()=>{fromHash();if(scroll)slides[cur].scrollIntoView()});
+  document.getElementById('prev').onclick=()=>show(cur-1);
+  document.getElementById('next').onclick=()=>show(cur+1);
+  // steppers
+  const steppers=slides.map(s=>{const st=s.querySelector('[data-stepper]');if(!st)return null;
+    const lis=[...st.querySelectorAll('.steps li')], img=st.querySelector('.frame img'), cap=st.querySelector('.cap'), bar=st.querySelector('.stepbar');
+    bar.innerHTML=lis.map(()=>'<i></i>').join('');
+    const o={i:0,n:lis.length,go(k){o.i=Math.max(0,Math.min(lis.length-1,k));lis.forEach((li,j)=>{li.classList.toggle('cur',j===o.i);li.classList.toggle('done',j<o.i)});
+      [...bar.children].forEach((b,j)=>b.classList.toggle('on',j<=o.i));
+      const L=lis[o.i];img.src=L.dataset.img;img.alt=L.dataset.cap;cap.textContent=`步驟 ${o.i+1}／${lis.length}　${L.dataset.cap}`;}};
+    lis.forEach(li=>{const im=document.createElement('img');im.className='inl';im.loading='lazy';im.src=li.dataset.img;im.alt=li.dataset.cap;im.addEventListener('click',e=>{e.stopPropagation();lb.querySelector('img').src=im.src;lb.classList.add('on')});li.querySelector('div').appendChild(im)});
+    lis.forEach((li,j)=>{li.tabIndex=0;li.addEventListener('click',()=>o.go(j));li.addEventListener('keydown',e=>{if(e.key==='Enter')o.go(j)})});
+    o.go(0);return o});
+  // keys
+  addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;
+    const st=steppers[cur];
+    if(e.key==='Escape'){toggleToc(false);lb.classList.remove('on');return}
+    if(e.key==='t'||e.key==='T'){toggleToc();return}
+    if(e.key==='f'||e.key==='F'){fs();return}
+    if(scroll)return;
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(cur+1)}
+    else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(cur-1)}
+    else if(e.key==='ArrowDown'&&st){e.preventDefault();if(st.i<st.n-1)st.go(st.i+1);else show(cur+1)}
+    else if(e.key==='ArrowUp'&&st){e.preventDefault();st.go(st.i-1)}
+    else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+  });
+  function fs(){const d=document;try{if(!d.fullscreenElement)d.documentElement.requestFullscreen().catch(()=>{});else d.exitFullscreen()}catch(e){}}
+  document.getElementById('btnFs').onclick=fs;
+  // copy
+  document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
+    const box=b.closest('.prompt');const t=[...box.childNodes].filter(n=>!(n.nodeType===1&&n.classList.contains('lab'))).map(n=>n.textContent).join('').trim();
+    const ok=()=>{b.textContent='已複製';b.classList.add('ok');setTimeout(()=>{b.textContent='複製';b.classList.remove('ok')},1600)};
+    const fb=()=>{const r=document.createRange();r.selectNodeContents(box);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已選取，按 Ctrl+C'};
+    try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}
+  }));
+  // lightbox
+  const lb=document.getElementById('lb');
+  document.querySelectorAll('.frame').forEach(f=>f.addEventListener('click',()=>{lb.querySelector('img').src=f.querySelector('img').src;lb.classList.add('on')}));
+  lb.onclick=()=>lb.classList.remove('on');
+  // checkboxes
+  document.querySelectorAll('.check input').forEach(c=>{c.checked=store.get('pharmai-'+c.id)==='1';c.addEventListener('change',()=>store.set('pharmai-'+c.id,c.checked?'1':'0'))});
+  // swipe
+  let x0=null;vp.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  vp.addEventListener('touchend',e=>{if(scroll||x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));x0=null});
+  applyMode();fromHash();show(cur,false);
+  if(scroll&&cur>0)requestAnimationFrame(()=>slides[cur].scrollIntoView());
+})();
+</script>
+<script>
+document.querySelectorAll('table.cmp').forEach(function(t){var hr=t.rows[0];if(!hr)return;var hs=[].slice.call(hr.cells);if(hs.length<3||hs[0].tagName!=='TH')return;t.classList.add('cards');hr.classList.add('hd');
+  [].slice.call(t.rows,1).forEach(function(r){[].slice.call(r.cells).forEach(function(c,j){if(j>0&&hs[j]){c.dataset.label=hs[j].textContent.trim();c.style.setProperty('--lc',getComputedStyle(hs[j]).color)}})})});
+</script>
+<script>
+// 藥師版新增互動：投票、測驗、排序、配對、翻開卡、量尺、計時
+(function(){
+  const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const done=b=>{try{b.blur()}catch(e){}};
+  // 投票
+  $$('[data-poll]').forEach(p=>{
+    const bs=$$('button',p);
+    const draw=()=>{const max=Math.max(1,...bs.map(b=>+b.dataset.v||0));bs.forEach(b=>{const v=+b.dataset.v||0;b.querySelector('b').textContent=v;b.querySelector('i').style.setProperty('--h',(v/max*100)+'%')})};
+    bs.forEach(b=>{b.addEventListener('click',()=>{b.dataset.v=(+b.dataset.v||0)+1;draw();done(b)});
+      b.addEventListener('contextmenu',e=>{e.preventDefault();b.dataset.v=Math.max(0,(+b.dataset.v||0)-1);draw()})});
+    const r=p.parentElement.querySelector('[data-pollreset]');if(r)r.addEventListener('click',()=>{bs.forEach(b=>b.dataset.v=0);draw();done(r)});
+  });
+  // 測驗
+  $$('[data-quiz]').forEach(q=>$$('.opts button',q).forEach(b=>b.addEventListener('click',()=>{
+    if(b.hasAttribute('data-ok')){b.classList.add('ok');q.querySelector('.exp').hidden=false}else b.classList.add('no');done(b)})));
+  // 排序
+  $$('[data-sort]').forEach(g=>{
+    const pool=g.querySelector('.pool'),slots=g.querySelector('.slots'),n=pool.children.length;let next=1;
+    $$('button',pool).forEach(b=>b.addEventListener('click',()=>{
+      if(+b.dataset.n!==next){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');done(b);return}
+      const ph=slots.querySelector('.ph');if(ph)ph.remove();
+      const li=document.createElement('li');li.innerHTML='<i>'+next+'</i><span>'+b.innerHTML+'</span>';slots.appendChild(li);b.remove();next++;
+      if(next>n){pool.innerHTML='<p style="margin:auto;font-size:24px;font-weight:900;text-align:center">全部排對了！</p>'}
+    }));
+  });
+  // 配對
+  $$('[data-match]').forEach(g=>{let sel=null;
+    $$('.l button',g).forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('ok'))return;$$('.l button',g).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;done(b)}));
+    $$('.r button',g).forEach(b=>b.addEventListener('click',()=>{done(b);if(!sel||b.classList.contains('ok'))return;
+      if(b.dataset.k===sel.dataset.k){b.classList.add('ok');sel.classList.remove('sel');sel.classList.add('ok');sel=null}
+      else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}}));
+  });
+  // 翻開卡
+  $$('.flip').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('open');done(b)}));
+  // 量尺
+  $$('[data-scale]').forEach(s=>{const i=s.querySelector('input'),o=s.querySelector('output'),a=s.parentElement.querySelector('[data-ask]');
+    const draw=()=>{const v=+i.value;o.textContent=v;
+      a.textContent=v===0?'接著問：「如果要從 0 分變成 1 分，需要發生什麼事？」':'接著問：「為什麼是 '+v+' 分，而不是 '+Math.max(0,v-2)+' 分？」'};
+    i.addEventListener('input',draw);draw()});
+  // 計時
+  $$('.timer').forEach(t=>{const total=+t.dataset.sec,out=t.querySelector('b'),btn=t.querySelector('button'),rs=t.querySelector('[data-r]');let left=total,id=null;
+    const draw=()=>{out.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');t.classList.toggle('end',left===0)};
+    const stop=()=>{clearInterval(id);id=null;btn.textContent='開始'};
+    btn.addEventListener('click',()=>{done(btn);if(id){stop();return}if(left===0)left=total;btn.textContent='暫停';
+      id=setInterval(()=>{left--;draw();if(left<=0)stop()},1000)});
+    rs.addEventListener('click',()=>{stop();left=total;draw();done(rs)});draw()});
+})();
+</script>
+</html>

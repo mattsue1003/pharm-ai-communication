@@ -1,0 +1,848 @@
+#!/usr/bin/env python3
+# 12/19 臨床藥學會中區雙月會（大甲李綜合醫院藥劑科，Webex）
+# 從 ../nutc-teacher-community/deck.html 取版型（CSS／JS）與可沿用的實作頁，加上藥師版新頁面 → deck.html
+# 用法：python3 make_deck.py && zsh build.sh
+import re, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = open(os.path.join(HERE, '../nutc-teacher-community/deck.html'), encoding='utf-8').read()
+URL = 'https://mattsue1003.github.io/pharm-ai-communication/'
+FB = 'https://www.facebook.com/profile.php?id=100063748491881'
+
+head, rest = SRC.split('<!-- 1 封面 -->', 1)
+secs = re.findall(r'<section class="slide.*?</section>', rest, re.S)
+tail = rest[rest.index('<style>\n/* 審查修正'):]
+BY = {re.search(r'data-title="([^"]*)"', s).group(1): s for s in secs}
+
+
+def keep(title, reps=(), prompt=None, newtitle=None):
+    s = BY[title]
+    for a, b in reps:
+        if a not in s:
+            sys.exit(f'找不到要取代的文字：{title} ／ {a[:30]}')
+        s = s.replace(a, b)
+    if prompt:
+        lab, txt = prompt
+        s, n = re.subn(r'<div class="prompt"><div class="lab">.*?<button class="copy">複製</button></div>.*?</div>',
+                       lambda m: f'<div class="prompt"><div class="lab">{lab}<button class="copy">複製</button></div>{txt}</div>', s, count=1, flags=re.S)
+        if not n:
+            sys.exit('找不到提示詞框：' + title)
+    if newtitle:
+        s = s.replace(f'data-title="{title}"', f'data-title="{newtitle}"')
+    return s
+
+
+def S(title, eyebrow, c, h2, body, lede=''):
+    l = f'\n  <p class="lede">{lede}</p>' if lede else ''
+    return f'''<section class="slide" data-title="{title}">
+  <div class="eyebrow" style="--c:var(--{c})"><span class="sq"></span>{eyebrow}</div>
+  <h2>{h2}</h2>{l}
+{body}
+</section>'''
+
+
+def P(lab, txt):
+    return f'<div class="prompt"><div class="lab">{lab}<button class="copy">複製</button></div>{txt}</div>'
+
+
+def note(c, b, t):
+    return f'<div class="note" style="--c:var(--{c})"><b>{b}</b><span>{t}</span></div>'
+
+
+def qrcard(slug, title, btn, color='var(--ink)', url=None):
+    url = url or f'https://mattsue1003.github.io/{slug}/'
+    return (f'<a class="fbcard" href="{url}" target="_blank" rel="noopener" style="padding:14px"><img src="img/qr/{slug}.svg" alt="{title} QR code" style="max-width:150px">'
+            f'<b style="font-size:18px">{title}</b><span class="fbbtn" style="background:{color}">{btn} ↗</span></a>')
+
+
+def ex(slug, title, sub):
+    return (f'<a class="ex" href="https://mattsue1003.github.io/{slug}/" target="_blank" rel="noopener"><div class="ph"><img src="img/ex/{slug}.jpg" alt="{title} 畫面" loading="lazy"></div>'
+            f'<div class="row"><span><b>{title}</b><small>{sub}</small></span><img class="q" src="img/qr/{slug}.svg" alt="{title} QR code"></div></a>')
+
+
+def quiz(q, opts, ok, exp):
+    o = ''.join(f'<button{" data-ok" if i == ok else ""}>{t}</button>' for i, t in enumerate(opts))
+    return f'<div class="box quiz" data-quiz><p class="q">{q}</p><div class="opts">{o}</div><p class="exp" hidden>{exp}</p></div>'
+
+
+def flip(front, back, c='blue', tap='點一下看答案'):
+    return f'<button class="flip" style="--c:var(--{c})"><span class="f">{front}</span><span class="b">{back}</span><span class="tap">{tap}</span></button>'
+
+
+def confetti(seed=0):
+    sets = [
+        [(62, 7, 46, 'blue', 0), (76, 12, 20, 'lime', -2), (92, 8, 30, 'mag', -1), (58, 52, 16, 'mag', -2.5), (62, 84, 56, 'amber', -3), (91, 84, 34, 'sky', -1.5)],
+        [(70, 10, 40, 'mag', 0), (88, 16, 22, 'amber', -2), (60, 78, 26, 'sky', -1), (82, 70, 60, 'blue', -3), (94, 50, 18, 'lime', -1.5)],
+        [(66, 12, 34, 'amber', 0), (90, 10, 46, 'mag', -2), (74, 80, 22, 'lime', -1), (88, 74, 52, 'sky', -3), (58, 60, 16, 'blue', -1.5)],
+    ][seed]
+    return '<div class="confetti" aria-hidden="true">' + ''.join(
+        f'<i style="left:{x}%;top:{y}%;width:{w}px;height:{w}px;background:var(--{c});animation-delay:{d}s"></i>' for x, y, w, c, d in sets) + '</div>'
+
+
+def section(title, no, en, h1, lede, time, items, seed=1):
+    chips = ''.join(f'<div><small>{a}</small><strong>{b}</strong></div>' for a, b in items)
+    return f'''<section class="slide cover" data-title="{title}">
+  {confetti(seed)}
+  <div class="cover-main" style="max-width:820px;position:relative">
+  <div class="eyebrow"><span class="sq"></span>{no}　{time}</div>
+  <h1 style="font-size:72px"><span class="en">{en}</span>{h1}</h1>
+  <p class="lede" style="font-size:22px">{lede}</p>
+  <div class="meta" style="grid-template-columns:repeat(3,minmax(0,max-content))">{chips}</div>
+  </div>
+</section>'''
+
+
+slides = []
+A = slides.append
+
+# ═══════════════ 開場 ═══════════════
+A(f'''<section class="slide cover" data-title="封面">
+  {confetti(0)}
+  <div class="cover-grid">
+  <div class="cover-main">
+  <div class="eyebrow"><span class="sq"></span>臨床藥學會中區雙月會｜大甲李綜合醫院藥劑科</div>
+  <h1><span class="en">TEACH <b>×</b> AI <b>×</b> TALK</span>AI 教學 × 溝通力</h1>
+  <p class="lede" style="font-size:24px;color:var(--ink);font-weight:900">第一堂　AI 在教學應用及互動簡報設計<br>第二堂　溝通技巧提升</p>
+  <p class="lede">用 Gemini、ChatGPT、NotebookLM 備課、出題、做互動簡報；再用聽、白話、確認、同理、引導五把鑰匙，把話說進病人、家屬與團隊心裡。</p>
+  <div class="meta">
+    <div><small>日期</small><strong>12/19（六）</strong></div>
+    <div><small>時間</small><strong>09:00–11:50　Webex</strong></div>
+    <div><small>對象</small><strong>藥師</strong></div>
+    <div><small>講師</small><strong>鍾孟修 職能治療師</strong></div>
+  </div>
+  </div>
+  <div class="coverqrs">
+  <div class="coverqr"><img src="img/qr-deck.svg" alt="掃描開啟本網頁型簡報"><span><b>帶走簡報</b>mattsue1003.github.io/pharm-ai-communication</span></div>
+  </div>
+  </div>
+</section>''')
+
+A(BY['講師介紹'])
+
+A(S('今天的地圖', '今天的地圖　09:00–11:50', 'amber', '兩堂課：先讓 AI 幫你備課，再把話說到對方心裡',
+    '''  <nav class="agenda" aria-label="課程地圖">
+<div class="brk">第一堂　AI 在教學應用及互動簡報設計　09:00–10:20</div>
+<a href="#@Webex 互動約定"><span class="no" style="--c:var(--mag)">1</span><span><strong>開場：Webex 也能互動</strong><small>聊天室約定、暖身投票</small></span><em>8′</em></a>
+<a href="#@AI 在教學的五個用途"><span class="no" style="--c:var(--blue)">2</span><span><strong>AI 在教學的五個用途＋安全線</strong><small>備課、出題、教材、演練、簡報；個資與藥物資訊</small></span><em>8′</em></a>
+<a href="#@實作① 語音輸入"><span class="no" style="--c:var(--blue)">3</span><span><strong>實作：用說的、請 AI 讀資料</strong><small>語音輸入的關鍵、Chrome 問問 Gemini、NotebookLM</small></span><em>12′</em></a>
+<a href="#@出題：案例題與演練劇本"><span class="no" style="--c:var(--green)">4</span><span><strong>出題與案例</strong><small>案例題、OSCE 劇本、審題三步驟</small></span><em>4′</em></a>
+<a href="#@互動設計：問、玩、做"><span class="no" style="--c:var(--amber)">5</span><span><strong>互動設計與網頁範例</strong><small>問玩做、四大機制、三個示範、搶答網頁</small></span><em>13′</em></a>
+<a href="#@簡報設計：四個面向"><span class="no" style="--c:var(--mag)">6</span><span><strong>簡報設計四個面向</strong><small>做圖、模板、圖片與網頁、Gemini Notebook＋Canva</small></span><em>20′</em></a>
+<a href="#@工具怎麼選：對話、任務、桌機代理人"><span class="no" style="--c:var(--ink)">7</span><span><strong>工具與上傳</strong><small>Gemini 任務、ChatGPT 工作、桌機代理人、GitHub</small></span><em>10′</em></a>
+<a href="#@Webex 線上互動六招"><span class="no" style="--c:var(--sky)">8</span><span><strong>線上互動六招＋提示詞庫＋測驗</strong><small>帶回去直接用</small></span><em>5′</em></a>
+<div class="brk">休息 10 分鐘　10:20–10:30</div>
+<div class="brk">第二堂　溝通技巧提升　10:30–11:50</div>
+<a href="#@暖身投票：誰最難溝通"><span class="no" style="--c:var(--mag)">9</span><span><strong>為什麼說了，對方沒聽進去</strong><small>投票、病人記得多少、一個迷思</small></span><em>12′</em></a>
+<a href="#@五把鑰匙"><span class="no" style="--c:var(--blue)">10</span><span><strong>五把鑰匙</strong><small>聽、白話、確認、同理、引導，每把都有演練</small></span><em>30′</em></a>
+<a href="#@高齡與聽力不好的病人"><span class="no" style="--c:var(--green)">11</span><span><strong>高齡、聽力不好、失智</strong><small>職能治療師的現場做法</small></span><em>8′</em></a>
+<a href="#@跨團隊：SBAR 疑義照會"><span class="no" style="--c:var(--ink)">12</span><span><strong>跨團隊與帶教</strong><small>SBAR、CUS、一分鐘教學法</small></span><em>15′</em></a>
+<a href="#@用 AI 練溝通：扮演病人"><span class="no" style="--c:var(--sky)">13</span><span><strong>用 AI 練溝通</strong><small>扮演病人、當教練、改寫衛教</small></span><em>8′</em></a>
+<a href="#@第二堂測驗"><span class="no dk" style="--c:var(--lime)">14</span><span><strong>情境演練、測驗、帶走清單</strong><small>明天上班就能用</small></span><em>7′</em></a>
+</nav>'''))
+
+# ═══════════════ 第一堂 ═══════════════
+A(section('第一堂：AI 在教學應用及互動簡報設計', '第一堂', 'LESSON <b>1</b>', 'AI 在教學應用<br>及互動簡報設計',
+          '帶實習生、新進藥師、院內在職教育、病人衛教，都是教學。這一堂把備課時間省下來，把互動放進去。',
+          '09:00–10:20', [('你會帶走', '5 個 AI 用途'), ('一起玩', '3 個互動示範'), ('簡報設計', '4 個面向')], 1))
+
+A(S('Webex 互動約定', '開始前 3 分鐘', 'lime', '300 人的 Webex，一樣可以互動：先約好四件事',
+    '''  <div class="cols" style="--n:2">
+    <ul class="check" id="prep">
+      <li><label><input type="checkbox" id="p1"><span><b>打開聊天室</b><br><small class="muted">今天的搶答都在聊天室：看到題目，直接打數字 1、2、3。</small></span></label></li>
+      <li><label><input type="checkbox" id="p2"><span><b>手機掃封面 QR，打開這份簡報</b><br><small class="muted">講到範例時，手機可以同步點進去玩；提示詞也能直接複製。</small></span></label></li>
+      <li><label><input type="checkbox" id="p3"><span><b>電腦另開分頁：gemini.google.com、chatgpt.com</b><br><small class="muted">免費帳號就可以。聽到想試的，當場貼提示詞。</small></span></label></li>
+      <li><label><input type="checkbox" id="p4"><span><b>先在聊天室打一個數字</b><br><small class="muted">1＝AI 新手　2＝偶爾問問　3＝每天都在用</small></span></label></li>
+    </ul>
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      ''' + note('blue', '為什麼先約定', '線上課最怕單向聽講。先讓每個人動一次手指，後面的投票和搶答才會有人回。這也是今天要教的第一個互動設計。') + '''
+      ''' + note('amber', '操作方式', '按 <span class="kbd">→</span> 下一頁、<span class="kbd">↓</span> 下一個步驟、<span class="kbd">T</span> 目錄、<span class="kbd">F</span> 全螢幕。截圖點一下可以放大。') + '''
+      ''' + note('mag', '今天的原則', 'AI 做的是<b>草稿</b>。藥名、劑量、交互作用、衛教說法，用之前一定回到仿單與院內資料核對。') + '''
+      ''' + note('lime', '簡報可以帶走', '這份簡報是一個網頁，課後一樣打得開，所有提示詞都有「複製」按鈕。') + '''
+    </div>
+  </div>'''))
+
+A(S('暖身投票：你怎麼用 AI', '暖身投票　聊天室打數字，講師幫大家按', 'mag', '你現在最常請 AI 幫忙做什麼？',
+    '''  <div class="poll" data-poll style="--n:5">
+    <button style="--c:var(--blue)"><span><em>1</em>查資料<br>問問題</span><b>0</b><i></i></button>
+    <button style="--c:var(--mag)"><span><em>2</em>寫文字<br>改文章</span><b>0</b><i></i></button>
+    <button style="--c:var(--amber)"><span><em>3</em>做簡報<br>做圖</span><b>0</b><i></i></button>
+    <button style="--c:var(--green)"><span><em>4</em>出題目<br>做教材</span><b>0</b><i></i></button>
+    <button style="--c:var(--sky)"><span><em>5</em>還沒<br>開始用</span><b>0</b><i></i></button>
+  </div>
+  <div class="pollbar"><span class="muted">點一下加 1 票，右鍵減 1 票</span><button class="pill" data-pollreset>歸零</button></div>
+  ''' + note('mag', '這一頁就是互動簡報', '沒有外掛、不用註冊：一個網頁、五個按鈕，講師看聊天室幫大家計票。等一下教你用 Gemini 做出一樣的東西。')))
+
+A(S('AI 在教學的五個用途', '總覽　藥師的教學現場', 'blue', 'AI 在教學的五個用途：從備課到上台',
+    '''  <div class="types7">
+    <a class="t7" href="#@實作② Chrome 問問 Gemini" style="--c:var(--blue)"><i>1</i><b>備課讀資料</b><small>指引、仿單、論文、影片，請 AI 先整理重點，附頁碼讓你核對。</small><span class="tag">Chrome 問問 Gemini・NotebookLM</span></a>
+    <a class="t7" href="#@出題：案例題與演練劇本" style="--c:var(--green)"><i>2</i><b>出題與案例</b><small>選擇題、案例題、OSCE 劇本、標準化病人台詞。</small><span class="tag">ChatGPT・Gemini</span></a>
+    <a class="t7" href="#@用 AI 改寫衛教：白話、長者版" style="--c:var(--amber)"><i>3</i><b>教材白話化</b><small>把專業內容改成病人聽得懂的版本、長者大字版。</small><span class="tag">ChatGPT・Gemini</span></a>
+    <a class="t7" href="#@用 AI 練溝通：扮演病人" style="--c:var(--mag)"><i>4</i><b>模擬演練</b><small>AI 扮演生氣的病人、不想吃藥的阿伯，讓學員先練一次。</small><span class="tag">ChatGPT 語音對話</span></a>
+    <a class="t7" href="#@實作③ Gemini Canvas 做搶答網頁" style="--c:var(--sky)"><i>5</i><b>簡報與互動</b><small>搶答網頁、互動簡報、PPT，兩分鐘到十五分鐘做出來。</small><span class="tag">Gemini Canvas・任務模式</span></a>
+  </div>
+  ''' + note('amber', '順序有意義', '前兩項省備課時間，中間兩項提升教學品質，最後一項讓學員願意聽。今天每一項都有可以直接複製的提示詞。')))
+
+A(S('安全線：三件事先講清楚', '安全線　先講在前面', 'mag', '用 AI 之前，藥師先守住三條線',
+    '''  <div class="cols" style="--n:3">
+    <div class="box rule" style="--c:var(--mag)"><i>1</i><h3>病人資料不進 AI</h3><p>姓名、病歷號、身分證字號、生日、電話、藥袋照片，都不貼、不上傳。要討論個案，先改成「70 多歲男性、腎功能不佳」這種描述。</p><p class="say">可以貼：去識別後的情境<br>不能貼：畫面截圖、藥歷原檔</p></div>
+    <div class="box rule" style="--c:var(--blue)"><i>2</i><h3>藥物資訊一定核對</h3><p>AI 會把劑量、交互作用、禁忌說得很肯定，但可能是錯的，也可能是國外的規格。回到仿單、院內處方集、你平常信任的藥物資料庫。</p><p class="say">請 AI 附出處與頁碼<br>沒有出處的，當作還沒查</p></div>
+    <div class="box rule" style="--c:var(--amber)"><i>3</i><h3>專業判斷是你的</h3><p>AI 幫你整理、起草、出點子。給病人的建議、給醫師的回覆、放進考卷的答案，簽名負責的是藥師。</p><p class="say">AI 是實習生<br>你是指導藥師</p></div>
+  </div>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,3fr) minmax(0,2fr);flex:none;max-height:none">
+    ''' + note('lime', '院內規定優先', '各醫院對生成式 AI 的使用規定不同，有的限定可用的工具或帳號。先查院內資訊安全規定，照規定走。') + '''
+    <a class="note" style="--c:var(--sky);text-decoration:none;color:var(--ink)" href="https://mattsue1003.github.io/ltc-deid-workbench/" target="_blank" rel="noopener"><b>工具</b><span>去識別化工作台：在自己電腦上把姓名、證號、電話遮掉，資料不會傳出去。<b>開啟 ↗</b></span></a>
+  </div>'''))
+
+A(S('Gemini、ChatGPT、NotebookLM 怎麼選', '今天會用到的工具', 'ink', '三個工具各做什麼：挑對的，比較省時間',
+    '''  <div class="ai3">
+    <div class="box ai" style="--c:var(--blue)"><div class="ai-h"><h3>Gemini</h3><span>gemini.google.com</span></div>
+      <p class="ai-best">最適合：互動網頁、讀影片、做 PPT</p>
+      <ul class="bio"><li>Canvas 做搶答遊戲、互動衛教網頁</li><li>讀 YouTube，整理重點附時間碼</li><li>「任務」模式做有插圖的 PPT</li></ul>
+      <p class="ai3-today"><b>今天做</b>讀指引與影片、搶答網頁、網頁型簡報、PPT</p></div>
+    <div class="box ai" style="--c:#10A37F"><div class="ai-h"><h3>ChatGPT</h3><span>chatgpt.com</span></div>
+      <p class="ai-best">最適合：出題、改寫、語音演練、做圖</p>
+      <ul class="bio"><li>出案例題、寫演練劇本、改寫成白話</li><li>語音對話：扮演病人讓你練溝通</li><li>畫衛教圖卡、直接產出 Word 與 PPT</li></ul>
+      <p class="ai3-today"><b>今天做</b>案例題、衛教白話版、模擬病人、工作模式做 PPT</p></div>
+    <div class="box ai" style="--c:var(--ink)"><div class="ai-h"><h3>NotebookLM</h3><span>notebooklm.google.com</span></div>
+      <p class="ai-best">最適合：只根據你給的資料回答</p>
+      <ul class="bio"><li>上傳指引、仿單、院內教材 PDF</li><li>每一句回答都標出處，點了跳回原文</li><li>同一批資料變成語音摘要、測驗、簡報</li></ul>
+      <p class="ai3-today"><b>今天做</b>把一份指引變成教學重點、測驗題與簡報</p></div>
+  </div>
+  ''' + note('amber', '三家都會出錯', '免費帳號就能上手。差別在「資料從哪來」：Gemini、ChatGPT 會用自己學過的知識回答；NotebookLM 只用你上傳的資料，最適合有標準答案的藥學內容。')))
+
+A(keep('實作① 語音輸入',
+       [('想到教案點子，用講的就打完', '備課、寫衛教稿，用講的就打完'),
+        ('<b>教案情境：把點子講出來</b><p>帶完活動、在車上想到新玩法，直接口述：對象、道具、怎麼玩、怎麼變難。回座把文字貼給 Gemini，加上下方提示詞。</p>',
+         '<b>教學情境：把想法講出來</b><p>查房後、衛教完，趁還記得直接口述：對象、想教的三個重點、學員常錯的地方。回座把文字貼給 AI，加上下方提示詞。病人姓名不要講進去。</p>'),
+        ('口述完，貼上下方提示詞，整理成一份教案', '口述完，貼上下方提示詞，整理成一份教學大綱')],
+       prompt=('提示詞・口述變教學大綱', '''以下是我用語音口述的教學想法，請整理成一份 20 分鐘的教學大綱：
+1. 對象與教學目標（最多 3 個）
+2. 內容順序，每段寫幾分鐘
+3. 每段放一個互動（提問、投票或小演練）
+4. 學員常見的錯誤與提醒
+不確定的藥名、劑量、數字用【？】標出，不要加入我沒說的內容。
+口述內容：（貼上）''')))
+A(BY['實作① 不用安裝：ChatGPT、Gemini 的麥克風'])
+A(keep('實作② Chrome 問問 Gemini',
+       [('課綱、研究報告 PDF、活動網頁、YouTube 影片都可以', '治療指引、仿單 PDF、期刊論文、YouTube 影片都可以'),
+        ('請它把資料變成活動點子', '請它整理成教學重點與考題'),
+        ('就是簡報影片教案的素材', '就是影片教學的素材')],
+       prompt=('提示詞・資料變教學重點與考題', '''請只根據這份資料回答：
+1. 用 5 點整理給新進藥師的教學重點，每點標出頁碼或時間碼
+2. 出 3 題單選題（四個選項），附答案、解析與出處頁碼
+3. 列出這份資料裡最容易被誤解的 2 個地方
+資料沒有提到的，請寫「資料未提及」。''')))
+
+A(S('NotebookLM：只根據你的資料', '實作②　有標準答案的內容，用 NotebookLM', 'ink', 'NotebookLM：把指引丟進去，回答每一句都有出處',
+    '''  <div class="cols" style="--n:2;grid-template-columns:minmax(0,6fr) minmax(0,5fr)">
+    <figure class="shot" style="margin:0;height:100%"><div class="frame" style="background:var(--soft)"><img src="img/nlm01_studio.jpg" alt="NotebookLM 畫面：左邊來源、中間對話、右邊 Studio"></div><figcaption><span>左邊放來源、中間問問題、右邊 Studio 把資料變成各種教材</span></figcaption></figure>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <ul class="keys big" style="--c:var(--ink)">
+        <li><i>1</i><span><b>新增來源</b>：指引 PDF、仿單、院內教材、網頁、YouTube。只放可以公開或院內允許的資料。</span></li>
+        <li><i>2</i><span><b>直接問</b>：回答後面的數字就是出處，點一下跳回原文那一段。</span></li>
+        <li><i>3</i><span><b>Studio 變教材</b>：語音摘要、心智圖、學習卡、測驗、簡報，同一批資料一次做完。</span></li>
+        <li><i>4</i><span><b>分享給學員</b>：新進藥師自己問、自己測驗，問到的都是你選的資料。</span></li>
+      </ul>
+      ''' + P('提示詞・貼在 NotebookLM 對話框', '''請只根據來源，整理成新進藥師的學習單：
+1. 三個一定要記住的重點
+2. 兩個臨床上容易做錯的地方
+3. 五題自我檢核題（附答案與出處）''') + '''
+    </div>
+  </div>'''))
+
+A(S('出題：案例題與演練劇本', '用途②　出題與案例', 'green', '請 AI 出題：給它情境、難度、格式，再由你審題',
+    '''  <div class="cols" style="--n:2">
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      ''' + P('提示詞・案例選擇題', '''你是臨床藥學教師。請針對（主題，例：高齡病人多重用藥），出 5 題案例式單選題，對象是（PGY 藥師）。
+每題：一段 3–4 句的虛構案例、四個選項、正確答案、每個選項對或錯的理由。
+難度：2 題記憶、2 題應用、1 題判斷。
+凡是劑量、檢驗數值、交互作用，請標註「需核對」，不要編造文獻。''') + '''
+      ''' + P('提示詞・用藥指導演練劇本', '''請寫一份 8 分鐘的用藥指導演練劇本，主題（吸入劑第一次使用）。
+包含：病人背景（虛構）、病人會說的 5 句話（含一個擔心、一個誤解）、評分表 6 項（每項 0–2 分）、給扮演病人的人的提醒。''') + '''
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="box rule" style="--c:var(--green)"><i>1</i><h3>先對答案</h3><p>每一題自己做一次。答案與解析回到仿單、指引核對，標「需核對」的地方優先看。</p></div>
+      <div class="box rule" style="--c:var(--blue)"><i>2</i><h3>再看誘答選項</h3><p>錯的選項要「看起來合理」。太離譜的請它重出：「第 3 題的 B、D 太容易排除，換成臨床上真的會犯的錯」。</p></div>
+      <div class="box rule" style="--c:var(--amber)"><i>3</i><h3>換成院內情境</h3><p>藥品品項、劑型、流程改成自己醫院的。AI 出的常是國外商品名與規格。</p></div>
+    </div>
+  </div>'''))
+
+A(S('互動設計：問、玩、做', '互動簡報設計　原則', 'amber', '互動不是加動畫，是讓學員每隔幾分鐘動一次',
+    '''  <div class="cols" style="--n:3">
+    <div class="box rule tall" style="--c:var(--blue)"><i>問</i><h3>讓他先猜</h3><p>講答案之前先問一題。猜對猜錯都好，猜過的人會想知道答案。</p><p class="say">工具：聊天室打數字、投票、是非題<br>時間：30 秒</p></div>
+    <div class="box rule tall" style="--c:var(--mag)"><i>玩</i><h3>把內容變成遊戲</h3><p>同一份內容，換成配對、排序、找錯、猜謎。規則越簡單越好，一句話講得完。</p><p class="say">工具：搶答網頁、一題多玩、簡報遊戲<br>時間：2–3 分鐘</p></div>
+    <div class="box rule tall" style="--c:var(--green)"><i>做</i><h3>當場做一次</h3><p>聽懂不等於會做。讓學員寫一句話、說一次、操作一次，你才知道他學到哪裡。</p><p class="say">工具：聊天室寫一句、兩人演練、回示教<br>時間：3–5 分鐘</p></div>
+  </div>
+  ''' + note('amber', '怎麼排進 20 分鐘', '開場<b>問</b>一題 → 講 5 分鐘 → <b>玩</b>一個小遊戲 → 講 5 分鐘 → 當場<b>做</b>一次 → 收尾再<b>問</b>同一題。前後同一題，學員自己看得到進步。')))
+
+A(S('四大機制：藥學版', '互動簡報設計　四大機制', 'green', '四個機制，任何藥學內容都能變成遊戲',
+    '''  <div class="mech">
+    <div class="box" style="--c:var(--mag)"><h3>配對</h3><p>把兩樣有關係的東西連起來。</p><p class="ig"><b>藥學例</b>：藥名與適應症、縮寫與白話、副作用與處理方式、看似聽似藥品找不同。</p><p class="say">「這個縮寫，病人聽到的應該是哪一句？」</p></div>
+    <div class="box" style="--c:var(--blue)"><h3>排序</h3><p>把步驟或大小排出先後。</p><p class="ig"><b>藥學例</b>：吸入器操作步驟、胰島素注射流程、調劑覆核流程、處理給藥異常的順序。</p><p class="say">「這五個步驟，哪一個先？」</p></div>
+    <div class="box" style="--c:var(--amber)"><h3>組合</h3><p>把零件拼成完整的一份，或從一份裡找出錯。</p><p class="ig"><b>藥學例</b>：處方找錯、把衛教重點拼成一張單張、把 SBAR 四段拼成一通電話。</p><p class="say">「這張處方有三個地方要確認，找得到嗎？」</p></div>
+    <div class="box" style="--c:var(--green)"><h3>線索</h3><p>提示一個一個給，越早猜到越厲害。</p><p class="ig"><b>藥學例</b>：猜藥品、猜交互作用、案例一步一步揭露，猜下一步要問什麼。</p><p class="say">「第一個提示：我是一種果汁。」</p></div>
+  </div>
+  ''' + note('green', '接下來三頁一起玩', '排序、配對、線索各示範一次。都是這份簡報裡的小按鈕，請在聊天室回答，講師照大家的答案按。')))
+
+A(S('示範① 排序：吸入器步驟', '一起玩①　排序　聊天室打你覺得的下一步', 'blue', '定量噴霧吸入器（MDI）：請排出正確順序',
+    '''  <div class="sortg" data-sort>
+    <div class="pool">
+      <button data-n="3">含住吸嘴，開始慢慢吸氣的同時按壓一下</button>
+      <button data-n="5">使用類固醇吸入劑後漱口</button>
+      <button data-n="1">打開蓋子，上下搖勻</button>
+      <button data-n="4">閉氣約 10 秒，再慢慢吐氣</button>
+      <button data-n="2">先把氣慢慢吐乾淨</button>
+    </div>
+    <ol class="slots"><li class="ph">點左邊的步驟，從第 1 步開始排</li></ol>
+  </div>
+  ''' + note('blue', '設計重點', '點錯會晃一下、不扣分，學員敢猜。五個步驟剛好：太少沒挑戰，太多會亂。實際操作細節依各產品仿單為準。')))
+
+A(S('示範② 配對：縮寫變白話', '一起玩②　配對　先點左邊，再點右邊', 'mag', '處方上的縮寫，病人應該聽到哪一句？',
+    '''  <div class="matchg" data-match>
+    <div class="l">
+      <button data-k="a">QD</button><button data-k="b">TID</button><button data-k="c">AC</button><button data-k="d">HS</button><button data-k="e">PRN</button>
+    </div>
+    <div class="r">
+      <button data-k="d">睡覺前吃</button><button data-k="a">一天吃一次，每天固定同一個時間</button><button data-k="e">不舒服的時候才吃，沒有症狀不用吃</button><button data-k="c">吃飯前吃</button><button data-k="b">一天吃三次，早上、中午、晚上各一次</button>
+    </div>
+  </div>
+  ''' + note('mag', '設計重點', '配對完順便帶出第二堂的重點：我們習慣的縮寫，病人一個都聽不懂。互動本身就是教學內容。')))
+
+A(S('示範③ 線索：猜猜我是誰', '一起玩③　線索　猜到的人在聊天室打答案', 'green', '提示一個一個開：最早猜到的人最厲害',
+    '''  <div class="flips big" style="--n:4;--mh:400px">
+    ''' + flip('提示 1', '我是早餐店、便利商店都買得到的一種<b>果汁</b>。', 'green', '點一下開提示') + '''
+    ''' + flip('提示 2', '我的味道<b>酸酸苦苦</b>，有人愛、有人怕。', 'amber', '點一下開提示') + '''
+    ''' + flip('提示 3', '我會抑制腸道的 <b>CYP3A4</b>，讓某些藥在血中的濃度升高。', 'blue', '點一下開提示') + '''
+    ''' + flip('答案', '<b style="font-size:30px">葡萄柚汁</b><br>部分降血脂藥、鈣離子阻斷劑等，服藥期間要提醒病人避開。', 'mag', '點一下公布答案') + '''
+  </div>
+  ''' + note('green', '設計重點', '提示從「人人都知道」排到「專業才知道」。前面讓所有人都敢猜，後面讓專業的人有成就感。同一招可以用在猜藥品、猜副作用、猜案例診斷。')))
+
+A(keep('先體驗：教室螢幕'))
+A(keep('先體驗：一題多玩', [('台灣水果、童玩今昔、1–16 湊 10…或打自己的題目', '先用內建題組試玩，再換成自己的題目（藥名、適應症、衛教重點）'),
+                       ('請 ChatGPT 依「題目｜答案｜錯誤選項｜分類」出 10 題，整段貼上就好。', '請 ChatGPT 依「題目｜答案｜錯誤選項｜分類」出 10 題用藥常識題，核對後整段貼上就好。')]))
+A(keep('教案① 實作：Gemini Canvas 搶答網頁',
+       [('教案設計①　實作：Gemini Canvas', '實作③　互動網頁'),
+        ('給誰用（祖孫一起玩）', '給誰用（病人衛教或新進藥師）'),
+        ('再到實作⑦上架', '再放上 GitHub Pages')],
+       prompt=('提示詞・用藥迷思搶答網頁', '幫我做一個互動網頁：「用藥迷思大挑戰」是非題搶答，給社區民眾衛教用。10 題是非題（例：藥吃到症狀好了就可以自己停？），大字、大按鈕，答完顯示一句 30 字內的說明，可分兩隊計分，答對放煙火。題目與說明請保守、不要寫劑量，我會自己核對。繁體中文，溫暖配色。'),
+       newtitle='實作③ Gemini Canvas 做搶答網頁'))
+
+# ── 簡報設計：四個面向 ──
+A(S('簡報設計：四個面向', '簡報設計　總覽', 'amber', '簡報設計四個面向：都從「丟一個參考給 AI」開始',
+    '''  <div class="mech">
+    <a class="box" href="#@方法：參考別人的 UI 風格" style="--c:var(--mag);text-decoration:none;color:var(--ink)"><h3>① 簡報圖片</h3><p>把喜歡的網頁設計、簡報畫面截圖丟給 AI，請它照這個風格畫你要的圖。</p><p class="ig"><b>做出來</b>：封面圖、衛教海報、資訊圖、插圖。</p><p class="say">ChatGPT 做圖・Gemini 建立圖像</p></a>
+    <a class="box" href="#@面向② 丟簡報模板，設計同風格的圖" style="--c:var(--blue);text-decoration:none;color:var(--ink)"><h3>② 簡報模板</h3><p>把醫院或自己常用的簡報模板丟給 AI，請它依模板的 UI 設計配套的圖。</p><p class="ig"><b>做出來</b>：跟模板同色系的章節圖、圖示、內頁配圖。</p><p class="say">模板截圖 2–3 頁＋色碼</p></a>
+    <a class="box" href="#@面向③ 丟圖片或丟網址" style="--c:var(--amber);text-decoration:none;color:var(--ink)"><h3>③ 圖片與網頁</h3><p>丟圖片，做出同風格的簡報 UI；丟一個網頁，做出同風格的網頁型簡報。</p><p class="ig"><b>做出來</b>：像今天這份可以點、可以玩的網頁簡報。</p><p class="say">Gemini Canvas・桌機代理人</p></a>
+    <a class="box" href="#@面向④ Gemini Notebook 簡報" style="--c:var(--green);text-decoration:none;color:var(--ink)"><h3>④ Gemini Notebook</h3><p>NotebookLM 的簡報最漂亮，但每頁偏向一張圖，字改不動。</p><p class="ig"><b>解法</b>：Canva 魔法圖層把字和圖分開，再改成自己的內容。</p><p class="say">NotebookLM＋Canva 圖層分離</p></a>
+  </div>
+  ''' + note('amber', '工具原則', '不要只在一般「對話」裡做簡報。Gemini 切到<b>任務</b>、ChatGPT 切到<b>工作</b>，或下載<b>桌機版代理人</b>（Antigravity），成品好很多，也能一步一步修正。')))
+
+A(keep('方法：參考別人的 UI 風格', [('教案設計⑥⑧　做圖、做網頁的共同方法', '面向①②③　共同方法：先給參考')]))
+A(keep('教案⑥ ChatGPT 參考風格做學習單',
+       [('教案設計⑥　紙本：ChatGPT 參考風格', '面向①　簡報圖片：ChatGPT 參考風格'),
+        ('拿一張喜歡的海報當參考，做出同風格的學習單、海報', '拿一張喜歡的畫面當參考，做出同風格的簡報圖片、衛教海報')],
+       prompt=('提示詞・參考畫面做圖', '請參考這張圖的 UI 設計（右側直排大標題、粉彩粉橘配淡藍、手繪線條人物、彩色小標籤標題、左下圓角「溫馨提醒」框），只參考版面與配色，不要複製它的文字、QR code 和標誌。幫我做一張 A4 直式衛教海報：右側直排標題「領藥三件事」。三個標籤段落：核對：藥袋上的姓名是不是自己；看清楚：一天吃幾次、什麼時候吃；問藥師：有不懂的地方當場問。溫馨提醒：看病、買藥時，記得帶著藥袋。繁體中文、字要大、不要錯字。'),
+       newtitle='面向① ChatGPT 參考風格做圖'))
+A(keep('教案⑥ 免費版：Gemini 建立圖像',
+       [('教案設計⑥　免費替代：Gemini', '面向①　簡報圖片：免費用 Gemini')],
+       prompt=('提示詞・A4 衛教圖', '幫我製作一張衛教圖片，A4 直式大小，對象是長者。主題：用藥安全。風格：溫暖繪本風。內容分 6 格：領藥先核對姓名、照藥袋上的時間吃、不自己停藥、不吃別人的藥、藥品放在陰涼乾燥處、看病記得帶藥袋。字要大、繁體中文、不要錯字。'),
+       newtitle='面向① 免費版：Gemini 建立圖像'))
+
+A(S('面向② 丟簡報模板，設計同風格的圖', '面向②　簡報模板設計', 'blue', '把簡報模板丟給 AI：請它照模板的 UI 設計配套圖片',
+    '''  <div class="cols" style="--n:2;grid-template-columns:minmax(0,5fr) minmax(0,6fr)">
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="box rule row" style="--c:var(--blue)"><i>1</i><div><h3>截模板的 2–3 頁</h3><p>封面、內頁、章節頁各一張。醫院公版、學會模板、Canva 模板都可以。</p></div></div>
+      <div class="box rule row" style="--c:var(--mag)"><i>2</i><div><h3>說出模板的特徵</h3><p>主色與輔色（有色碼最好）、字體粗細、圓角或直角、圖放在左邊還是右邊。</p></div></div>
+      <div class="box rule row" style="--c:var(--amber)"><i>3</i><div><h3>指定圖的用途與比例</h3><p>封面圖 16:9、內頁配圖 1:1 或 4:3，並說「右邊留白放標題」。</p></div></div>
+      <div class="box rule row" style="--c:var(--green)"><i>4</i><div><h3>一次做一整組</h3><p>同一個對話連續做，風格才會一致。做完貼回模板，字留給 PowerPoint 打。</p></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      ''' + P('提示詞・依模板做一組配圖', '''這三張是我的簡報模板（封面、內頁、章節頁）。請先用 3 句話描述這個模板的 UI 風格（配色、線條、留白），等我確認。
+確認後，請依同樣的風格做一組配圖，主題「高齡病人用藥安全」：
+1. 封面圖 16:9：藥師與長輩在櫃台對話，右邊三分之一留白放標題
+2. 章節圖 3 張 16:9：多重用藥、吞嚥與劑型、居家藥品整理
+3. 圖示 6 個 1:1：早、中、晚、睡前、飯前、飯後
+圖上不要放任何文字，不要出現真實藥品商標，顏色只用模板裡的顏色。''') + '''
+      ''' + note('blue', '為什麼圖上不放字', 'AI 畫的字容易錯，也改不動。字交給 PowerPoint 或 Canva 打，之後要換內容只改文字框。') + '''
+      ''' + note('mag', '模板是別人的', '只參考配色與版面。醫院標誌、別人的照片與插圖不要請 AI 重畫，直接用原檔。') + '''
+    </div>
+  </div>'''))
+
+A(S('面向③ 丟圖片或丟網址', '面向③　圖片與網頁應用', 'amber', '丟圖片，還是丟網址？兩種都可以，結果不一樣',
+    '''  <div class="cols" style="--n:2">
+    <div class="box rule tall" style="--c:var(--amber)"><i>圖</i><h3>丟截圖：外觀最準</h3><p>AI 直接「看到」配色、字體、版面。封面一張、內頁一張，有幾種版型就各截一張。</p><p class="say">適合：Gemini Canvas、ChatGPT<br>做出：同風格的簡報 UI、網頁型簡報</p><p>下一頁示範：兩張截圖，做出 8 頁網頁型簡報。</p></div>
+    <div class="box rule tall" style="--c:var(--blue)"><i>網</i><h3>丟網址：連結構一起學</h3><p>桌機版代理人會自己打開網頁，看版面、看有哪些頁面類型、怎麼換頁，再照著做。</p><p class="say">適合：Antigravity 等桌機代理人<br>做出：整份網頁型簡報，還能幫你上傳</p><p>今天這份簡報就是這樣做的：給一個舊簡報的網址，說「參考這個 UI，內容換成藥師的兩堂課」。</p></div>
+  </div>
+  ''' + P('提示詞・丟網址做網頁型簡報（桌機代理人）', '請打開這個網頁（貼網址），參考它的 UI 設計（配色、字體、版型、換頁方式），幫我做一份網頁型簡報，存成一個 index.html。主題（吸入劑怎麼用），對象（新進藥師），共 10 頁：封面、今天的重點、5 頁步驟、2 頁點選作答的小測驗、帶走清單。只參考設計，不要複製它的文字、圖片與標誌。做完先開給我看，我確認內容後再上傳。')))
+
+A(keep('教案⑧ 參考設計做網頁型簡報',
+       [('教案設計⑧　實作：參考設計做網頁型簡報', '面向③　截圖變網頁型簡報'),
+        ('匯出 HTML 後到實作⑦上架', '匯出 HTML 後放上 GitHub Pages'),
+        ('<b>內容一定要核對</b><p>這頁寫 14 秒，是 WHO 的切點；台灣國健署手冊用 12 秒。AI 不會主動告訴你用了哪一版，請以國健署最新手冊為準。</p>',
+         '<b>內容一定要核對</b><p>這頁寫 14 秒，是 WHO 的切點；台灣國健署手冊用 12 秒。AI 不會主動告訴你用了哪一版。藥學內容也一樣：國外與台灣的建議、規格可能不同。</p>')],
+       prompt=('提示詞・參考設計做網頁型簡報', '參考這兩張網站截圖的設計風格（白底、粗黑字、彩色小方塊、數字統計列、膠囊按鈕），幫我做一份 8 頁的網頁型簡報：「吸入劑怎麼用」，給新進藥師教學用。用左右鍵換頁、上方有頁碼和進度條，第 1 頁封面、第 2 頁用數字統計列、中間每頁一個步驟卡片，最後 2 頁是點選作答的小測驗。內容我會自己核對。繁體中文，不要用截圖裡的人和商標。'),
+       newtitle='面向③ 參考設計做網頁型簡報'))
+
+A(keep('做 PPT：NotebookLM',
+       [('做 PPT　NotebookLM 自己做', '面向④　Gemini Notebook（NotebookLM）簡報'),
+        ('要<b>好改</b>：Gemini 任務 ＋ @筆記本（上一頁）。', '要<b>好改</b>：Gemini 任務模式（後面會教）。')],
+       newtitle='面向④ Gemini Notebook 簡報'))
+A(keep('教案⑥ Canva 魔法圖層改字改圖',
+       [('教案設計⑥　Canva 魔法圖層', '面向④　Canva 魔法圖層（圖層分離）'),
+        ('<b>上傳 AI 做好的海報</b><p>點「上傳」選圖片。', '<b>上傳 AI 做好的圖或簡報頁</b><p>NotebookLM 的簡報先把每一頁存成圖片。點「上傳」選圖片。')],
+       newtitle='面向④ Canva 魔法圖層改字改圖'))
+
+# ── 工具與工作流程 ──
+A(S('工具怎麼選：對話、任務、桌機代理人', '工具與工作流程', 'ink', '同一段提示詞，放在哪裡做，成品差很多',
+    '''  <div class="cols" style="--n:3">
+    <div class="box rule tall" style="--c:var(--muted)"><i>✗</i><h3>一般對話</h3><p>回得快，但簡報很陽春：版面單調、配圖是灰色方框，要你自己換。</p><p class="say">適合：問問題、改文字、出題<br>不適合：做簡報</p></div>
+    <div class="box rule tall" style="--c:var(--blue)"><i>✓</i><h3>任務／工作模式</h3><p>Gemini 切「任務」、ChatGPT 切「工作」。它會自己規劃、找資料、畫插圖、檢查版面，再給你檔案。</p><p class="say">Gemini 任務：約 5 分鐘<br>ChatGPT 工作：約 15 分鐘<br>做完可以說「第 3 頁改成…」慢慢修</p></div>
+    <div class="box rule tall" style="--c:var(--green)"><i>★</i><h3>桌機版代理人</h3><p>下載到電腦的 AI 代理人（Antigravity 等）。直接在你的資料夾裡建檔案、開瀏覽器檢查，還能幫你上傳到 GitHub。</p><p class="say">適合：網頁型簡報、要反覆修改的作品<br>一定要下載桌機版，網頁版做不到</p></div>
+  </div>
+  ''' + note('amber', '建議順序', '先用 Gemini <b>任務</b>做出第一份（最快上手）→ 想要網頁型、想放上網，再裝<b>桌機版代理人</b>。接下來四頁依序示範。')))
+
+A(keep('做 PPT：Gemini 要用「任務」',
+       [('做 PPT　Gemini 任務模式', '工具　Gemini 任務模式'),
+        ('<b>最後一頁：數字和帳號要核對</b><p>「400 家」「LINE ID」這類資料，上台前到國健署網站確認一次。</p>',
+         '<b>最後一頁：數字和帳號要核對</b><p>「400 家」「LINE ID」這類資料它寫得很肯定，上台前到官方網站確認一次。藥學簡報的劑量與數值也一樣。</p>')],
+       prompt=('提示詞・任務模式做簡報', '幫我做一份 8 頁的 PowerPoint 簡報（.pptx）：「高齡病人用藥安全」，對象是新進藥師的在職教育。每頁一個重點、字要大，配一張溫暖的手繪插圖；第 4 頁與第 7 頁各放一題互動提問（下一頁公布答案）；最後一頁是「明天上班可以做的三件事」。內容保守、不寫具體劑量，繁體中文，做好提供下載。')))
+A(keep('做 PPT：ChatGPT 工作模式', [('做 PPT　ChatGPT 也可以', '工具　ChatGPT 工作模式')]))
+A(keep('Antigravity 下載與畫面',
+       [('AI 代理人　Google Antigravity', '工具　桌機版代理人：Antigravity'),
+        ('輸入框左下（畫面是 Gemini 4 Argon），下一頁教怎麼選。', '輸入框左下（畫面是 Gemini 4 Argon）。做網頁、做簡報選強一點的模型，不要選 Flash。')]))
+A(BY['Antigravity、ChatGPT、Claude 都能當代理人嗎'])
+
+A(S('請代理人幫你上傳 GitHub', '工具　桌機版代理人：上傳', 'green', '做好的網頁簡報，請代理人直接幫你放上網',
+    '''  <div class="cols" style="--n:2;grid-template-columns:minmax(0,5fr) minmax(0,6fr)">
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="box rule row" style="--c:var(--ink)"><i>1</i><div><h3>你先做一次</h3><p>到 github.com 免費註冊帳號。登入、授權這些步驟自己按，不要把密碼打給 AI。</p></div></div>
+      <div class="box rule row" style="--c:var(--blue)"><i>2</i><div><h3>說一句話</h3><p>在代理人裡選好簡報所在的資料夾，貼上右邊的提示詞。</p></div></div>
+      <div class="box rule row" style="--c:var(--amber)"><i>3</i><div><h3>它會先問你</h3><p>儲存庫名稱、公開或私人、要執行的指令，每一步都會請你按同意。看清楚再按。</p></div></div>
+      <div class="box rule row" style="--c:var(--green)"><i>4</i><div><h3>拿到網址</h3><p>帳號.github.io/名稱。之後要改內容，說「第 5 頁改成…，改完重新上傳」。</p></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      ''' + P('提示詞・請代理人上傳到 GitHub Pages', '''請把這個資料夾裡的網頁簡報上傳到我的 GitHub，並開啟 GitHub Pages：
+1. 上傳前先檢查：檔案裡有沒有病人資料、個資、帳號密碼，有的話先告訴我
+2. 儲存庫名稱用（med-slides），設為公開
+3. 首頁檔名要是 index.html
+4. 開啟 GitHub Pages（main 分支），等網址可以打開後把網址給我
+需要登入或授權的步驟請停下來，讓我自己操作。''') + '''
+      ''' + note('mag', '公開就是全世界看得到', 'GitHub Pages 的網址任何人都能開。病人資料、院內未公開的文件、別人的照片，都不要放進去。') + '''
+      ''' + note('green', '沒有桌機版也可以', '下一頁是手動上傳的六個步驟，只用瀏覽器就能完成。') + '''
+    </div>
+  </div>'''))
+A(keep('上架 GitHub Pages', [('上架分享', '工具　手動上傳：只用瀏覽器'), ('例如 family-quiz', '例如 med-quiz'), ('帳號.github.io/<b>family-quiz</b>', '帳號.github.io/<b>med-quiz</b>')]))
+
+A(S('Webex 線上互動六招', '線上教學　Webex 互動', 'sky', '線上課的互動六招：從最不需要準備的開始',
+    '''  <div class="cols six" style="--n:3">
+    <div class="box rule" style="--c:var(--mag)"><i>1</i><h3>聊天室打數字</h3><p>選項編號 1、2、3，請大家直接打數字。300 人也能在 10 秒內看到答案分布。</p></div>
+    <div class="box rule" style="--c:var(--blue)"><i>2</i><h3>投票</h3><p>Webex 內建投票，事先把題目建好，上課按一下就發出去，結果可以分享給所有人。</p></div>
+    <div class="box rule" style="--c:var(--amber)"><i>3</i><h3>舉手與表情</h3><p>「做過的請按舉手」。最輕鬆的互動，適合開場和確認進度。</p></div>
+    <div class="box rule" style="--c:var(--green)"><i>4</i><h3>手機掃 QR 一起玩</h3><p>畫面放 QR，學員用手機打開同一個互動網頁，各自作答、各自看到回饋。</p></div>
+    <div class="box rule" style="--c:var(--sky)"><i>5</i><h3>聊天室寫一句</h3><p>「請寫一句你會怎麼跟病人說」。講師挑兩三句唸出來，比講十分鐘有效。</p></div>
+    <div class="box rule" style="--c:var(--ink)"><i>6</i><h3>分組討論</h3><p>人數少的課可以分組，每組 3–4 人、給一個明確任務與時間。人多時改用第 5 招。</p></div>
+  </div>
+  ''' + note('sky', '共同原則', '指令只給一個動作、給明確時間（「30 秒」）、一定回應大家的答案。沒有被回應的互動，下一次就沒人理你。')))
+
+A(S('提示詞庫：藥師教學版', '帶回去用　第一堂', 'sky', '提示詞庫：把（ ）換掉就能用',
+    '''  <div class="cols" style="--n:2">
+    ''' + P('先問我再做', '在開始之前，請先問我 5 個你需要知道的問題（對象、人數、時間、場地或線上、最想讓學員學會的一件事），等我回答完再做。') + '''
+    ''' + P('一堂課加上互動', '這是我 30 分鐘的教學大綱（貼上）。請在不增加時間的前提下，加入 3 個互動：開場一題投票、中間一個配對或排序小遊戲、結尾一題回示教提問。每個互動寫指令怎麼說、學員怎麼回答、要花幾秒。') + '''
+    ''' + P('一份內容玩四種', '主題（抗凝血劑衛教重點），請依「配對、排序、組合找錯、線索猜謎」四個機制各設計一個 3 分鐘的互動，每個寫：題目、答案、線上（聊天室）怎麼玩、變簡單與變難的方法。答案請標註需核對的地方。') + '''
+    ''' + P('互動搶答網頁', '幫我做一個（是非題／四選一）搶答網頁，主題（ ），共 10 題、前易後難，答對顯示一句說明，可分兩隊計分。字要大、繁體中文。題目不寫具體劑量，我會自己核對。') + '''
+    ''' + P('影片教學切段提問', '把這支影片（網址）切成 4–6 段，每段寫時間碼、重點、一題可以停下來問學員的問題，最後設計一個 3 分鐘的演練。看不到的寫「影片未提及」。') + '''
+    ''' + P('投影片瘦身', '這是我一頁投影片的文字（貼上）。請改成：一句 20 字內的標題（講結論）、最多 3 個重點（每點 15 字內）、一句我口頭要補充的話。刪掉的內容列在最後，讓我決定要不要放到下一頁。') + '''
+  </div>'''))
+
+A(S('第一堂測驗', '第一堂　課後測驗　聊天室打答案', 'blue', '第一堂：三題確認帶走了什麼',
+    '''  <div class="cols" style="--n:3">
+    ''' + quiz('1. 想討論一位病人的用藥問題，下列哪一種做法可以貼給 AI？', ['把藥歷畫面截圖上傳', '改成「70 多歲男性、腎功能不佳」再描述', '只遮住姓名，留下病歷號'], 1, '去識別後的情境描述才可以。截圖和病歷號都能回推到個人。') + '''
+    ''' + quiz('2. 有標準答案的內容（指引、仿單），希望 AI 只根據這些資料回答並附出處，最適合用哪一個？', ['NotebookLM', '隨便一個聊天機器人', '搜尋引擎'], 0, 'NotebookLM 只用你上傳的來源回答，每句標出處，點了能跳回原文核對。') + '''
+    ''' + quiz('3. 「把吸入器五個步驟打散，請學員排出順序」用的是哪一個機制？', ['配對', '排序', '線索'], 1, '排序。同一份內容也可以改成配對（步驟與目的）或找錯（哪一步做錯了）。') + '''
+  </div>'''))
+
+A(f'''<section class="slide cover" data-title="休息 10 分鐘">
+  {confetti(2)}
+  <div class="cover-main" style="position:relative;align-items:flex-start">
+  <div class="eyebrow"><span class="sq"></span>中場休息　10:20–10:30</div>
+  <h1 style="font-size:72px"><span class="en">BREAK <b>×</b> 10 MIN</span>休息一下，10:30 見</h1>
+  <div class="timer xl" data-sec="600"><b>10:00</b><button class="pill">開始</button><button class="pill" data-r>重設</button></div>
+  <p class="lede" style="font-size:22px">回來先做一題投票：<b style="color:var(--ink)">工作上，你覺得誰最難溝通？</b>可以先想一個最近的例子。</p>
+  </div>
+</section>''')
+
+# ═══════════════ 第二堂 ═══════════════
+A(section('第二堂：溝通技巧提升', '第二堂', 'LESSON <b>2</b>', '溝通技巧提升',
+          '藥師每天都在溝通：對病人、對家屬、對醫師和護理師、對學生。這一堂不講大道理，給你五把鑰匙和可以直接說出口的句子。',
+          '10:30–11:50', [('五把鑰匙', '聽・白話・確認・同理・引導'), ('對話對照', '6 組'), ('演練', '4 次')], 0))
+
+A(S('暖身投票：誰最難溝通', '暖身投票　聊天室打數字', 'mag', '工作上，你覺得誰最難溝通？',
+    '''  <div class="poll" data-poll style="--n:6">
+    <button style="--c:var(--mag)"><span><em>1</em>病人</span><b>0</b><i></i></button>
+    <button style="--c:var(--amber)"><span><em>2</em>家屬</span><b>0</b><i></i></button>
+    <button style="--c:var(--blue)"><span><em>3</em>醫師</span><b>0</b><i></i></button>
+    <button style="--c:var(--sky)"><span><em>4</em>護理師</span><b>0</b><i></i></button>
+    <button style="--c:var(--green)"><span><em>5</em>藥局同事</span><b>0</b><i></i></button>
+    <button style="--c:var(--ink)"><span><em>6</em>學生<br>新人</span><b>0</b><i></i></button>
+  </div>
+  <div class="pollbar"><span class="muted">點一下加 1 票，右鍵減 1 票</span><button class="pill" data-pollreset>歸零</button></div>
+  ''' + note('mag', '投完請多打一句', '在聊天室補一句「難在哪裡」。等一下的五把鑰匙，會對著大家寫的情況來講。')))
+
+A(S('病人記得多少', '為什麼說了，對方沒聽進去', 'blue', '我們講得很清楚，病人走出藥局還記得多少？',
+    '''  <div class="cols" style="--n:2;grid-template-columns:minmax(0,5fr) minmax(0,6fr)">
+    <div class="box bigstat">
+      <div><b>40–80%</b><span>醫療人員當面說的資訊，病人很快就忘記</span></div>
+      <div><b>近一半</b><span>病人記得的內容裡，有將近一半是記錯的</span></div>
+      <small class="muted">Kessels RPC. Patients' memory for medical information. J R Soc Med 2003;96:219–222.</small>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <div class="ladder">
+        <div style="--c:var(--blue)"><i>1</i><span><b>聽到</b><small>環境吵、聽力不好、講太快、正在擔心別的事</small></span></div>
+        <div style="--c:var(--amber)"><i>2</i><span><b>聽懂</b><small>術語、縮寫、一次講太多</small></span></div>
+        <div style="--c:var(--mag)"><i>3</i><span><b>記得</b><small>沒有重點順序、沒有寫下來、沒有請他說一次</small></span></div>
+        <div style="--c:var(--green)" class="mid"><i>4</i><span><b>做到</b><small>不覺得需要、怕副作用、生活配合不了</small></span></div>
+      </div>
+      ''' + note('blue', '溝通的目標', '我們常停在「我講完了」。溝通的終點是第 4 層：他回家真的做到。每往上一層，都需要不同的方法。') + '''
+    </div>
+  </div>'''))
+
+A(S('迷思：溝通 93% 靠非語言？', '一個常見的迷思　聊天室打 1 或 2', 'amber', '「溝通 55% 靠表情、38% 靠語氣、只有 7% 靠內容」，對嗎？',
+    '''  <div class="cols" style="--n:2;grid-template-columns:minmax(0,5fr) minmax(0,6fr)">
+    ''' + quiz('你覺得這句話可以用在用藥指導嗎？', ['1　可以，所以態度比內容重要', '2　不行，這個數字被用錯地方了'], 1,
+               '這組數字來自 Mehrabian 1967 年的實驗，情境是「說的話和語氣、表情互相矛盾時，聽的人相信哪一個」，談的是好惡與情緒。研究者本人也說過，不能套用到一般的訊息傳遞。') + '''
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <div class="box rule row" style="--c:var(--amber)"><i>1</i><div><h3>內容與態度都要</h3><p>內容錯了，態度再好也沒用；態度不對，內容再正確，病人也聽不進去。</p></div></div>
+      <div class="box rule row" style="--c:var(--blue)"><i>2</i><div><h3>不一致時，對方信態度</h3><p>嘴巴說「有問題再問我」，眼睛看著螢幕、手在拿下一張處方。病人收到的是「不要問」。</p></div></div>
+      <div class="box rule row" style="--c:var(--green)"><i>3</i><div><h3>數字要回頭看出處</h3><p>培訓課常引用的數字，不一定是原本研究的意思。這也是藥師最擅長的事。</p></div></div>
+    </div>
+  </div>'''))
+
+A(S('五把鑰匙', '第二堂的地圖', 'blue', '五把鑰匙：對病人、對團隊都用得上',
+    '''  <div class="types7">
+    <a class="t7" href="#@鑰匙① 聽：先讓他講完" style="--c:var(--blue)"><i>1</i><b>聽</b><small>先問一句開放的問題，讓他講完，再開始說明。</small><span class="tag">開場問句</span></a>
+    <a class="t7" href="#@鑰匙② 白話：一次三件事" style="--c:var(--amber)"><i>2</i><b>白話</b><small>把術語換成生活的話，一次最多講三件事。</small><span class="tag">術語翻譯</span></a>
+    <a class="t7" href="#@鑰匙③ 確認：回示教" style="--c:var(--green)"><i>3</i><b>確認</b><small>請他用自己的話說一次，確認的是我有沒有講清楚。</small><span class="tag">回示教 Teach-back</span></a>
+    <a class="t7" href="#@鑰匙④ 同理：NURSE" style="--c:var(--mag)"><i>4</i><b>同理</b><small>先接住情緒，再處理事情。</small><span class="tag">NURSE</span></a>
+    <a class="t7" href="#@鑰匙⑤ 引導：動機式晤談" style="--c:var(--sky)"><i>5</i><b>引導</b><small>不勸、不嚇，讓他自己說出想改變的理由。</small><span class="tag">動機式晤談 OARS</span></a>
+  </div>
+  ''' + note('blue', '怎麼用', '前三把處理「聽懂、記得」，後兩把處理「願意做」。忙的時候至少用第 3 把：請他說一次，30 秒就能做。')))
+
+A(S('鑰匙① 聽：先讓他講完', '鑰匙①　聽', 'blue', '先聽 30 秒：你會知道接下來該講哪一句',
+    '''  <div class="vs">
+    <div class="bad"><h3>✗ 直接開始講</h3>
+      <p class="bub me"><small>藥師</small>王先生，這是降血壓的藥，一天一次早上吃，可能會頭暈，起來要慢一點…</p>
+      <p class="bub pt"><small>病人</small>（點頭）好。</p>
+      <p class="why">病人其實已經吃三年了。他今天想問的是「最近腳會腫」，但沒有機會開口。</p></div>
+    <div class="good"><h3>✓ 先問一句</h3>
+      <p class="bub me"><small>藥師</small>王先生，這幾種藥您之前吃過嗎？吃的時候有沒有什麼不舒服，或想問的？</p>
+      <p class="bub pt"><small>病人</small>吃很久了啦，只是最近腳會腫，不知道有沒有關係。</p>
+      <p class="why">30 秒就找到今天真正要處理的事，省下重講一遍的時間。</p></div>
+  </div>
+  <div class="cols" style="--n:3;flex:none;max-height:none">
+    ''' + note('blue', '停', '手上的事停一下，身體轉向他。') + note('amber', '看', '看著他，不看螢幕。戴口罩時眼神更重要。') + note('green', '應', '用他的話回一句：「所以是最近腳會腫」。') + '''
+  </div>'''))
+
+A(S('鑰匙② 白話：一次三件事', '鑰匙②　白話　先在心裡翻譯，再點開看', 'amber', '把我們習慣的說法，換成病人聽得懂的話',
+    '''  <div class="flips" style="--n:3;--mh:430px">
+    ''' + flip('「這個藥要空腹吃」', '「吃飯<b>前一小時</b>，或吃完飯<b>兩小時後</b>再吃。」<br><small>「空腹」每個人理解不同，給時間最清楚。實際間隔依藥品而定。</small>', 'amber') + '''
+    ''' + flip('「有副作用要回診」', '「如果出現<b>（具體症狀）</b>，先停藥，<b>當天</b>打這支電話或回來找我們。」<br><small>講出看得到的症狀、該做的動作、時間。</small>', 'mag') + '''
+    ''' + flip('「這是 PRN 的藥」', '「這包是<b>痛的時候才吃</b>，不痛不用吃。兩次之間至少隔<b>（幾）小時</b>。」', 'blue') + '''
+    ''' + flip('「要注意交互作用」', '「這個藥<b>不要跟（某樣東西）一起吃</b>。去別的地方看病或買藥，記得把藥袋給對方看。」', 'green') + '''
+    ''' + flip('「請遵照醫囑服用」', '「<b>每天早上吃一顆</b>。就算覺得好了，也要吃到<b>回診那天</b>，不要自己停。」', 'sky') + '''
+    ''' + flip('「這個藥要長期控制」', '「這個藥不是吃了馬上有感覺，是<b>每天保養</b>用的。沒有不舒服也要吃，才不會突然出狀況。」', 'ink') + '''
+  </div>
+  ''' + note('amber', '三個原則', '<b>一次最多三件事</b>，最重要的先講。<b>用數字和時間</b>取代「適量、定時、偶爾」。<b>指著藥袋講</b>，眼睛和耳朵一起收。')))
+
+A(S('鑰匙③ 確認：回示教', '鑰匙③　確認　回示教 Teach-back', 'green', '「這樣聽得懂嗎？」得到的答案永遠是「懂」',
+    '''  <div class="vs">
+    <div class="bad"><h3>✗ 問他懂不懂</h3>
+      <p class="bub me"><small>藥師</small>這樣聽得懂嗎？有沒有問題？</p>
+      <p class="bub pt"><small>病人</small>懂、懂，沒有問題。</p>
+      <p class="why">是非題只能回答「懂」。不懂的人不好意思說，也不知道自己哪裡不懂。</p></div>
+    <div class="good"><h3>✓ 請他說一次，責任放在自己身上</h3>
+      <p class="bub me"><small>藥師</small>我剛剛講得比較快，怕有漏掉。您回家之後，這個藥打算怎麼吃？說給我聽聽看。</p>
+      <p class="bub pt"><small>病人</small>早上吃一顆…晚上那個是…痛才吃？</p>
+      <p class="why">馬上知道哪裡要補講。只補他說錯的那一句，再請他說一次。</p></div>
+  </div>
+  <div class="cols" style="--n:3;flex:none;max-height:none">
+    ''' + note('green', '講一小段就確認', '講兩三句，停一下確認，再往下。不要整段講完才問。') + note('blue', '問、說、再問', '先問他已經知道什麼，補他不知道的，再問他聽到什麼。') + note('amber', '操作型的請他做一次', '吸入器、胰島素筆、眼藥水：請他做給你看。') + '''
+  </div>
+  <p class="src">Agency for Healthcare Research and Quality. Health Literacy Universal Precautions Toolkit, Tool 5: Use the Teach-Back Method.</p>'''))
+
+A(S('演練：寫一句回示教', '演練①　聊天室寫一句　60 秒', 'green', '換你寫：不讓病人覺得被考試的回示教問句',
+    '''  <div class="cols" style="--n:2;grid-template-columns:minmax(0,6fr) minmax(0,5fr)">
+    <div class="box" style="display:flex;flex-direction:column;justify-content:space-evenly;gap:14px">
+      <h3 style="font-size:24px">情境</h3>
+      <p style="font-size:22px;line-height:1.6">72 歲的陳阿嬤第一次領骨質疏鬆的口服藥，<b>一週吃一次</b>。你剛說明完：早上起床空腹、配一大杯白開水、吃完半小時內不要躺下。</p>
+      <p style="font-size:22px;line-height:1.6;font-weight:900">請在聊天室寫一句：你會怎麼請阿嬤說一次？</p>
+      <div class="timer" data-sec="60"><b>1:00</b><button class="pill">開始</button><button class="pill" data-r>重設</button></div>
+    </div>
+    <div class="flips" style="--n:1;--mh:none;max-height:none">
+      ''' + flip('參考說法 A', '「阿嬤，這個藥比較特別，我怕我沒講清楚。您下次要吃的那天早上，會怎麼做？從起床開始說給我聽。」', 'green', '點一下看') + '''
+      ''' + flip('參考說法 B', '「回去如果女兒問您這個藥怎麼吃，您會怎麼跟她說？」', 'blue', '點一下看') + '''
+      ''' + flip('要避開的說法', '「我剛剛講的，您重複一次給我聽。」聽起來像考試，阿嬤答不出來會很難堪。', 'mag', '點一下看') + '''
+    </div>
+  </div>'''))
+
+A(S('鑰匙④ 同理：NURSE', '鑰匙④　同理　NURSE 五句話', 'mag', '情緒沒有被接住，後面講什麼都進不去',
+    '''  <div class="nurse">
+    <div style="--c:var(--mag)"><i>N</i><b>說出情緒</b><small>Naming</small><p>「等這麼久，真的會很火大。」</p></div>
+    <div style="--c:var(--amber)"><i>U</i><b>表示理解</b><small>Understanding</small><p>「藥一下子變這麼多種，會擔心是正常的。」</p></div>
+    <div style="--c:var(--blue)"><i>R</i><b>肯定對方</b><small>Respecting</small><p>「您每天幫媽媽排藥，真的很用心。」</p></div>
+    <div style="--c:var(--green)"><i>S</i><b>表示支持</b><small>Supporting</small><p>「我們一種一種看，我陪您弄清楚。」</p></div>
+    <div style="--c:var(--sky)"><i>E</i><b>多問一點</b><small>Exploring</small><p>「您最擔心的是哪一個部分？」</p></div>
+  </div>
+  ''' + note('mag', '怎麼用', '不用五句都說。聽到情緒時，先挑一句說出口，停兩秒，再處理事情。最常用的是 N 和 E：說出情緒，再問他最擔心什麼。') + '''
+  <p class="src">NURSE statements：Back AL, Arnold RM, Tulsky JA. Mastering Communication with Seriously Ill Patients. Cambridge University Press, 2009.</p>'''))
+
+A(S('情境：等很久、很生氣的病人', '對話對照　生氣的病人', 'mag', '「我等了四十分鐘！你們到底在幹嘛！」',
+    '''  <div class="vs">
+    <div class="bad"><h3>✗ 先解釋</h3>
+      <p class="bub me"><small>藥師</small>先生，今天病人真的很多，我們都是照號碼來，每個人都在等。</p>
+      <p class="bub pt"><small>病人</small>所以是我的錯嗎？！</p>
+      <p class="why">解釋的內容都是真的，但他聽到的是「你不應該生氣」。</p></div>
+    <div class="good"><h3>✓ 先接情緒，再給能做的事</h3>
+      <p class="bub me"><small>藥師</small>等了四十分鐘，真的很久，換作是我也會生氣，不好意思。我現在馬上幫您看進度。</p>
+      <p class="bub me"><small>藥師</small>您的藥有一項需要再跟醫師確認，大概還要五分鐘。您要在這裡等，還是我好了叫您？</p>
+      <p class="why">說出情緒 → 具體道歉 → 說明現在能做什麼 → 給他一個選擇。</p></div>
+  </div>
+  ''' + note('amber', '保護自己也很重要', '同理是接住情緒，不是接受辱罵或威脅。對方出現人身攻擊、推擠、威脅時，依院內暴力事件處理流程，離開現場、通知主管與警衛。')))
+
+A(S('鑰匙⑤ 引導：動機式晤談', '鑰匙⑤　引導　動機式晤談 OARS', 'sky', '病人不吃藥，越勸越不吃：換一個方法',
+    '''  <div class="cols" style="--n:2;grid-template-columns:minmax(0,5fr) minmax(0,6fr)">
+    <div class="nurse col" >
+      <div style="--c:var(--blue)"><i>O</i><b>開放式問句</b><p>「您對吃這個藥，是怎麼想的？」</p></div>
+      <div style="--c:var(--green)"><i>A</i><b>肯定</b><p>「您會擔心傷腎，表示您很在意自己的身體。」</p></div>
+      <div style="--c:var(--amber)"><i>R</i><b>回映</b><p>「一方面怕血壓高出事，一方面又怕藥吃多了傷身。」</p></div>
+      <div style="--c:var(--mag)"><i>S</i><b>摘要</b><p>「所以您最希望的是藥越少越好，但也不想中風。」</p></div>
+    </div>
+    <div class="box scalebox">
+      <h3 style="font-size:22px">改變量尺：拉拉看</h3>
+      <p style="font-size:19px">「如果 0 分是完全不想吃、10 分是一定會每天吃，您現在大概幾分？」</p>
+      <div class="scale" data-scale><input type="range" min="0" max="10" value="4" aria-label="改變量尺 0 到 10 分"><output>4</output></div>
+      <p class="ask" data-ask></p>
+      <p class="muted" style="font-size:16px">重點在下一句：問他「為什麼不是更低」，他會自己說出想吃藥的理由。問「為什麼不是 10 分」，他只會說出更多不吃的理由。</p>
+    </div>
+  </div>
+  <p class="src">Miller WR, Rollnick S. Motivational Interviewing: Helping People Change. Guilford Press.</p>'''))
+
+A(S('對話對照：勸說與引導', '對話對照　不想吃降血壓藥的林伯伯', 'sky', '「吃西藥會洗腎，我血壓不高的時候就不吃。」',
+    '''  <div class="vs">
+    <div class="bad"><h3>✗ 糾正與嚇</h3>
+      <p class="bub me"><small>藥師</small>伯伯，那是錯的觀念。血壓藥不會讓你洗腎，你不吃才會中風、才會洗腎。</p>
+      <p class="bub pt"><small>病人</small>我隔壁就是吃藥吃到洗腎的啦。（把藥袋收起來）</p>
+      <p class="why">我們越用力推，他越用力擋。他開始替「不吃藥」找理由。</p></div>
+    <div class="good"><h3>✓ 回映，再徵求同意給資訊</h3>
+      <p class="bub me"><small>藥師</small>您很怕腎臟壞掉，所以才想說能少吃就少吃。</p>
+      <p class="bub pt"><small>病人</small>對啊，我就怕洗腎。</p>
+      <p class="bub me"><small>藥師</small>我這邊有一些關於血壓和腎臟的資料，您想聽聽看嗎？…聽完之後，您覺得呢？</p>
+      <p class="why">先站到他那一邊，他才聽得進去。資訊要給，但先問他要不要聽。</p></div>
+  </div>
+  ''' + note('sky', '三個字提醒自己', '<b>不勸</b>：不急著糾正。<b>不嚇</b>：恐嚇只有短期效果。<b>先問</b>：「我可以分享一個資訊嗎？」得到同意再說。')))
+
+A(S('高齡與聽力不好的病人', '特別情境　高齡、聽力不好', 'green', '阿公聽不清楚：不要喊，換個方式講',
+    '''  <div class="cols six" style="--n:3">
+    <div class="box rule" style="--c:var(--green)"><i>1</i><h3>面對面，讓他看到嘴型</h3><p>走到他前面再開口。隔著櫃台玻璃和口罩，他只收到一半的訊息。</p></div>
+    <div class="box rule" style="--c:var(--blue)"><i>2</i><h3>放慢、壓低，不要拉高</h3><p>年紀大通常先聽不到高音。喊得越尖越聽不到，聲音放低、一句一句說。</p></div>
+    <div class="box rule" style="--c:var(--amber)"><i>3</i><h3>一次一件事</h3><p>一句話只放一個指令，講完停一下，等他點頭或回應，再講下一句。</p></div>
+    <div class="box rule" style="--c:var(--mag)"><i>4</i><h3>寫下來、圈起來</h3><p>在藥袋上用粗筆寫大字、圈出時間。回家之後，藥袋就是你的替身。</p></div>
+    <div class="box rule" style="--c:var(--sky)"><i>5</i><h3>先確認眼鏡和助聽器</h3><p>「阿公，您的助聽器今天有戴嗎？」少了這一句，後面都白講。</p></div>
+    <div class="box rule" style="--c:var(--ink)"><i>6</i><h3>對他說，不是只對家屬說</h3><p>家屬在旁邊也先看著長輩講。他是吃藥的人，被跳過會不想配合。</p></div>
+  </div>
+  ''' + note('green', '職能治療師的做法', '吃藥是一項「日常活動」：看得到藥袋的字嗎？打得開瓶蓋嗎？記得住時間嗎？問一句「在家都是誰幫您排藥、怎麼排？」常常就找到問題。')))
+
+A(S('失智者與家屬', '特別情境　失智者與家屬', 'green', '失智的長輩不吃藥：三個原則，先不爭對錯',
+    '''  <div class="cols" style="--n:2;grid-template-columns:minmax(0,7fr) minmax(0,3fr)">
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <div class="box rule row" style="--c:var(--mag)"><i>1</i><div><h3>不爭辯、不糾正</h3><p>「我已經吃過了！」不回「你明明沒吃」。改成「好，那我們配這杯水，把這顆也一起吃。」</p></div></div>
+      <div class="box rule row" style="--c:var(--blue)"><i>2</i><div><h3>一次一個動作，東西拿到眼前</h3><p>不說「把早上的藥吃一吃」。把一顆藥和水杯放到手上，說「來，喝水」。</p></div></div>
+      <div class="box rule row" style="--c:var(--green)"><i>3</i><div><h3>先接情緒，換個時間再試</h3><p>他生氣、害怕時先停。過十分鐘、換個人、換個說法再來一次，常常就願意了。</p></div></div>
+      ''' + note('amber', '對家屬多問一句', '「在家餵藥最困難的是什麼？」磨粉、劑型、次數、時間能不能簡化，是藥師最能幫上忙的地方，可以和醫師討論。') + '''
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0;justify-content:center">
+      ''' + qrcard('dementia-talk', '失智溝通紙偶劇場<br>29 個情境對話動畫', '開啟網站', 'var(--green)') + '''
+      <p class="muted" style="font-size:15px;text-align:center">不肯吃藥、重複問、說東西被偷…每個情境都有「這樣說會卡住／這樣說比較順」的對照，可以給家屬看。</p>
+    </div>
+  </div>'''))
+
+A(S('跨團隊：SBAR 疑義照會', '跨團隊　疑義照會　先排順序', 'ink', '打給醫師之前，先把四句話排好',
+    '''  <div class="sortg" data-sort>
+    <div class="pool">
+      <button data-n="3"><b>評估</b>　依目前的腎功能，這個劑量可能偏高。</button>
+      <button data-n="1"><b>現況</b>　醫師您好，我是藥師○○，想跟您確認 5A 病房 12 床的一筆抗生素醫囑。</button>
+      <button data-n="4"><b>建議</b>　建議調整為（劑量與頻次），請問您的想法？</button>
+      <button data-n="2"><b>背景</b>　病人 78 歲，今天的腎功能數值比入院時下降。</button>
+    </div>
+    <ol class="slots"><li class="ph">點左邊的句子，排出打電話的順序</li></ol>
+  </div>
+  <div class="cols" style="--n:4;flex:none;max-height:none">
+    ''' + note('mag', 'S 現況', '我是誰、哪一位病人、什麼事。') + note('amber', 'B 背景', '只講跟這件事有關的資料。') + note('blue', 'A 評估', '我看到的問題是什麼。') + note('green', 'R 建議', '我建議怎麼做，再問對方的想法。') + '''
+  </div>
+  <p class="src">SBAR：Institute for Healthcare Improvement. SBAR Tool: Situation-Background-Assessment-Recommendation.</p>'''))
+
+A(S('被打斷或被拒絕時：CUS', '跨團隊　意見沒有被聽到的時候', 'ink', '講了一次沒被聽到：用三句話逐步加重',
+    '''  <div class="cols" style="--n:3">
+    <div class="box rule tall" style="--c:var(--amber)"><i>C</i><h3>我擔心</h3><p>I am <b>C</b>oncerned.</p><p class="say">「醫師，這個劑量我有點擔心。」</p></div>
+    <div class="box rule tall" style="--c:var(--mag)"><i>U</i><h3>我覺得不妥</h3><p>I am <b>U</b>ncomfortable.</p><p class="say">「以他現在的腎功能，我覺得這樣給不太妥當。」</p></div>
+    <div class="box rule tall" style="--c:var(--ink)"><i>S</i><h3>這是安全問題</h3><p>This is a <b>S</b>afety issue.</p><p class="say">「這是病人安全的問題，我需要跟您確認之後才能發藥。」</p></div>
+  </div>
+  <div class="cols" style="--n:2;flex:none;max-height:none">
+    ''' + note('blue', '說兩次', '第一次沒有得到回應，就再清楚說一次。兩次都沒有結果，依院內流程往上報告，不要自己吞下來。') + note('green', '對事、給選項', '講看到的數據，不評論對方。帶著建議方案去，對方比較容易說好。') + '''
+  </div>
+  <p class="src">CUS、Two-Challenge Rule：Agency for Healthcare Research and Quality. TeamSTEPPS.</p>'''))
+
+A(S('帶教回饋：一分鐘教學法', '帶教　實習生與新進藥師', 'blue', '帶學生沒時間：一分鐘，五個步驟',
+    '''  <div class="nurse">
+    <div style="--c:var(--blue)"><i>1</i><b>請他先下判斷</b><p>「這張處方，你覺得有什麼問題？」</p></div>
+    <div style="--c:var(--sky)"><i>2</i><b>問他的依據</b><p>「你是看到什麼，才這樣想？」</p></div>
+    <div style="--c:var(--amber)"><i>3</i><b>教一個通則</b><p>「遇到腎功能變差的病人，先看這幾類藥。」</p></div>
+    <div style="--c:var(--green)"><i>4</i><b>說出他做對的</b><p>「你有主動去查檢驗值，這一步很關鍵。」</p></div>
+    <div style="--c:var(--mag)"><i>5</i><b>修正一個地方</b><p>「下次先確認病人的體重，再算劑量。」</p></div>
+  </div>
+  ''' + note('blue', '為什麼有效', '先讓他說，你才知道他卡在哪裡。稱讚要具體到「哪一個動作」，修正一次只給一個。五步驟走完不到兩分鐘，在櫃台旁邊就能做。') + '''
+  <p class="src">Neher JO, Gordon KC, Meyer B, Stevens N. A five-step "microskills" model of clinical teaching. J Am Board Fam Pract 1992;5:419–424.</p>'''))
+
+A(S('用 AI 練溝通：扮演病人', '兩堂課接起來　用 AI 練溝通', 'sky', '請 ChatGPT 扮演病人：先在 AI 身上練，再上櫃台',
+    '''  <div class="cols" style="--n:2;grid-template-columns:minmax(0,5fr) minmax(0,6fr)">
+    <figure class="shot" style="margin:0;height:100%"><div class="frame"><img src="img/v02_gpt_voice.jpg" alt="ChatGPT 語音對話按鈕"></div><figcaption><span>ChatGPT 輸入框右邊的圓形按鈕＝語音對話，像講電話一樣一來一往</span></figcaption></figure>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      ''' + P('提示詞・AI 扮演病人', '''請你扮演一位病人，跟我練習用藥指導。
+角色：林伯伯，70 歲，高血壓，覺得「西藥吃多會洗腎」，血壓不高的時候就自己停藥。講話直、有點不耐煩，用台灣人講話的口氣。
+規則：一次只說 1–2 句，等我回應；不要主動配合，我說得讓你覺得被理解，你才慢慢鬆口。
+我說「練習結束」時，請跳出角色，依「傾聽、白話、回示教、同理、引導」五項各給 1–5 分和一句具體建議。''') + '''
+      ''' + note('sky', '怎麼帶學員', '新進藥師各自用手機練 5 分鐘，再把 AI 給的回饋貼到群組討論。角色可以換：生氣的家屬、聽力不好的阿嬤、趕時間的醫師。') + '''
+      ''' + note('mag', '記得', '角色用虛構的，不要拿真實病人的資料當劇本。AI 的評分是參考，最後由帶教藥師給回饋。') + '''
+    </div>
+  </div>'''))
+
+A(S('用 AI 改寫衛教：白話、長者版', '兩堂課接起來　AI 幫你白話', 'amber', '同一份衛教內容，請 AI 改成三個版本',
+    '''  <div class="cols" style="--n:2">
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      ''' + P('提示詞・白話與長者版', '''以下是一段衛教內容（貼上）。請不要增加或改變任何醫藥資訊，只改寫說法，產出三個版本：
+1. 白話版：國中程度看得懂，不用術語和縮寫
+2. 長者口語版：像面對面跟阿公阿嬤講話，一句一個重點，最多三個重點
+3. 藥袋小抄：三行以內，每行 12 字內，可以用粗筆寫在藥袋上
+最後列出你改寫時不確定意思的地方。''') + '''
+      ''' + P('提示詞・幫我檢查說明稿', '''這是我準備對病人說的話（貼上）。請用病人的角度讀一次，告訴我：哪些詞他可能聽不懂、哪一句太長、我一次講了幾件事、哪裡可以加一句回示教。只給建議，不要改動醫藥內容。''') + '''
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="box rule" style="--c:var(--amber)"><i>1</i><h3>你提供內容，AI 只改說法</h3><p>貼上你核對過的衛教內容，明確寫「不要增加資訊」。不要請它從零寫藥品衛教。</p></div>
+      <div class="box rule" style="--c:var(--blue)"><i>2</i><h3>改完對照原文</h3><p>逐句看數字、時間、禁忌有沒有被改掉或漏掉。白話之後意思跑掉，是最常見的錯。</p></div>
+      <div class="box rule" style="--c:var(--green)"><i>3</i><h3>找一個人試讀</h3><p>請非醫療背景的同事或家人看一次，請他說說看「這個藥怎麼吃」。這就是回示教。</p></div>
+    </div>
+  </div>'''))
+
+A(S('情境演練：你會怎麼說', '演練②　聊天室寫一句　每題 60 秒', 'mag', '三個情境：先寫你的說法，再看參考',
+    '''  <div class="flips" style="--n:3;--mh:470px">
+    ''' + flip('情境 1　家屬<br><small>「我媽這麼多藥，一定是你們醫院亂開！我要全部停掉！」</small>', '<b>同理＋多問</b><br>「藥這麼多種，您看了一定很擔心。您最不放心的是哪幾種？我們一種一種對，看哪些可以跟醫師討論調整。」', 'mag', '點一下看參考說法') + '''
+    ''' + flip('情境 2　醫師<br><small>電話那頭很忙：「照開就對了，我在開刀。」</small>', '<b>SBAR 精簡版＋CUS</b><br>「醫師，只要 20 秒。12 床腎功能今天下降，這個劑量我擔心偏高，建議先減量，可以嗎？這是病人安全的問題，我需要您確認。」', 'blue', '點一下看參考說法') + '''
+    ''' + flip('情境 3　新進藥師<br><small>發錯藥被你攔下，低著頭說：「對不起，我很笨。」</small>', '<b>一分鐘教學法</b><br>「還好有攔下來。你覺得是哪一步出狀況？…你有主動核對藥名，這個很好。下次拿藥的時候，多做一次『指著唸出來』。」', 'green', '點一下看參考說法') + '''
+  </div>
+  <div class="pollbar"><div class="timer" data-sec="60"><b>1:00</b><button class="pill">開始</button><button class="pill" data-r>重設</button></div><span class="muted">參考說法只是其中一種。聊天室裡大家寫的，常常比這裡的更好。</span></div>'''))
+
+A(S('第二堂測驗', '第二堂　課後測驗　聊天室打答案', 'mag', '第二堂：三題確認帶走了什麼',
+    '''  <div class="cols" style="--n:3">
+    ''' + quiz('1. 下列哪一句是比較好的回示教問法？', ['「這樣聽得懂嗎？」', '「我怕我沒講清楚，您回家會怎麼吃？說給我聽聽看。」', '「我剛講的重複一次。」'], 1, '把責任放在自己身上，請他用自己的話說。是非題和命令句都得不到真正的答案。') + '''
+    ''' + quiz('2. 病人很生氣地抱怨等太久，第一句話最適合說什麼？', ['解釋今天病人很多', '請他冷靜一點', '說出他的情緒並道歉，再說現在能做什麼'], 2, '先接情緒，再處理事情。解釋和「請冷靜」都會讓他覺得沒有被聽到。') + '''
+    ''' + quiz('3. 用 SBAR 做疑義照會，「建議調整為某劑量，請問您的想法？」是哪一段？', ['S 現況', 'A 評估', 'R 建議'], 2, 'R 建議。帶著具體方案去，並留一個問句給對方，溝通會快很多。') + '''
+  </div>'''))
+
+A(S('帶走清單', '明天上班就能做', 'lime', '挑三件事，明天就試一次',
+    '''  <div class="cols" style="--n:2">
+    <ul class="check">
+      <li><label><input type="checkbox" id="h1"><span><b>把一份常用的衛教內容</b>，請 AI 改成白話版與藥袋小抄，再自己核對</span></label></li>
+      <li><label><input type="checkbox" id="h2"><span><b>下一次教學前</b>，先放一題投票或是非題當開場</span></label></li>
+      <li><label><input type="checkbox" id="h3"><span><b>用 Gemini Canvas 做一個搶答網頁</b>，科內會議試玩一次</span></label></li>
+      <li><label><input type="checkbox" id="h4"><span><b>明天第一位病人</b>，說明前先問一句「有沒有想問的」</span></label></li>
+      <li><label><input type="checkbox" id="h5"><span><b>把「聽得懂嗎」換成「您回家會怎麼吃」</b>，做三次回示教</span></label></li>
+      <li><label><input type="checkbox" id="h6"><span><b>下一通疑義照會電話</b>，先在紙上寫好 SBAR 四句再撥</span></label></li>
+    </ul>
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      ''' + note('blue', '第一堂一句話', 'AI 幫你省下備課的時間，省下來的時間拿去設計互動：問、玩、做。') + '''
+      ''' + note('mag', '第二堂一句話', '溝通的終點是對方做到。先聽、說白話、請他說一次、接住情緒、讓他自己說出理由。') + '''
+      ''' + note('amber', '兩條線', '病人資料不進 AI；AI 給的藥物資訊一定核對。') + '''
+      ''' + note('lime', '勾選', '打勾會記在這台電腦的瀏覽器裡，下次打開還在。') + '''
+    </div>
+  </div>'''))
+
+A(f'''<section class="slide cover" data-title="謝謝聆聽">
+  <div class="confetti" aria-hidden="true">
+    <i style="left:6%;top:10%;width:30px;height:30px;background:var(--mag)"></i>
+    <i style="left:93%;top:72%;width:22px;height:22px;background:var(--lime);animation-delay:-2s"></i>
+    <i style="left:48%;top:6%;width:18px;height:18px;background:var(--sky);animation-delay:-1s"></i>
+    <i style="left:56%;top:84%;width:40px;height:40px;background:var(--amber);animation-delay:-3s"></i>
+  </div>
+  <div class="eyebrow"><span class="sq"></span>謝謝聆聽　歡迎在聊天室提問</div>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,1fr) auto;align-items:center;position:relative">
+    <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+      <h2 style="font-size:44px;font-family:var(--f-display)">Happiness is not a goal…<br>it's a by-product of a life well lived.</h2>
+      <p class="lede">快樂不是一個目標，它是踏實人生的副產品。（Eleanor Roosevelt）</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a class="pill" href="https://www.facebook.com/chungmenghsiu" target="_blank" rel="noopener" style="text-decoration:none;color:var(--ink)">鍾孟修 臉書</a>
+        <a class="pill" href="{FB}" target="_blank" rel="noopener" style="text-decoration:none;color:var(--ink)">粉絲專頁</a>
+      </div>
+    </div>
+    <div class="endqrs">
+      <a class="fbcard" href="{URL}" target="_blank" rel="noopener"><img src="img/qr-deck.svg" alt="本簡報 QR code"><b>帶走<br>這份簡報</b><span class="fbbtn" style="background:var(--ink)">開啟簡報 ↗</span></a>
+      <a class="fbcard" href="{FB}" target="_blank" rel="noopener"><img src="img/qr-fb.svg" alt="粉絲專頁 QR code"><b>加入粉絲專頁<br>看更多作品</b><span class="fbbtn">前往粉絲專頁 ↗</span></a>
+      <a class="fbcard" href="https://mattsue1003.github.io/matt-intro/" target="_blank" rel="noopener"><img src="img/qr-intro.svg" alt="自我介紹網站 QR code"><b>認識講師<br>自我介紹網站</b><span class="fbbtn" style="background:var(--blue)">開啟網站 ↗</span></a>
+    </div>
+  </div>
+  <p class="muted" style="font-size:13px;position:relative">設計｜愛迪樂 鍾孟修 職能治療師　簡報內的藥學例子為教學示意，臨床應用請依仿單與院內規範</p>
+</section>''')
+
+# ── 目錄連結：#@標題 → #s編號 ──
+titles = [re.search(r'data-title="([^"]*)"', s).group(1) for s in slides]
+assert len(set(titles)) == len(titles), '標題重複'
+body = '\n'.join(slides)
+
+
+def link(m):
+    t = m.group(1)
+    if t not in titles:
+        sys.exit('目錄連結找不到頁面：' + t)
+    return f'href="#s{titles.index(t) + 1}"'
+
+
+body = re.sub(r'href="#@([^"]+)"', link, body)
+
+CSS = open(os.path.join(HERE, 'extra.css'), encoding='utf-8').read()
+JS = open(os.path.join(HERE, 'extra.js'), encoding='utf-8').read()
+
+head = head.replace('<title>玩轉世代 AI 教案｜臺中科大教師社群</title>', '<title>AI 教學 × 溝通力｜臨床藥學會中區雙月會</title>')
+head = head.replace('<b>PLAY × AI</b><span>玩轉世代：AI 賦能幼老代間遊戲與創意教學設計</span>', '<b>TEACH × AI × TALK</b><span>AI 在教學應用及互動簡報設計・溝通技巧提升</span>')
+assert 'TEACH × AI × TALK' in head
+tail = tail.replace('intergenai-', 'pharmai-')
+tail = re.sub(r'<div class="ctas">.*?</div>', f'<div class="ctas">\n  <a class="cta o" href="{FB}" target="_blank" rel="noopener">粉絲專頁</a>\n</div>', tail, count=1, flags=re.S)
+tail = tail.replace('</div></main>', f'<style>\n{CSS}</style>\n</div></main>', 1)
+tail = tail.rstrip() + f'\n<script>\n{JS}</script>\n'
+
+open(os.path.join(HERE, 'deck.html'), 'w', encoding='utf-8').write(head + body + '\n' + tail)
+
+# ── QR ──
+import qrcode, qrcode.image.svg
+os.makedirs(os.path.join(HERE, 'img/qr'), exist_ok=True)
+
+
+def qr(path, url):
+    qrcode.make(url, image_factory=qrcode.image.svg.SvgPathImage, border=2).save(os.path.join(HERE, path))
+
+
+qr('img/qr-deck.svg', URL)
+for slug in ['dementia-talk', 'ltc-deid-workbench']:
+    qr(f'img/qr/{slug}.svg', f'https://mattsue1003.github.io/{slug}/')
+
+# ── 只留用到的圖 ──
+html = open(os.path.join(HERE, 'deck.html'), encoding='utf-8').read()
+used = set(re.findall(r'img/[\w./-]+\.(?:jpg|svg|png|webp)', html))
+for root, _, files in os.walk(os.path.join(HERE, 'img')):
+    for f in files:
+        rel = os.path.relpath(os.path.join(root, f), HERE)
+        if rel not in used:
+            os.remove(os.path.join(root, f))
+import shutil
+for u in used:  # 之後新增的圖，從來源簡報補回來
+    if not os.path.exists(os.path.join(HERE, u)) and os.path.exists(os.path.join(HERE, '../nutc-teacher-community', u)):
+        os.makedirs(os.path.dirname(os.path.join(HERE, u)), exist_ok=True)
+        shutil.copy(os.path.join(HERE, '../nutc-teacher-community', u), os.path.join(HERE, u))
+missing = [u for u in used if not os.path.exists(os.path.join(HERE, u))]
+print(len(slides), '頁；圖', len(used), '張；缺', missing)
