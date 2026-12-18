@@ -1795,6 +1795,35 @@ a.box{transition:border-color .2s}a.box:hover{border-color:var(--ink)}
 .cols.p4 .prompt{font-size:15.5px}
 .pdfbtn{text-decoration:none;color:var(--ink);text-align:center;background:var(--paper);font-size:15px!important;padding:8px 16px!important}
 .coverqrs{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+
+/* ── 用滿畫面：縮小邊界、內容自動放大（--z 由 extra.js 計算） ── */
+.slide{--z:1;--pt:20px;--px:34px;--pb:24px;zoom:var(--z);padding:calc(var(--pt)/var(--z)) calc(var(--px)/var(--z)) calc(var(--pb)/var(--z))}
+.slide>.cols{max-height:none}
+.vs{max-height:none}
+.fitk>*{zoom:var(--k,1)}
+body.scroll .slide{zoom:1;padding:28px clamp(16px,4vw,48px)}
+body.scroll .fitk>*{zoom:1}
+/* 上一頁、下一頁、粉絲專頁移到頁首，底部留給內容 */
+.bar .navbtn{position:static;width:36px;height:36px;font-size:16px;flex:none}
+.bar .ctas{position:static;display:flex}
+.bar .ctas .cta{padding:7px 14px;font-size:13px;display:inline-flex}
+body.scroll .bar .navbtn{display:none}
+@media (max-width:900px){.bar .ctas{display:none}}
+/* 點擊放大 */
+.zoomable{cursor:zoom-in}
+.slide img:not(.nozoom){cursor:zoom-in}
+.slide a img,.slide button img{cursor:pointer}
+.lightbox{padding:3vmin}
+.lightbox img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;border-radius:8px;min-height:0;min-width:0}
+.lightbox.on{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.zbox{position:fixed;inset:0;z-index:70;background:rgba(20,18,14,.72);display:none;cursor:zoom-out;overflow:hidden}
+.zbox.on{display:block}
+.zbox>.zc{position:absolute;left:50%;top:50%;transform-origin:50% 50%;box-shadow:0 30px 80px rgba(0,0,0,.45);cursor:zoom-out}
+.zbox>.zhint{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:#fff;opacity:.7;font-size:13px;letter-spacing:.08em}
+.intro{grid-template-columns:minmax(0,1.3fr) minmax(0,2.3fr) minmax(0,.72fr);gap:26px;max-height:none}
+.slide img[src*="/qr/"]{cursor:zoom-in!important}
+.lightbox img[src*="/qr/"]{background:#fff;padding:3vmin;box-sizing:border-box;width:min(86vh,86vw);height:min(86vh,86vw)}
+.lightbox{justify-items:center;align-items:center}
 </style>
 </div></main>
 
@@ -1936,6 +1965,114 @@ document.querySelectorAll('table.cmp').forEach(function(t){var hr=t.rows[0];if(!
     btn.addEventListener('click',()=>{done(btn);if(id){stop();return}if(left===0)left=total;btn.textContent='暫停';
       id=setInterval(()=>{left--;draw();if(left<=0)stop()},1000)});
     rs.addEventListener('click',()=>{stop();left=total;draw();done(rs)});draw()});
+})();
+
+// ── 用滿畫面：每頁自動放大到不超出為止；文字方塊再各自放大 ──
+(function(){
+  const stage=document.querySelector('.stage'),bar=document.querySelector('header.bar');
+  const slides=[...document.querySelectorAll('.slide')];
+  // 導覽鈕移到頁首
+  const prev=document.getElementById('prev'),next=document.getElementById('next'),ctas=document.querySelector('.ctas'),prog=document.getElementById('prog');
+  if(bar&&prev&&next){const ref=prog?prog.nextSibling:null;bar.insertBefore(prev,prog||null);bar.insertBefore(next,ref);if(ctas)bar.appendChild(ctas)}
+  const ZMAX=1.6,KMAX=1.4,GSEL='.box,.note,.vs>div,.steps';
+  const MEDIA='img,iframe,svg,canvas,.frame';
+  let busy=false;const done=new WeakMap();
+  const meta=new WeakMap();
+  function info(e){let m=meta.get(e);if(!m){const c=getComputedStyle(e);m={pt:parseFloat(c.paddingTop)+parseFloat(c.borderTopWidth),pb:parseFloat(c.paddingBottom)+parseFloat(c.borderBottomWidth),abs:c.position==='absolute'||c.position==='fixed',inl:c.display.startsWith('inline')||c.display==='contents',scr:c.overflowY==='auto'||c.overflowY==='scroll'};meta.set(e,m)}return m}
+  function bad(e){ // 內容超出自己的框（含內距）
+    const h=e.clientHeight;if(!h)return false;
+    if(e.scrollHeight>h+2||e.scrollWidth>e.clientWidth+2)return true;
+    const m=info(e);if(m.inl||m.scr||!e.children.length)return false;
+    const r=e.getBoundingClientRect(),k=r.height/(e.offsetHeight||r.height),top=r.top+m.pt*k-1.5,bot=r.bottom-m.pb*k+1.5;
+    for(const c of e.children){const n=info(c);if(n.abs||n.inl)continue;const q=c.getBoundingClientRect();if(!q.height)continue;if(q.top<top||q.bottom>bot)return true}
+    return false}
+  function over(s,ex){
+    if(s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1)return true;
+    for(const e of s.querySelectorAll('*')){if(ex.has(e))continue;if(bad(e))return true}
+    return false}
+  function fit(s){
+    if(document.body.classList.contains('scroll')||!s.offsetParent)return;
+    busy=true;
+    s.style.setProperty('--z',1);s.querySelectorAll('.fitk').forEach(e=>{e.classList.remove('fitk');e.style.removeProperty('--k')});
+    s.querySelectorAll('.prompt').forEach(e=>{e.style.fontSize=''});
+    const ex=new Set();
+    for(const e of s.querySelectorAll('*')){if(bad(e))ex.add(e)}
+    const base0=s.scrollHeight>s.clientHeight+1;
+    if(!base0){
+      const med=[...s.querySelectorAll(MEDIA)].map(e=>{const r=e.getBoundingClientRect();return[e,r.width,r.height]}).filter(m=>m[1]>40&&m[2]>40);
+      const shrink=s.querySelector('.frame,iframe')?.92:.8;
+      const ok=()=>!over(s,ex)&&med.every(([e,w,h])=>{const r=e.getBoundingClientRect();return r.width>=w*shrink&&r.height>=h*shrink});
+      const search=(set,max)=>{let lo=1,hi=max;set(hi);if(ok())return hi;for(let i=0;i<7;i++){const m=(lo+hi)/2;set(m);ok()?lo=m:hi=m}set(lo);return lo};
+      search(v=>s.style.setProperty('--z',v.toFixed(3)),ZMAX);
+      // 提示詞方塊：字級放大到框的上限
+      const ps=[...s.querySelectorAll('.prompt')].map(e=>[e,parseFloat(getComputedStyle(e).fontSize)]);
+      if(ps.length)search(v=>ps.forEach(([e,f])=>{e.style.fontSize=(f*v).toFixed(2)+'px'}),1.7);
+      // 第二輪：同一組方塊的字一起放大
+      const groups=new Map();
+      s.querySelectorAll(GSEL).forEach(b=>{if(b.closest('.live,[data-sort],[data-match],[data-poll]'))return;const p=b.parentElement;if(!groups.has(p))groups.set(p,[]);groups.get(p).push(b)});
+      for(const [p,bs] of groups){
+        if(bs.some(b=>b.parentElement.closest('.fitk')))continue;
+        bs.forEach(b=>b.classList.add('fitk'));
+        const k=search(v=>bs.forEach(b=>b.style.setProperty('--k',v.toFixed(3))),KMAX);
+        if(k<1.03)bs.forEach(b=>{b.classList.remove('fitk');b.style.removeProperty('--k')});
+      }
+    }
+    done.set(s,stage.offsetWidth+'x'+stage.offsetHeight);s._ex=ex;
+    requestAnimationFrame(()=>{busy=false});
+  }
+  function need(s){return done.get(s)!==stage.offsetWidth+'x'+stage.offsetHeight}
+  function cur(){return slides.find(s=>s.classList.contains('on'))}
+  let t=0;
+  const mo=new MutationObserver(ms=>{
+    if(busy)return;
+    const s=cur();if(!s||document.body.classList.contains('scroll'))return;
+    if(need(s)){fit(s);return}
+    clearTimeout(t);t=setTimeout(()=>{if(!busy&&over(s,s._ex||new Set()))fit(s)},80);
+  });
+  mo.observe(stage,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','src']});
+  addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{const s=cur();if(s&&need(s))fit(s)},120)});
+  const boot=()=>{const s=cur();if(s)fit(s)};
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(boot);addEventListener('load',boot);boot();
+  window.deckFit=fit;window.deckFitAll=()=>slides.forEach(fit);
+})();
+
+// ── 點擊放大：圖片、文字方塊 ──
+(function(){
+  const lb=document.getElementById('lb');
+  const zb=document.createElement('div');zb.className='zbox';zb.innerHTML='<div class="zhint">點一下或按 Esc 關閉</div>';document.body.appendChild(zb);
+  const ZSEL='.vs>div,.box,.note,.prompt,.tl,.qrcard,.tbl,.pq-q';
+  const SKIP='a,button,input,label,select,textarea,iframe,.live,[data-sort],[data-match],[data-poll],[data-quiz],.flip,.check,.timer,.steps';
+  document.querySelectorAll('.slide').forEach(s=>s.querySelectorAll(ZSEL).forEach(e=>{if(!e.closest(SKIP)&&!e.querySelector('[data-sort],[data-match],[data-poll],[data-quiz],.flip,.timer,.live,iframe,.steps'))e.classList.add('zoomable')}));
+  const close=()=>{zb.classList.remove('on');const c=zb.querySelector('.zc');if(c)c.remove()};
+  zb.addEventListener('click',close);
+  addEventListener('keydown',e=>{if(e.key==='Escape'){close();lb.classList.remove('on')}},true);
+  function copyStyle(src,dst){
+    const cs=getComputedStyle(src);for(const p of cs){if(p==='zoom')continue;dst.style.setProperty(p,cs.getPropertyValue(p))}
+    const a=src.children,b=dst.children;for(let i=0;i<a.length;i++)copyStyle(a[i],b[i])}
+  function open(el){
+    close();
+    // 以原元素的樣式為準（複本移除了複製鈕，結構要一致）
+    const tmp=el.cloneNode(true);
+    copyStyle(el,tmp);tmp.querySelectorAll('.copy').forEach(x=>x.remove());
+    tmp.classList.add('zc');tmp.classList.remove('zoomable','fitk');
+    const w=el.offsetWidth;
+    Object.assign(tmp.style,{position:'absolute',left:'50%',top:'50%',width:w+'px',height:'auto',minHeight:'0',maxHeight:'none',margin:'0',flex:'none',inset:'',cursor:'zoom-out',overflow:'visible',zoom:'1'});
+    tmp.style.left='50%';tmp.style.top='50%';
+    tmp.querySelectorAll('*').forEach(x=>{x.style.maxHeight='none';if(getComputedStyle(x).overflowY!=='visible')x.style.overflow='visible';if(x.style.height&&x.style.display!=='inline'&&!/^(IMG|SVG|I)$/i.test(x.tagName)&&!x.closest('svg'))x.style.height='auto';x.style.flexBasis='auto'});
+    zb.appendChild(tmp);zb.classList.add('on');
+    const W=tmp.offsetWidth,H=tmp.offsetHeight,S=Math.min(innerWidth*.94/W,innerHeight*.88/H,4);
+    tmp.style.transform=`translate(-50%,-50%) scale(${S})`;
+  }
+  document.addEventListener('click',e=>{
+    if(document.body.classList.contains('scroll'))return;
+    const sl=e.target.closest('.slide');if(!sl)return;
+    const im=e.target.closest('img');
+    const qr=im&&/\/qr\//.test(im.getAttribute('src')||'');
+    if(im&&(qr||!im.closest('a,button,.frame,.steps,[data-sort],[data-match]'))&&im.naturalWidth){e.preventDefault();lb.querySelector('img').src=im.currentSrc||im.src;lb.classList.add('on');return}
+    if(e.target.closest(SKIP))return;
+    if(getSelection&&String(getSelection()))return;
+    const z=e.target.closest('.zoomable');if(z)open(z);
+  });
 })();
 </script>
 <script type="application/json" id="live-sets">{"warm": {"title": "暖身挑戰　5 題搶答", "intro": "每題 20 秒，四選一。答對得分，越快分數越高，最後看排行榜。", "poll": false, "qs": [{"t": "ChatGPT 是哪一年公開上線的？", "o": ["2020 年", "2021 年", "2022 年", "2023 年"], "ok": 2, "limit": 20, "exp": "2022 年 11 月底上線。到今天才四年，已經變成每天在用的工具。"}, {"t": "Claude 是哪一家公司做的 AI？", "o": ["OpenAI", "Google", "Meta", "Anthropic"], "ok": 3, "limit": 20, "exp": "Anthropic。ChatGPT 是 OpenAI，Gemini 與 NotebookLM 是 Google。"}, {"t": "AI 把不存在的文獻、錯的劑量講得很肯定，這個現象叫什麼？", "o": ["過度擬合", "幻覺", "偏誤", "當機"], "ok": 1, "limit": 20, "exp": "幻覺（hallucination）。語氣越肯定不代表越正確，藥物資訊一定要回到仿單核對。"}, {"t": "想讓 AI「只根據你上傳的指引回答，每一句都標出處」，哪一個最適合？", "o": ["ChatGPT 一般對話", "NotebookLM", "搜尋引擎", "Canva"], "ok": 1, "limit": 20, "exp": "NotebookLM 只用你給的來源回答，數字點下去會跳回原文。"}, {"t": "下面哪一個做法，最能減少 AI 亂編？", "o": ["叫它「不要亂講」", "給它資料，要求標出處，沒有的寫「資料未提及」", "同一題多問幾次，挑最順的", "改用英文問"], "ok": 1, "limit": 25, "exp": "給資料、要出處、允許它說不知道。這三件事今天的提示詞都會用到。"}]}, "use": {"title": "即時投票", "intro": "手機已經加入的人不用重掃，按開始就會看到題目。", "poll": true, "qs": [{"t": "你現在最常請 AI 幫忙做什麼？", "o": ["查資料、問問題", "寫文字、改文章", "做簡報、做圖", "出題目、做教材", "還沒開始用"], "ok": null}]}, "hard": {"title": "即時投票", "intro": "投完請在聊天室補一句「難在哪裡」。等一下的五把鑰匙，會對著大家寫的情況來講。", "poll": true, "qs": [{"t": "工作上，你覺得誰最難溝通？", "o": ["病人", "家屬", "醫師", "護理師", "藥局同事", "學生、新人"], "ok": null}]}}</script>

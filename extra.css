@@ -234,3 +234,32 @@ a.box{transition:border-color .2s}a.box:hover{border-color:var(--ink)}
 .cols.p4 .prompt{font-size:15.5px}
 .pdfbtn{text-decoration:none;color:var(--ink);text-align:center;background:var(--paper);font-size:15px!important;padding:8px 16px!important}
 .coverqrs{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+
+/* ── 用滿畫面：縮小邊界、內容自動放大（--z 由 extra.js 計算） ── */
+.slide{--z:1;--pt:20px;--px:34px;--pb:24px;zoom:var(--z);padding:calc(var(--pt)/var(--z)) calc(var(--px)/var(--z)) calc(var(--pb)/var(--z))}
+.slide>.cols{max-height:none}
+.vs{max-height:none}
+.fitk>*{zoom:var(--k,1)}
+body.scroll .slide{zoom:1;padding:28px clamp(16px,4vw,48px)}
+body.scroll .fitk>*{zoom:1}
+/* 上一頁、下一頁、粉絲專頁移到頁首，底部留給內容 */
+.bar .navbtn{position:static;width:36px;height:36px;font-size:16px;flex:none}
+.bar .ctas{position:static;display:flex}
+.bar .ctas .cta{padding:7px 14px;font-size:13px;display:inline-flex}
+body.scroll .bar .navbtn{display:none}
+@media (max-width:900px){.bar .ctas{display:none}}
+/* 點擊放大 */
+.zoomable{cursor:zoom-in}
+.slide img:not(.nozoom){cursor:zoom-in}
+.slide a img,.slide button img{cursor:pointer}
+.lightbox{padding:3vmin}
+.lightbox img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;border-radius:8px;min-height:0;min-width:0}
+.lightbox.on{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.zbox{position:fixed;inset:0;z-index:70;background:rgba(20,18,14,.72);display:none;cursor:zoom-out;overflow:hidden}
+.zbox.on{display:block}
+.zbox>.zc{position:absolute;left:50%;top:50%;transform-origin:50% 50%;box-shadow:0 30px 80px rgba(0,0,0,.45);cursor:zoom-out}
+.zbox>.zhint{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:#fff;opacity:.7;font-size:13px;letter-spacing:.08em}
+.intro{grid-template-columns:minmax(0,1.3fr) minmax(0,2.3fr) minmax(0,.72fr);gap:26px;max-height:none}
+.slide img[src*="/qr/"]{cursor:zoom-in!important}
+.lightbox img[src*="/qr/"]{background:#fff;padding:3vmin;box-sizing:border-box;width:min(86vh,86vw);height:min(86vh,86vw)}
+.lightbox{justify-items:center;align-items:center}

@@ -36,13 +36,13 @@ const puppeteer = require('/Users/matt/Claude/影片/功能性訓練/node_module
       @page{size:1280px 720px;margin:0}
       *{animation:none!important;transition:none!important}
       html,body{background:#fff!important;margin:0!important;height:auto!important;overflow:visible!important}
-      header,.bar,.progress,.navbtn,.ctas,.lightbox,.toc,#toc,.confetti{display:none!important}
+      header,.bar,.progress,.navbtn,.ctas,.lightbox,.zbox,.toc,#toc,.confetti{display:none!important}
       .viewport{position:static!important;display:block!important;padding:0!important;overflow:visible!important;inset:auto!important}
       .stage{transform:none!important;width:1280px!important;height:auto!important;display:block!important;max-width:none!important;margin:0!important}
-      .slide{display:flex!important;position:relative!important;inset:auto!important;width:1280px!important;height:720px!important;box-sizing:border-box;break-after:page;page-break-after:always;overflow:hidden!important;box-shadow:none!important;border-radius:0!important;opacity:1!important;transform:none!important;visibility:visible!important}
+      .slide{display:flex!important;position:relative!important;inset:auto!important;width:calc(1280px/var(--z,1))!important;height:calc(720px/var(--z,1))!important;box-sizing:border-box;break-after:page;page-break-after:always;overflow:hidden!important;box-shadow:none!important;border-radius:0!important;opacity:1!important;transform:none!important;visibility:visible!important}
       .copy,.tap,.pollbar,.timer button{display:none!important}
-      .pq{display:flex;flex-direction:column;gap:10px;justify-content:center}
-      .pq-q{border:1px solid var(--line);border-left:6px solid var(--mag);border-radius:10px;padding:10px 18px;background:var(--paper)}
+      .pq{display:flex;flex-direction:column;gap:6px;justify-content:center}
+      .pq-q{border:1px solid var(--line);border-left:6px solid var(--mag);border-radius:10px;padding:6px 18px;background:var(--paper)}
       .pq-q b{font-size:20px}.pq-q p{margin:4px 0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:17px}
       .pq-q span.ok{font-weight:900;text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--green)}
       .pq-q small{font-size:14.5px;color:var(--muted)}
@@ -55,6 +55,7 @@ const puppeteer = require('/Users/matt/Claude/影片/功能性訓練/node_module
     document.head.appendChild(st);
     await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
     await document.fonts.ready;
+    if (window.deckFitAll) window.deckFitAll();
   }, shots);
   await new Promise(r => setTimeout(r, 1500));
   const info = await p.evaluate(() => {
