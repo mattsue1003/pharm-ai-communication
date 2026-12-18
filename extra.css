@@ -138,3 +138,81 @@
 .slide[data-title^="面向②"] .box.rule.row h3,.slide[data-title^="請代理人"] .box.rule.row h3{font-size:22px}
 .slide[data-title^="面向②"] .prompt,.slide[data-title^="請代理人"] .prompt{font-size:15px;line-height:1.6}
 a.box{transition:border-color .2s}a.box:hover{border-color:var(--ink)}
+
+/* ── 掃 QR 即時搶答 ── */
+.live{flex:1;min-height:0;display:flex;flex-direction:column;max-height:560px}
+.live>div{flex:1;min-height:0}
+.live-btn{border:0;border-radius:999px;background:var(--ink);color:var(--paper);font:inherit;font-weight:900;font-size:22px;padding:14px 34px;cursor:pointer}
+.live-btn:hover{background:var(--blue)}
+.live-tip{font-size:14px;color:var(--muted);margin:0}
+.live-msg{font-size:22px;font-weight:700}
+.live-start{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;border:2px dashed var(--line);border-radius:16px;padding:30px;background:var(--soft)}
+.live-start b{font-size:36px;font-weight:900}.live-start p{font-size:21px;margin:6px 0 0;max-width:780px}
+.live-lobby{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:center}
+.live-qr{display:flex;flex-direction:column;align-items:center;gap:6px;justify-content:center}
+.live-qr svg{width:400px;height:400px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.live-qr span{font-size:19px;font-weight:700}.live-qr b{font-family:var(--f-display);font-size:34px;letter-spacing:.12em}
+.live-side{display:flex;flex-direction:column;gap:20px;justify-content:center;min-width:0}
+.live-steps p{display:flex;gap:14px;align-items:center;font-size:26px;font-weight:700;margin:0 0 12px}
+.live-steps em{font-style:normal;display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:var(--ink);color:var(--paper);font-family:var(--f-display);font-size:22px;flex:none}
+.live-join{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;font-size:20px;font-weight:700;border-top:1px solid var(--line);padding-top:14px}
+.live-join>b{font-family:var(--f-display);font-size:64px;line-height:1}
+.live-names{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;max-height:70px;overflow:hidden}
+.live-names i{font-style:normal;font-size:14px;font-weight:700;background:var(--soft);border-radius:999px;padding:3px 12px}
+.live-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.live-dot{width:12px;height:12px;border-radius:50%;background:var(--mag);display:inline-block;align-self:center}.live-dot.ok{background:var(--green)}
+.live-q{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:26px}
+.live-main{display:flex;flex-direction:column;gap:14px;min-width:0}
+.live-no{font-size:14px;font-weight:800;letter-spacing:.1em;color:var(--muted);margin:0}
+.live-t{font-size:32px;font-weight:900;line-height:1.35;margin:0}
+.live-opts{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0}
+.live-opts.n3,.live-opts.n5,.live-opts.n6{grid-template-columns:repeat(3,1fr)}
+.live-opt{position:relative;overflow:hidden;border:0;border-radius:14px;background:var(--c);color:#fff;font:inherit;font-weight:900;font-size:25px;text-align:left;padding:14px 20px;display:flex;align-items:center;gap:14px;line-height:1.35;cursor:default}
+.live-opt:nth-child(3){color:#18181B}
+.live-opt::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w,0%);background:rgba(0,0,0,.2);transition:width .4s}
+.live-opt>*{position:relative}
+.live-opt em{font-style:normal;font-size:22px;flex:none}.live-opt span{flex:1}
+.live-opt u{text-decoration:none;font-family:var(--f-display);font-size:36px;visibility:hidden}
+.live-q.lp u,.live-q.shown u{visibility:visible}
+.live-q.lp .live-opt,.live-q.shown .live-opt{cursor:pointer}
+.live-q:not(.lp):not(.shown) .live-opt::before{display:none}
+.live-opt.no{opacity:.35}.live-opt.ok{box-shadow:inset 0 0 0 6px var(--ink)}
+.live-exp{font-size:19px;font-weight:700;background:var(--soft);border-radius:10px;padding:12px 16px;margin:0}
+.live-panel{display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;text-align:center;border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--paper)}
+.live-clock{display:flex;align-items:baseline;gap:4px;font-weight:700}.live-clock b{font-family:var(--f-display);font-size:84px;line-height:1;font-variant-numeric:tabular-nums}
+.live-stat{display:flex;align-items:baseline;gap:6px;font-size:16px;font-weight:700;flex-wrap:wrap;justify-content:center}.live-stat b{font-size:44px;font-family:var(--f-display);line-height:1}.live-stat i{font-style:normal}
+.live-mini svg{width:120px;height:120px;display:block}
+.live-top{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column;gap:6px;text-align:left}
+.live-top li{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:17px;background:var(--soft);border-radius:8px;padding:6px 10px}
+.live-top li.none{justify-content:center;color:var(--muted)}
+.live-top span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.live-top b{font-family:var(--f-display)}
+.live-top.big li{font-size:30px;padding:12px 22px;align-items:center}.live-top.big em{font-style:normal;font-family:var(--f-display);width:44px;height:44px;border-radius:10px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:22px;flex:none}.live-top.big span{flex:1;margin-left:10px}
+.live-end{display:flex;flex-direction:column;gap:16px;justify-content:center}
+
+/* ── 工具連結卡 ── */
+.tls{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:16px}
+.tl{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 16px;background:var(--paper);text-decoration:none;color:var(--ink);min-width:0;transition:border-color .2s}
+.tl:hover{border-color:var(--c)}
+.tl img{width:88px;height:88px;flex:none;background:#fff}
+.tl>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tl b{font-size:19px;line-height:1.3}.tl small{font-size:14px;color:var(--muted);line-height:1.5}.tl em{font-style:normal;font-weight:900;font-size:14px;color:color-mix(in srgb,var(--c) 75%,var(--ink))}
+.tl.big{padding:18px 22px;gap:22px}.tl.big img{width:150px;height:150px}.tl.big b{font-size:27px}.tl.big small{font-size:17.5px;color:var(--ink)}.tl.big em{font-size:16px;margin-top:4px}
+.ai3.ai4{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-height:520px}
+.ai4 .ai{padding:18px 18px;gap:10px;justify-content:flex-start}
+.ai4 .ai-h{flex-wrap:nowrap;align-items:flex-start}.ai4 .ai-h h3{font-size:25px;line-height:1.2}.ai4 .ai-h img{width:74px;height:74px;flex:none;background:#fff}
+.ai4 .ai-best{font-size:17.5px}.ai4 .bio{font-size:15.5px;gap:8px;flex:1}
+.lks{display:flex;flex-direction:column;gap:7px}.lks .pill{font-size:15px;padding:7px 14px;text-align:center;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--c) 10%,var(--paper));border-color:var(--c)}
+.lks .pill:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:14px;font-weight:700;background:var(--soft);border-radius:999px;padding:4px 12px}
+.slide[data-title^="素材庫怎麼用"] .box.rule.row,.slide[data-title^="練習：去識別"] .box.rule.row{padding:9px 18px}
+.slide[data-title^="素材庫怎麼用"] .box.rule.row p,.slide[data-title^="練習：去識別"] .box.rule.row p{font-size:17px;line-height:1.5}
+.slide[data-title^="素材庫怎麼用"] .box.rule.row h3,.slide[data-title^="練習：去識別"] .box.rule.row h3{font-size:21px}
+.slide[data-title^="素材庫怎麼用"] .prompt{font-size:15px;line-height:1.6}
+.slide[data-title^="素材資料庫"] .ex b{font-size:20px}.slide[data-title^="素材資料庫"] .ex small{font-size:14.5px}.slide[data-title^="素材資料庫"] .ex .q,.slide[data-title^="素材資料庫"] .ex .row{--q:84px}
+.slide[data-title^="素材資料庫"] .ex .row{grid-template-columns:minmax(0,1fr) 84px}.slide[data-title^="素材資料庫"] .ex .q{width:84px;height:84px}
+@media (max-width:900px){
+  .live{max-height:none}.live-lobby,.live-q{grid-template-columns:minmax(0,1fr)}.live-qr svg{width:260px;height:260px}.live-opts{grid-template-columns:minmax(0,1fr)!important}
+  .tls,.ai3.ai4{grid-template-columns:minmax(0,1fr)!important;max-height:none}.tl.big img{width:96px;height:96px}
+}
+.live-q.lp .live-t{display:none}

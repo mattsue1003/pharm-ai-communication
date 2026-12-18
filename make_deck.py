@@ -91,6 +91,25 @@ def section(title, no, en, h1, lede, time, items, seed=1):
 </section>'''
 
 
+QRS = {}
+LIVE = {}
+
+
+def tl(key, name, sub, url, c='ink', btn='開啟', big=False):
+    QRS[key] = url
+    return (f'<a class="tl{" big" if big else ""}" style="--c:var(--{c})" href="{url}" target="_blank" rel="noopener"><img src="img/qr/{key}.svg" alt="{name} QR code">'
+            f'<span><b>{name}</b><small>{sub}</small><em>{btn} ↗</em></span></a>')
+
+
+def lk(text, url):
+    return f'<a class="pill" href="{url}" target="_blank" rel="noopener">{text} ↗</a>'
+
+
+def live(key, title, intro, qs, poll=False):
+    LIVE[key] = {'title': title, 'intro': intro, 'poll': poll, 'qs': qs}
+    return f'  <div class="live" data-live="{key}"></div>'
+
+
 slides = []
 A = slides.append
 
@@ -121,12 +140,12 @@ A(BY['講師介紹'])
 A(S('今天的地圖', '今天的地圖　09:00–11:50', 'amber', '兩堂課：先讓 AI 幫你備課，再把話說到對方心裡',
     '''  <nav class="agenda" aria-label="課程地圖">
 <div class="brk">第一堂　AI 在教學應用及互動簡報設計　09:00–10:20</div>
-<a href="#@Webex 互動約定"><span class="no" style="--c:var(--mag)">1</span><span><strong>開場：Webex 也能互動</strong><small>聊天室約定、暖身投票</small></span><em>8′</em></a>
+<a href="#@Webex 互動約定"><span class="no" style="--c:var(--mag)">1</span><span><strong>開場：Webex 也能互動</strong><small>互動約定、掃 QR 搶答五題、投票</small></span><em>8′</em></a>
 <a href="#@AI 在教學的五個用途"><span class="no" style="--c:var(--blue)">2</span><span><strong>AI 在教學的五個用途＋安全線</strong><small>備課、出題、教材、演練、簡報；個資與藥物資訊</small></span><em>8′</em></a>
-<a href="#@實作① 語音輸入"><span class="no" style="--c:var(--blue)">3</span><span><strong>實作：用說的、請 AI 讀資料</strong><small>語音輸入的關鍵、Chrome 問問 Gemini、NotebookLM</small></span><em>12′</em></a>
+<a href="#@語音輸入：四個入口"><span class="no" style="--c:var(--blue)">3</span><span><strong>實作：用說的、請 AI 讀資料</strong><small>語音輸入的關鍵、Chrome 問問 Gemini、NotebookLM</small></span><em>12′</em></a>
 <a href="#@出題：案例題與演練劇本"><span class="no" style="--c:var(--green)">4</span><span><strong>出題與案例</strong><small>案例題、OSCE 劇本、審題三步驟</small></span><em>4′</em></a>
 <a href="#@互動設計：問、玩、做"><span class="no" style="--c:var(--amber)">5</span><span><strong>互動設計與網頁範例</strong><small>問玩做、四大機制、三個示範、搶答網頁</small></span><em>13′</em></a>
-<a href="#@簡報設計：四個面向"><span class="no" style="--c:var(--mag)">6</span><span><strong>簡報設計四個面向</strong><small>做圖、模板、圖片與網頁、Gemini Notebook＋Canva</small></span><em>20′</em></a>
+<a href="#@簡報設計：四個面向"><span class="no" style="--c:var(--mag)">6</span><span><strong>簡報設計四個面向</strong><small>做圖、模板、圖片與網頁、素材資料庫、Notebook＋Canva</small></span><em>20′</em></a>
 <a href="#@工具怎麼選：對話、任務、桌機代理人"><span class="no" style="--c:var(--ink)">7</span><span><strong>工具與上傳</strong><small>Gemini 任務、ChatGPT 工作、桌機代理人、GitHub</small></span><em>10′</em></a>
 <a href="#@Webex 線上互動六招"><span class="no" style="--c:var(--sky)">8</span><span><strong>線上互動六招＋提示詞庫＋測驗</strong><small>帶回去直接用</small></span><em>5′</em></a>
 <div class="brk">休息 10 分鐘　10:20–10:30</div>
@@ -147,7 +166,7 @@ A(section('第一堂：AI 在教學應用及互動簡報設計', '第一堂', 'L
 A(S('Webex 互動約定', '開始前 3 分鐘', 'lime', '300 人的 Webex，一樣可以互動：先約好四件事',
     '''  <div class="cols" style="--n:2">
     <ul class="check" id="prep">
-      <li><label><input type="checkbox" id="p1"><span><b>打開聊天室</b><br><small class="muted">今天的搶答都在聊天室：看到題目，直接打數字 1、2、3。</small></span></label></li>
+      <li><label><input type="checkbox" id="p1"><span><b>手機準備好，等一下掃 QR 搶答</b><br><small class="muted">下一頁會出現 QR code，用手機相機掃描就能作答。聊天室也開著，當作備用。</small></span></label></li>
       <li><label><input type="checkbox" id="p2"><span><b>手機掃封面 QR，打開這份簡報</b><br><small class="muted">講到範例時，手機可以同步點進去玩；提示詞也能直接複製。</small></span></label></li>
       <li><label><input type="checkbox" id="p3"><span><b>電腦另開分頁：gemini.google.com、chatgpt.com</b><br><small class="muted">免費帳號就可以。聽到想試的，當場貼提示詞。</small></span></label></li>
       <li><label><input type="checkbox" id="p4"><span><b>先在聊天室打一個數字</b><br><small class="muted">1＝AI 新手　2＝偶爾問問　3＝每天都在用</small></span></label></li>
@@ -160,16 +179,18 @@ A(S('Webex 互動約定', '開始前 3 分鐘', 'lime', '300 人的 Webex，一�
     </div>
   </div>'''))
 
-A(S('暖身投票：你怎麼用 AI', '暖身投票　聊天室打數字，講師幫大家按', 'mag', '你現在最常請 AI 幫忙做什麼？',
-    '''  <div class="poll" data-poll style="--n:5">
-    <button style="--c:var(--blue)"><span><em>1</em>查資料<br>問問題</span><b>0</b><i></i></button>
-    <button style="--c:var(--mag)"><span><em>2</em>寫文字<br>改文章</span><b>0</b><i></i></button>
-    <button style="--c:var(--amber)"><span><em>3</em>做簡報<br>做圖</span><b>0</b><i></i></button>
-    <button style="--c:var(--green)"><span><em>4</em>出題目<br>做教材</span><b>0</b><i></i></button>
-    <button style="--c:var(--sky)"><span><em>5</em>還沒<br>開始用</span><b>0</b><i></i></button>
-  </div>
-  <div class="pollbar"><span class="muted">點一下加 1 票，右鍵減 1 票</span><button class="pill" data-pollreset>歸零</button></div>
-  ''' + note('mag', '這一頁就是互動簡報', '沒有外掛、不用註冊：一個網頁、五個按鈕，講師看聊天室幫大家計票。等一下教你用 Gemini 做出一樣的東西。')))
+A(S('暖身挑戰：掃 QR 搶答', '暖身挑戰　手機掃 QR 作答，答對又快分數越高', 'mag', '暖身挑戰五題：你對 AI 有多熟？',
+    live('warm', '暖身挑戰　5 題搶答', '每題 20 秒，四選一。答對得分，越快分數越高，最後看排行榜。', [
+        {'t': 'ChatGPT 是哪一年公開上線的？', 'o': ['2020 年', '2021 年', '2022 年', '2023 年'], 'ok': 2, 'limit': 20, 'exp': '2022 年 11 月底上線。到今天才四年，已經變成每天在用的工具。'},
+        {'t': 'Claude 是哪一家公司做的 AI？', 'o': ['OpenAI', 'Google', 'Meta', 'Anthropic'], 'ok': 3, 'limit': 20, 'exp': 'Anthropic。ChatGPT 是 OpenAI，Gemini 與 NotebookLM 是 Google。'},
+        {'t': 'AI 把不存在的文獻、錯的劑量講得很肯定，這個現象叫什麼？', 'o': ['過度擬合', '幻覺', '偏誤', '當機'], 'ok': 1, 'limit': 20, 'exp': '幻覺（hallucination）。語氣越肯定不代表越正確，藥物資訊一定要回到仿單核對。'},
+        {'t': '想讓 AI「只根據你上傳的指引回答，每一句都標出處」，哪一個最適合？', 'o': ['ChatGPT 一般對話', 'NotebookLM', '搜尋引擎', 'Canva'], 'ok': 1, 'limit': 20, 'exp': 'NotebookLM 只用你給的來源回答，數字點下去會跳回原文。'},
+        {'t': '下面哪一個做法，最能減少 AI 亂編？', 'o': ['叫它「不要亂講」', '給它資料，要求標出處，沒有的寫「資料未提及」', '同一題多問幾次，挑最順的', '改用英文問'], 'ok': 1, 'limit': 25, 'exp': '給資料、要出處、允許它說不知道。這三件事今天的提示詞都會用到。'},
+    ])))
+
+A(S('暖身投票：你怎麼用 AI', '暖身投票　同一個 QR，手機直接選', 'mag', '你現在最常請 AI 幫忙做什麼？',
+    live('use', '即時投票', '手機已經加入的人不用重掃，按開始就會看到題目。', [
+        {'t': '你現在最常請 AI 幫忙做什麼？', 'o': ['查資料、問問題', '寫文字、改文章', '做簡報、做圖', '出題目、做教材', '還沒開始用'], 'ok': None}], poll=True)))
 
 A(S('AI 在教學的五個用途', '總覽　藥師的教學現場', 'blue', 'AI 在教學的五個用途：從備課到上台',
     '''  <div class="types7">
@@ -189,25 +210,57 @@ A(S('安全線：三件事先講清楚', '安全線　先講在前面', 'mag', '
   </div>
   <div class="cols" style="--n:2;grid-template-columns:minmax(0,3fr) minmax(0,2fr);flex:none;max-height:none">
     ''' + note('lime', '院內規定優先', '各醫院對生成式 AI 的使用規定不同，有的限定可用的工具或帳號。先查院內資訊安全規定，照規定走。') + '''
-    <a class="note" style="--c:var(--sky);text-decoration:none;color:var(--ink)" href="https://mattsue1003.github.io/ltc-deid-workbench/" target="_blank" rel="noopener"><b>工具</b><span>去識別化工作台：在自己電腦上把姓名、證號、電話遮掉，資料不會傳出去。<b>開啟 ↗</b></span></a>
+    ''' + tl('ltc-deid-workbench', '去識別化工作台', '在自己電腦上把姓名、證號、電話遮掉，資料不會傳出去。下一頁有練習步驟。', 'https://mattsue1003.github.io/ltc-deid-workbench/', 'sky') + '''
   </div>'''))
 
-A(S('Gemini、ChatGPT、NotebookLM 怎麼選', '今天會用到的工具', 'ink', '三個工具各做什麼：挑對的，比較省時間',
-    '''  <div class="ai3">
-    <div class="box ai" style="--c:var(--blue)"><div class="ai-h"><h3>Gemini</h3><span>gemini.google.com</span></div>
-      <p class="ai-best">最適合：互動網頁、讀影片、做 PPT</p>
-      <ul class="bio"><li>Canvas 做搶答遊戲、互動衛教網頁</li><li>讀 YouTube，整理重點附時間碼</li><li>「任務」模式做有插圖的 PPT</li></ul>
-      <p class="ai3-today"><b>今天做</b>讀指引與影片、搶答網頁、網頁型簡報、PPT</p></div>
-    <div class="box ai" style="--c:#10A37F"><div class="ai-h"><h3>ChatGPT</h3><span>chatgpt.com</span></div>
-      <p class="ai-best">最適合：出題、改寫、語音演練、做圖</p>
-      <ul class="bio"><li>出案例題、寫演練劇本、改寫成白話</li><li>語音對話：扮演病人讓你練溝通</li><li>畫衛教圖卡、直接產出 Word 與 PPT</li></ul>
-      <p class="ai3-today"><b>今天做</b>案例題、衛教白話版、模擬病人、工作模式做 PPT</p></div>
-    <div class="box ai" style="--c:var(--ink)"><div class="ai-h"><h3>NotebookLM</h3><span>notebooklm.google.com</span></div>
-      <p class="ai-best">最適合：只根據你給的資料回答</p>
-      <ul class="bio"><li>上傳指引、仿單、院內教材 PDF</li><li>每一句回答都標出處，點了跳回原文</li><li>同一批資料變成語音摘要、測驗、簡報</li></ul>
-      <p class="ai3-today"><b>今天做</b>把一份指引變成教學重點、測驗題與簡報</p></div>
+A(S('練習：去識別化工作台', '自己練習　約 3 分鐘（今天不逐步講，照著做就可以）', 'sky', '練習：把一份資料去識別化，再交給 AI',
+    '''  <div class="cols" style="--n:2;grid-template-columns:minmax(0,6fr) minmax(0,5fr)">
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="box rule row" style="--c:var(--sky)"><i>1</i><div><h3>打開網頁，按「用範例試試看」</h3><p>掃右邊的 QR 或點連結。先用內建範例，不要拿真實病人資料練習。</p></div></div>
+      <div class="box rule row" style="--c:var(--blue)"><i>2</i><div><h3>看顏色標記</h3><p>系統會標出姓名、電話、地址、證號、生日、日期、機構名稱，並顯示會換成什麼。</p></div></div>
+      <div class="box rule row" style="--c:var(--amber)"><i>3</i><div><h3>回答黃色問答卡片</h3><p>不確定是不是人名的字，它會問你「是／不是」。漏掉的字，用滑鼠選取就能加入。</p></div></div>
+      <div class="box rule row" style="--c:var(--green)"><i>4</i><div><h3>看過一遍，下載或複製</h3><p>勾選已檢查後下載。這份去識別後的內容，才貼給 Gemini 或 ChatGPT 討論。</p></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      ''' + tl('ltc-deid-workbench', '長照資料去識別化', 'mattsue1003.github.io/ltc-deid-workbench<br>Word、Excel、PDF、掃描檔、照片、貼上文字都可以。', 'https://mattsue1003.github.io/ltc-deid-workbench/', 'sky', '開啟工具', big=True) + '''
+      ''' + note('lime', '資料不會離開電腦', '所有處理都在你的瀏覽器裡完成，沒有伺服器、沒有 AI。網頁裡有「連線測試」按鈕，可以自己驗證。') + '''
+      ''' + note('mag', '自動偵測一定會漏', '這個工具原本是為長照個案資料設計的。藥歷、處方箋、檢驗報告的格式不同，下載前請自己再看一遍；院內有規定的，以院內規定為準。') + '''
+    </div>
+  </div>'''))
+
+A(S('今天的工具：連結與下載', '今天會用到的工具　點按鈕直接開，手機掃 QR', 'ink', '四組工具各做什麼：網頁版與桌面版都在這裡',
+    '''  <div class="ai3 ai4">
+    <div class="box ai" style="--c:var(--blue)"><div class="ai-h"><h3>Gemini<br>＋ Antigravity</h3><img src="img/qr/t-gemini.svg" alt="Gemini QR code"></div>
+      <p class="ai-best">互動網頁、PPT、網頁型簡報</p>
+      <ul class="bio"><li>Canvas 做搶答網頁、互動衛教</li><li>「任務」模式做有插圖的 PPT</li><li>Antigravity：桌機代理人，做網頁簡報、幫你上傳 GitHub</li></ul>
+      <div class="lks">''' + lk('Gemini 網頁版', 'https://gemini.google.com/') + lk('Gemini 桌面版', 'https://gemini.google/mac') + lk('Antigravity 下載', 'https://antigravity.google/download') + '''</div></div>
+    <div class="box ai" style="--c:#10A37F"><div class="ai-h"><h3>ChatGPT</h3><img src="img/qr/t-chatgpt.svg" alt="ChatGPT QR code"></div>
+      <p class="ai-best">出題、改寫、語音演練、做圖</p>
+      <ul class="bio"><li>出案例題、寫演練劇本、改成白話</li><li>語音對話：扮演病人讓你練溝通</li><li>「工作」模式做 Word 與 PPT</li></ul>
+      <div class="lks">''' + lk('ChatGPT 網頁版', 'https://chatgpt.com/') + lk('桌面版下載', 'https://chatgpt.com/download/') + '''</div></div>
+    <div class="box ai" style="--c:var(--ink)"><div class="ai-h"><h3>NotebookLM</h3><img src="img/qr/t-notebooklm.svg" alt="NotebookLM QR code"></div>
+      <p class="ai-best">只根據你給的資料回答</p>
+      <ul class="bio"><li>上傳指引、仿單、院內教材 PDF</li><li>每一句都標出處，點了跳回原文</li><li>同一批資料變成語音摘要、測驗、簡報</li></ul>
+      <div class="lks">''' + lk('NotebookLM 網頁版', 'https://notebooklm.google.com/') + '''</div></div>
+    <div class="box ai" style="--c:#C2410C"><div class="ai-h"><h3>Claude</h3><img src="img/qr/t-claude.svg" alt="Claude QR code"></div>
+      <p class="ai-best">網頁型簡報、長文件、桌機代理人</p>
+      <ul class="bio"><li>對話裡直接做出可以點的網頁</li><li>桌面版能讀電腦裡的資料夾、做檔案</li><li>今天這份簡報就是用 Claude 桌面版做的</li></ul>
+      <div class="lks">''' + lk('Claude 網頁版', 'https://claude.ai/') + lk('桌面版下載', 'https://claude.com/download') + '''</div></div>
   </div>
-  ''' + note('amber', '三家都會出錯', '免費帳號就能上手。差別在「資料從哪來」：Gemini、ChatGPT 會用自己學過的知識回答；NotebookLM 只用你上傳的資料，最適合有標準答案的藥學內容。')))
+  ''' + note('amber', '怎麼挑', '免費帳號都能上手。有標準答案的藥學內容用 NotebookLM；做簡報用 Gemini 任務或 ChatGPT 工作；要做網頁型簡報、放上網，裝桌面版（Antigravity 或 Claude）。四家都會出錯，內容一定核對。')))
+
+QRS['t-gemini'] = 'https://gemini.google.com/'
+QRS['t-chatgpt'] = 'https://chatgpt.com/'
+QRS['t-notebooklm'] = 'https://notebooklm.google.com/'
+QRS['t-claude'] = 'https://claude.ai/'
+A(S('語音輸入：四個入口', '實作①　語音輸入　點卡片直接開', 'blue', '語音輸入四個入口：先挑一個，今天就用說的',
+    '''  <div class="tls" style="--n:2;flex:1;min-height:0">
+    ''' + tl('t-typeless', 'Typeless', '電腦與手機都能裝。按住快捷鍵說話，放開就變成整理好的文字，任何輸入框都能用。下一頁示範。', 'https://www.typeless.com/', 'mag', 'typeless.com', big=True) + '''
+    ''' + tl('t-gemini-mac', 'Gemini 桌面版（Mac）', '下載後，在任何 App 裡直接說話，Gemini 會即時整理成通順的文字。語音輸入目前只有 Mac 版有（Apple 晶片、macOS 15 以上），要先下載桌面版。', 'https://gemini.google/mac', 'blue', '下載 Gemini 桌面版', big=True) + '''
+    ''' + tl('t-chatgpt', 'ChatGPT 的麥克風', '不用安裝。打開網頁或 App，按輸入框旁的麥克風，說完就變成文字。', 'https://chatgpt.com/', 'green', 'chatgpt.com', big=True) + '''
+    ''' + tl('t-gemini', 'Gemini 的麥克風', '不用安裝。打開網頁或 App，按輸入框旁的麥克風，邊說邊出字。', 'https://gemini.google.com/', 'sky', 'gemini.google.com', big=True) + '''
+  </div>
+  ''' + note('amber', '語音輸入的關鍵', '一次講完整：<b>對象、目的、要什麼格式</b>。講錯不用重來，直接說「剛剛那句改成…」。病人姓名、病歷號不要講進去。')))
 
 A(keep('實作① 語音輸入',
        [('想到教案點子，用講的就打完', '備課、寫衛教稿，用講的就打完'),
@@ -382,6 +435,34 @@ A(keep('教案⑧ 參考設計做網頁型簡報',
        prompt=('提示詞・參考設計做網頁型簡報', '參考這兩張網站截圖的設計風格（白底、粗黑字、彩色小方塊、數字統計列、膠囊按鈕），幫我做一份 8 頁的網頁型簡報：「吸入劑怎麼用」，給新進藥師教學用。用左右鍵換頁、上方有頁碼和進度條，第 1 頁封面、第 2 頁用數字統計列、中間每頁一個步驟卡片，最後 2 頁是點選作答的小測驗。內容我會自己核對。繁體中文，不要用截圖裡的人和商標。'),
        newtitle='面向③ 參考設計做網頁型簡報'))
 
+A(S('素材資料庫：三個網站直接用', '面向③　網頁簡報素材資料庫　點卡片直接開', 'amber', '不知道怎麼形容風格？到素材資料庫用挑的',
+    '''  <div class="exgrid" style="--m:3;max-height:470px">
+    ''' + ex('slide-asset-library', '簡報素材庫', '字型、配色、標題文字效果、轉場、畫面動畫、動態字、版面、圖表、互動元件，一項一項挑') + '''
+    ''' + ex('web-slide-templates', '網頁簡報範本庫', '整套做好的網頁簡報範本，附編輯器，換成自己的字就能用') + '''
+    ''' + ex('web-slide-studio', '簡報工坊', '選一套、換版型、換風格，直接匯出成一個 HTML 檔') + '''
+  </div>
+  ''' + note('amber', '為什麼需要', '請 AI 做簡報最難的是「說不出想要的樣子」。這三個網站把文字效果、動畫、轉場、圖案風格都做成看得到的樣本，挑好之後複製給 AI 就可以。下一頁是用法。')))
+
+A(S('素材庫怎麼用：挑好，複製給 AI', '面向③　自己練習　約 5 分鐘（今天不逐步講）', 'amber', '素材庫用法：挑進素材籃，一鍵變成給 AI 的提示詞',
+    '''  <div class="cols" style="--n:2;grid-template-columns:minmax(0,5fr) minmax(0,6fr)">
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="box rule row" style="--c:var(--ink)"><i>1</i><div><h3>逛分類，看到喜歡的就加入</h3><p>每個素材都是會動的樣本：轉場、動畫、動態字點了就播。</p></div></div>
+      <div class="box rule row" style="--c:var(--blue)"><i>2</i><div><h3>打開右上「素材籃」</h3><p>按「複製全部（給 AI）」，挑好的素材會變成一段寫好的說明。</p></div></div>
+      <div class="box rule row" style="--c:var(--amber)"><i>3</i><div><h3>貼給 AI，加上你的主題</h3><p>貼到 Gemini Canvas 或桌機版代理人，後面接右邊的提示詞。</p></div></div>
+      <div class="box rule row" style="--c:var(--green)"><i>4</i><div><h3>不想寫提示詞也可以</h3><p>按「套用到簡報工作室」，直接改字、放映、匯出 HTML。</p></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      ''' + P('提示詞・接在素材說明後面', '''（先貼上從素材籃複製的內容）
+請用上面這些素材，做一份 8 頁的網頁型簡報：「高齡病人用藥安全」，對象是新進藥師。
+1. 字型、配色、標題效果、轉場、動畫都照上面指定的做
+2. 第 1 頁封面、中間每頁一個重點、第 7 頁放一題點選作答、最後一頁帶走清單
+3. 左右鍵換頁，上方有頁碼
+內容不寫具體劑量，我會自己核對。繁體中文。''') + '''
+      <div class="chips"><span>字型</span><span>配色方案</span><span>背景</span><span>標題文字效果</span><span>項目符號</span><span>圖片樣式</span><span>版面配置</span><span>轉場</span><span>畫面動畫</span><span>動態字</span><span>出現順序</span><span>文字方塊</span><span>形狀裝飾</span><span>圖示</span><span>圖表元件</span><span>資訊圖塊</span><span>互動元件</span><span>音效</span></div>
+      ''' + tl('slide-asset-library', '簡報素材庫', 'mattsue1003.github.io/slide-asset-library', 'https://mattsue1003.github.io/slide-asset-library/', 'amber', '開啟素材庫') + '''
+    </div>
+  </div>'''))
+
 A(keep('做 PPT：NotebookLM',
        [('做 PPT　NotebookLM 自己做', '面向④　Gemini Notebook（NotebookLM）簡報'),
         ('要<b>好改</b>：Gemini 任務 ＋ @筆記本（上一頁）。', '要<b>好改</b>：Gemini 任務模式（後面會教）。')],
@@ -475,17 +556,9 @@ A(section('第二堂：溝通技巧提升', '第二堂', 'LESSON <b>2</b>', '溝
           '藥師每天都在溝通：對病人、對家屬、對醫師和護理師、對學生。這一堂不講大道理，給你五把鑰匙和可以直接說出口的句子。',
           '10:30–11:50', [('五把鑰匙', '聽・白話・確認・同理・引導'), ('對話對照', '6 組'), ('演練', '4 次')], 0))
 
-A(S('暖身投票：誰最難溝通', '暖身投票　聊天室打數字', 'mag', '工作上，你覺得誰最難溝通？',
-    '''  <div class="poll" data-poll style="--n:6">
-    <button style="--c:var(--mag)"><span><em>1</em>病人</span><b>0</b><i></i></button>
-    <button style="--c:var(--amber)"><span><em>2</em>家屬</span><b>0</b><i></i></button>
-    <button style="--c:var(--blue)"><span><em>3</em>醫師</span><b>0</b><i></i></button>
-    <button style="--c:var(--sky)"><span><em>4</em>護理師</span><b>0</b><i></i></button>
-    <button style="--c:var(--green)"><span><em>5</em>藥局同事</span><b>0</b><i></i></button>
-    <button style="--c:var(--ink)"><span><em>6</em>學生<br>新人</span><b>0</b><i></i></button>
-  </div>
-  <div class="pollbar"><span class="muted">點一下加 1 票，右鍵減 1 票</span><button class="pill" data-pollreset>歸零</button></div>
-  ''' + note('mag', '投完請多打一句', '在聊天室補一句「難在哪裡」。等一下的五把鑰匙，會對著大家寫的情況來講。')))
+A(S('暖身投票：誰最難溝通', '暖身投票　同一個 QR，手機直接選', 'mag', '工作上，你覺得誰最難溝通？',
+    live('hard', '即時投票', '投完請在聊天室補一句「難在哪裡」。等一下的五把鑰匙，會對著大家寫的情況來講。', [
+        {'t': '工作上，你覺得誰最難溝通？', 'o': ['病人', '家屬', '醫師', '護理師', '藥局同事', '學生、新人'], 'ok': None}], poll=True)))
 
 A(S('病人記得多少', '為什麼說了，對方沒聽進去', 'blue', '我們講得很清楚，病人走出藥局還記得多少？',
     '''  <div class="cols" style="--n:2;grid-template-columns:minmax(0,5fr) minmax(0,6fr)">
@@ -814,7 +887,8 @@ assert 'TEACH × AI × TALK' in head
 tail = tail.replace('intergenai-', 'pharmai-')
 tail = re.sub(r'<div class="ctas">.*?</div>', f'<div class="ctas">\n  <a class="cta o" href="{FB}" target="_blank" rel="noopener">粉絲專頁</a>\n</div>', tail, count=1, flags=re.S)
 tail = tail.replace('</div></main>', f'<style>\n{CSS}</style>\n</div></main>', 1)
-tail = tail.rstrip() + f'\n<script>\n{JS}</script>\n'
+import json
+tail = tail.rstrip() + f'\n<script>\n{JS}</script>\n<script type="application/json" id="live-sets">' + json.dumps(LIVE, ensure_ascii=False).replace('</', '<\\/') + '</script>\n<script src="live.js"></script>\n'
 
 open(os.path.join(HERE, 'deck.html'), 'w', encoding='utf-8').write(head + body + '\n' + tail)
 
@@ -828,7 +902,9 @@ def qr(path, url):
 
 
 qr('img/qr-deck.svg', URL)
-for slug in ['dementia-talk', 'ltc-deid-workbench']:
+for k, u in QRS.items():
+    qr(f'img/qr/{k}.svg', u)
+for slug in ['dementia-talk', 'ltc-deid-workbench', 'slide-asset-library', 'web-slide-templates', 'web-slide-studio']:
     qr(f'img/qr/{slug}.svg', f'https://mattsue1003.github.io/{slug}/')
 
 # ── 只留用到的圖 ──
