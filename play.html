@@ -36,9 +36,15 @@ input{width:100%;border:1.5px solid var(--ink);border-radius:12px;padding:14px 1
 .score{display:flex;justify-content:space-between;align-items:baseline;font-weight:900}.score b{font-family:Montserrat,sans-serif;font-size:34px}
 .opts.multi button{opacity:.72}.opts.multi button.sel{opacity:1;outline:4px solid var(--ink);outline-offset:2px}.opts.multi button.sel span:first-child::after{content:' ✓'}
 textarea{width:100%;border:1.5px solid var(--ink);border-radius:12px;padding:14px 16px;font:inherit;font-size:21px;font-weight:700;background:#fff;min-height:130px;resize:none}
+#mus{display:none;border:1.5px solid var(--ink);border-radius:14px;padding:10px 12px;margin:12px 18px 0;background:#fff;gap:10px;align-items:center;flex-wrap:wrap}
+#mus.has{display:flex}#mus b{font-size:16px}#mus small{color:var(--muted);font-size:13px;flex-basis:100%}
+#mus button{margin-left:auto;border:0;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:900;font-size:15px;padding:8px 16px;cursor:pointer}
+#mus.on button{background:var(--soft);color:var(--ink)}
+#mv{display:none;width:112px;height:63px;border-radius:6px;overflow:hidden;flex:none;order:-1}#mus.on #mv{display:block}#mus.on small{display:none}#mus.on{padding:6px 10px}#mv iframe{width:100%;height:100%;border:0}
 .err{color:var(--mag);font-weight:700;font-size:15px}
 </style></head><body>
 <header><span class="mark"><i></i><i></i><i></i><i></i></span><b>TEACH × AI × TALK</b><span><i class="dot" id="dot"></i><em id="who" style="font-style:normal"></em></span></header>
+<div id="mus"><b>背景音樂</b><button id="mb">手機也播音樂</button><div id="mv"><div id="mvp"></div></div><small>跟著大螢幕的題目播放。如果你同時開著 Webex 聽得到音樂，就不用再開。</small></div>
 <main id="app"></main>
 <script src="lib/mqtt.min.js"></script>
 <script>
@@ -80,6 +86,7 @@ textarea{width:100%;border:1.5px solid var(--ink);border-radius:12px;padding:14p
   function waiting(t){app.innerHTML='<div class="res wait"><b>'+esc(t||'已加入！')+'</b><span>請看大螢幕，等待主持人開始。</span></div><p class="muted">房號 '+esc(room)+'　暱稱 '+esc(me.name)+'</p>'}
   function onState(m){
     if(!m||!m.sid)return;if(m.sid===last.sid&&m.seq<=last.seq)return;
+    musState(m.mu);
     const prev=st;last={sid:m.sid,seq:m.seq};st=m;seen=Date.now();
     const g=m.sid+':'+(m.rd||0);if(me.game!==g){me.game=g;me.score=0;me.ans={};save()}
     const same=prev&&prev.sid===m.sid&&prev.phase===m.phase&&prev.qid===m.qid&&(prev.rd||0)===(m.rd||0);
@@ -120,6 +127,21 @@ textarea{width:100%;border:1.5px solid var(--ink);border-radius:12px;padding:14p
     const b=document.getElementById('more');if(b)b.onclick=()=>{me.ans[key].more=1;render();me.ans[key].more=0}}
   function sent(q,mine){app.innerHTML='<div class="res wait"><b>已送出</b><span>你選的是：'+esc(pickTxt(q,mine))+'</span></div><p class="muted">'+(q.poll?'結果請看大螢幕。':'等待公布答案…')+'</p>'}
   function ended(){const rk=st.rk&&st.rk[me.id];app.innerHTML='<div class="res wait"><b>挑戰結束</b><span>謝謝參加！</span></div><div class="card"><div class="score"><span>你的總分</span><b>'+me.score+'</b></div>'+(rk?'<p class="big">第 '+rk+' 名</p><p class="muted">共 '+Object.keys(st.rk).length+' 人得分</p>':'')+'</div><p class="muted">這一頁不用關，等一下還會用到。</p>'}
+  // ── 背景音樂 ──
+  const MZ={p:null,on:false,cur:null,ok:false,want:null};
+  const mus=document.getElementById('mus'),mb=document.getElementById('mb');
+  (function(){const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)})();
+  window.onYouTubeIframeAPIReady=()=>{MZ.ok=true};
+  mb.onclick=()=>{MZ.on=!MZ.on;mus.classList.toggle('on',MZ.on);mb.textContent=MZ.on?'關閉音樂':'手機也播音樂';
+    if(!MZ.on){if(MZ.p&&MZ.p.pauseVideo)MZ.p.pauseVideo();return}
+    const m=MZ.want;if(!MZ.ok||!m)return;
+    if(!MZ.p){MZ.cur=m.id;MZ.p=new YT.Player('mvp',{width:220,height:124,videoId:m.id,playerVars:{start:m.at||0,playsinline:1,rel:0,controls:1},events:{onReady:e=>{e.target.setVolume(70);if(MZ.on&&MZ.want&&MZ.want.play)e.target.playVideo()}}})}
+    else musSync(true)};
+  function musSync(tap){const m=MZ.want;if(!MZ.on||!MZ.p||!MZ.p.getPlayerState||!m)return;
+    if(!m.play){if(MZ.p.getPlayerState()===1)MZ.p.pauseVideo();return}
+    if(MZ.cur!==m.id){MZ.cur=m.id;MZ.p.loadVideoById({videoId:m.id,startSeconds:m.at||0});return}
+    const t=MZ.p.getCurrentTime()||0;if(Math.abs(t-(m.at||0))>6)MZ.p.seekTo(m.at||0,true);if(MZ.p.getPlayerState()!==1)MZ.p.playVideo()}
+  function musState(m){MZ.want=m||null;mus.classList.toggle('has',!!m);if(m)musSync();else if(MZ.p&&MZ.p.pauseVideo&&MZ.on)MZ.p.pauseVideo()}
   const old=room.length===4?ls.get('othplay-'+room):null;
   if(old&&old.id&&old.name){me=old;connect()}else joinForm();
 })();

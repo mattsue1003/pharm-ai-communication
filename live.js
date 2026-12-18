@@ -12,6 +12,25 @@
   const send=(sub,obj,opt)=>{const m=JSON.stringify(obj);L.clients.forEach(c=>{if(c.connected)c.publish('othdeck/v1/'+L.room+'/'+sub,m,opt||{})})};
   const widgets=[...document.querySelectorAll('[data-live]')].map(el=>({el,set:el.dataset.live,qi:0,phase:'lobby',answers:new Map(),manual:[],left:0,timer:null,scored:{}}));
 
+  // ── 背景音樂（YouTube 播放器，每題播、公布答案停，兩首輪流）──
+  const MU={vol:(()=>{try{const v=localStorage.getItem('quiz-vol');return v==null?70:+v}catch(e){return 70}})(),on:true,p:null,ready:null,cur:null,pos:{},play:false,el:null,W:null,trk:0};
+  function ytApi(){if(MU.ready)return MU.ready;MU.ready=new Promise(ok=>{if(window.YT&&YT.Player)return ok();const pv=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{if(pv)pv();ok()};load('https://www.youtube.com/iframe_api').catch(()=>{})});return MU.ready}
+  function muBox(W){if(MU.el)return;const d=document.createElement('div');d.className='live-music';d.innerHTML='<div class="lm-v"><div id="lm-player"></div></div><div class="lm-side"><div class="lm-h" style="display:flex"><b>'+(SETS[W.set].poll?'調查音樂':'搶答音樂')+'</b><span data-mn></span></div><div class="lm-b" style="flex-direction:row"><button data-m="tog">關閉</button><button data-m="next">換一首</button></div><div class="lm-vol"><span>音量</span><input type="range" min="0" max="100" step="5" aria-label="音量"><b></b></div></div>';document.body.appendChild(d);MU.el=d;
+    const rg=d.querySelector('.lm-vol input'),rb=d.querySelector('.lm-vol b');rg.value=MU.vol;rb.textContent=MU.vol;
+    rg.addEventListener('input',()=>{MU.vol=+rg.value;rb.textContent=MU.vol;try{localStorage.setItem('quiz-vol',MU.vol)}catch(e){}if(MU.p&&MU.p.setVolume)MU.p.setVolume(MU.vol)});rg.addEventListener('change',()=>rg.blur());
+    ['keydown','keyup'].forEach(t=>d.addEventListener(t,e=>{if(e.target===rg)e.stopPropagation()}));
+    d.querySelector('[data-m="tog"]').onclick=e=>{e.currentTarget.blur();MU.on=!MU.on;e.currentTarget.textContent=MU.on?'關閉':'開啟';if(!MU.on)muStop();else if(MU.W&&MU.W.phase==='q')muPlay(MU.W);pub()};
+    d.querySelector('[data-m="next"]').onclick=e=>{e.currentTarget.blur();const M=SETS[MU.W.set].music;MU.trk=(MU.trk+1)%M.length;if(MU.play)muPlay(MU.W,true);else muName();pub()};
+    setInterval(()=>{const s=MU.W&&MU.W.el.closest('.slide');const sh=!!(s&&s.offsetParent&&isCur(s));if(sh){const bp=document.querySelector('.bgm-pan.show');if(bp&&!d.classList.contains('show'))bp.classList.remove('show')}d.classList.toggle('show',!!(s&&s.offsetParent&&getComputedStyle(s).visibility!=='hidden'&&s.getBoundingClientRect().width>0&&isCur(s)))},400)}
+  function isCur(s){const r=s.getBoundingClientRect();return r.left<innerWidth*.5&&r.right>innerWidth*.5&&r.top<innerHeight*.6&&r.bottom>innerHeight*.4}
+  function muName(){const M=SETS[MU.W.set].music;const lb=MU.el&&MU.el.querySelector('.lm-h b');if(lb)lb.textContent=SETS[MU.W.set].poll?'調查音樂':'搶答音樂';const n=MU.el&&MU.el.querySelector('[data-mn]');if(n)n.textContent=M[MU.trk].name}
+  async function muPlay(W,force){MU.W=W;const M=SETS[W.set].music;if(!M||!M.length||!MU.on)return;muBox(W);muName();await ytApi();
+    const id=M[MU.trk].id;let at=MU.pos[id]||0;if(window.deckBgm)deckBgm.duck();
+    if(!MU.p){MU.p=new YT.Player('lm-player',{width:240,height:135,videoId:id,playerVars:{start:Math.floor(at),playsinline:1,rel:0,controls:1},events:{onReady:e=>{e.target.setVolume(MU.vol);if(MU.want)e.target.playVideo()}}});MU.cur=id;MU.want=true;MU.play=true;return}
+    MU.want=true;MU.play=true;
+    if(MU.cur!==id||force){MU.cur=id;MU.p.loadVideoById({videoId:id,startSeconds:at})}else MU.p.playVideo()}
+  function muStop(){MU.want=false;if(window.deckBgm)deckBgm.unduck();if(!MU.play)return;MU.play=false;if(MU.p&&MU.p.getCurrentTime){const t=MU.p.getCurrentTime(),d=MU.p.getDuration()||0;MU.pos[MU.cur]=(d&&t>d-30)?0:t;MU.p.pauseVideo()}}
+  function muState(){if(!MU.W)return null;const M=SETS[MU.W.set].music;if(!M||!M.length)return null;const id=MU.cur||M[MU.trk].id;let at=MU.pos[id]||0;try{if(MU.p&&MU.p.getCurrentTime)at=MU.p.getCurrentTime()}catch(e){}return{id,at:Math.round(at),play:MU.on&&MU.play}}
   function playUrl(){const u=new URL('play.html',location.href);u.search='?r='+L.room;u.hash='';return u.href}
   function stateOf(W){
     if(!W||W.phase==='lobby')return{phase:'lobby'};
@@ -21,7 +40,7 @@
     if((W.phase==='reveal'||W.phase==='end')&&!S.poll){const r=rank();st.top=r.slice(0,5).map(x=>({n:x.name,s:x.score}));st.rk={};r.forEach((x,i)=>st.rk[x.id]=i+1)}
     return st;
   }
-  function pub(){if(!L.on)return;const st=stateOf(L.cur);st.sid=L.sid;st.rd=L.rd;st.seq=++L.seq;st.n=L.players.size;send('state',st,{retain:true})}
+  function pub(){if(!L.on)return;const st=stateOf(L.cur);st.sid=L.sid;st.rd=L.rd;const mu=muState();if(mu&&L.cur===MU.W)st.mu=mu;st.seq=++L.seq;st.n=L.players.size;send('state',st,{retain:true})}
   function rank(){return[...L.scores.entries()].map(([id,s])=>({id,name:s.name,score:s.score})).sort((a,b)=>b.score-a.score)}
   function onMsg(topic,raw){let m;try{m=JSON.parse(raw)}catch(e){return}
     const k=topic.split('/').pop();if(!m||!m.id)return;const name=String(m.name||'').slice(0,12)||'匿名';
@@ -55,7 +74,7 @@
   function bars(W){if(SETS[W.set].qs[W.qi].text)return;const c=tally(W),max=Math.max(1,...c);W.el.querySelectorAll('.live-opt').forEach((b,i)=>{b.querySelector('u').textContent=c[i];b.style.setProperty('--w',(c[i]/max*100)+'%')})}
 
   function lobby(W){
-    W.phase='lobby';const S=SETS[W.set];
+    if(MU.W===W)muStop();W.phase='lobby';const S=SETS[W.set];
     if(!L.on){W.el.innerHTML='<div class="live-start"><div><b>'+esc(S.title)+'</b><p>'+esc(S.intro)+'</p></div><button class="live-btn" data-a="open">開啟手機作答</button><p class="live-tip">按下後會出現 QR code。學員用手機掃描、輸入暱稱就能作答，不用安裝、不用註冊。</p></div>';bind(W);return}
     const q=qrcode(0,'M');q.addData(playUrl());q.make();
     const names=[...L.players.values()].slice(-18).map(n=>'<i>'+esc(n)+'</i>').join('');
@@ -72,12 +91,15 @@
     W.el.innerHTML='<div class="live-q'+(S.poll?' lp':'')+(S.qs.length>1?' mq':'')+'"><div class="live-main"><p class="live-no">'+(S.poll?'即時調查'+(S.qs.length>1?'　'+(qi+1)+'／'+S.qs.length:'')+(q.multi?'　可複選':'')+(q.text?'　手機打一句話':''):'第 '+(qi+1)+'／'+S.qs.length+' 題')+'</p><p class="live-t">'+esc(q.t)+'</p>'+(q.text?'<div class="live-wall"></div>':'<div class="live-opts n'+q.o.length+'">'+opts+'</div>')+'<p class="live-exp" hidden></p></div>'+
       '<div class="live-panel">'+(q.limit?'<div class="live-clock"><b data-left>'+W.left+'</b><span>秒</span></div>':'')+'<div class="live-stat"><span class="live-dot'+(up()?' ok':'')+'"></span><b data-cnt>0</b><span>／<i data-n>'+L.players.size+'</i> 人已作答</span></div>'+
       '<div class="live-mini"></div><button class="live-btn" data-a="reveal">'+(q.text?'結束收件':S.poll?'結束投票':'公布答案')+'</button><p class="live-tip">'+(q.text?'每人最多 3 則、每則 60 字。點一下留言可以從牆上拿掉。':S.poll?'沒掃 QR 的人可以在聊天室打數字，講師點選項幫忙加 1 票。':'房號 '+L.room)+'</p></div></div>';
-    miniQr(W);bind(W);if(q.text)wall(W);else if(S.poll)bars(W);pub();
+    miniQr(W);bind(W);if(q.text)wall(W);else if(S.poll)bars(W);
+    if(S.music&&S.music.length){MU.trk=qi%S.music.length;muPlay(W)}else if(MU.play)muStop();
+    pub();
     if(q.limit)W.timer=setInterval(()=>{W.left--;const b=W.el.querySelector('[data-left]');if(b)b.textContent=Math.max(0,W.left);if(W.left<=0){clearInterval(W.timer);W.timer=null;setTimeout(()=>{if(W.phase==='q')reveal(W)},900)}},1000);
   }
   function miniQr(W){const m=W.el.querySelector('.live-mini');if(!m)return;const q=qrcode(0,'M');q.addData(playUrl());q.make();m.innerHTML=q.createSvgTag({cellSize:4,margin:1,scalable:true})}
   function reveal(W){
     if(W.timer){clearInterval(W.timer);W.timer=null}
+    if(MU.W===W)muStop();
     const S=SETS[W.set],q=S.qs[W.qi],key=W.set+':'+W.qi;W.phase='reveal';
     if(q.ok!=null&&!W.scored[key]){W.scored[key]=1;const lim=(q.limit||20)*1000;
       W.answers.forEach((a,id)=>{const s=L.scores.get(id)||{name:a.name,score:0};s.name=a.name;if(a.a===q.ok)s.score+=500+Math.round(500*(1-Math.min(a.ms,lim)/lim));L.scores.set(id,s)})}
@@ -91,7 +113,7 @@
     if(S.poll)p.querySelector('.live-tip').textContent=q.text?'點一下留言可以從牆上拿掉。':'點選項可以手動加 1 票（右鍵減 1）。';
     bind(W);pub();
   }
-  function end(W){W.phase='end';const r=rank(),medal=['1','2','3','4','5'];
+  function end(W){if(MU.W===W)muStop();W.phase='end';const r=rank(),medal=['1','2','3','4','5'];
     W.el.innerHTML='<div class="live-end"><p class="live-t">總排名</p><ol class="live-top big">'+(r.slice(0,5).map((x,i)=>'<li><em>'+medal[i]+'</em><span>'+esc(x.name)+'</span><b>'+x.score+'</b></li>').join('')||'<li class="none">沒有人作答</li>')+'</ol><div class="live-row"><span class="muted">共 '+L.players.size+' 人參加。手機上會看到自己的名次。</span><button class="pill" data-a="restart">再玩一次</button></div></div>';
     bind(W);pub();
   }

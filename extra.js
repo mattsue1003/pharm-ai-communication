@@ -153,3 +153,36 @@
     const z=e.target.closest('.zoomable');if(z)open(z);
   });
 })();
+
+// ── 整份簡報的背景音樂（講師端）：頁首按鈕，播放／暫停、音量；搶答音樂播放時自動讓位 ──
+(function(){
+  const VID='gBQFE9m6scQ',bar=document.querySelector('header.bar');if(!bar)return;
+  const ls={g(k,d){try{const v=localStorage.getItem(k);return v==null?d:+v}catch(e){return d}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  const B={p:null,want:false,duck:false,vol:ls.g('bgm-vol',35)};
+  const btn=document.createElement('button');btn.className='bgm-btn';btn.type='button';btn.title='背景音樂';btn.innerHTML='<i class="bgm-ic"></i><span>音樂</span>';
+  const ctas=bar.querySelector('.ctas');bar.insertBefore(btn,ctas||null);
+  const pan=document.createElement('div');pan.className='bgm-pan';
+  pan.innerHTML='<div class="bgm-h"><b>背景音樂</b><button class="bgm-x" type="button" title="收起">×</button></div><div class="bgm-v"><div id="bgm-player"></div></div>'+
+    '<div class="bgm-c"><button class="bgm-play" type="button">播放</button><input type="range" min="0" max="100" step="5" aria-label="音量"><b class="bgm-vv"></b></div><small>開始搶答時自動暫停，搶答結束接著播。</small>';
+  document.body.appendChild(pan);
+  const play=pan.querySelector('.bgm-play'),rng=pan.querySelector('input'),vv=pan.querySelector('.bgm-vv');
+  rng.value=B.vol;vv.textContent=B.vol;
+  const ui=()=>{const on=B.want&&!B.duck;btn.classList.toggle('on',B.want);play.textContent=B.want?'暫停':'播放';btn.querySelector('span').textContent=B.duck&&B.want?'音樂（搶答中）':on?'音樂播放中':'音樂'};
+  function api(){return new Promise(ok=>{if(window.YT&&YT.Player)return ok();const pv=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{if(pv)pv();ok()};
+    if(!document.querySelector('script[data-l="https://www.youtube.com/iframe_api"]')){const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.dataset.l=s.src;document.head.appendChild(s)}})}
+  async function make(){if(B.p)return;await api();if(B.p)return;
+    B.p=new YT.Player('bgm-player',{width:240,height:135,videoId:VID,playerVars:{start:Math.floor(ls.g('bgm-t',0)),playsinline:1,rel:0,controls:1},
+      events:{onReady:e=>{e.target.setVolume(B.vol);if(B.want&&!B.duck)e.target.playVideo()},
+        onStateChange:e=>{if(B.duck)return;if(e.data===1&&!B.want){B.want=true;ui()}else if(e.data===2&&B.want){B.want=false;ui()}}}});
+    setInterval(()=>{try{if(B.p&&B.p.getCurrentTime&&B.p.getPlayerState()===1)ls.s('bgm-t',Math.floor(B.p.getCurrentTime()))}catch(e){}},5000)}
+  const ok=()=>B.p&&B.p.playVideo;
+  function toggle(){B.want=!B.want;ui();if(!B.p){make();return}if(!ok())return;if(B.want&&!B.duck)B.p.playVideo();else B.p.pauseVideo()}
+  btn.addEventListener('click',e=>{btn.blur();pan.classList.toggle('show');if(!B.p)make()});
+  pan.querySelector('.bgm-x').onclick=e=>{e.currentTarget.blur();pan.classList.remove('show')};
+  play.onclick=e=>{play.blur();toggle()};
+  rng.addEventListener('input',()=>{B.vol=+rng.value;vv.textContent=B.vol;ls.s('bgm-vol',B.vol);if(ok())B.p.setVolume(B.vol)});
+  rng.addEventListener('change',()=>rng.blur());
+  ['keydown','keyup'].forEach(t=>pan.addEventListener(t,e=>{if(e.target===rng)e.stopPropagation()}));
+  window.deckBgm={duck(){if(B.duck)return;B.duck=true;if(ok()&&B.want)B.p.pauseVideo();ui()},unduck(){if(!B.duck)return;B.duck=false;if(ok()&&B.want)B.p.playVideo();ui()}};
+  ui();
+})();

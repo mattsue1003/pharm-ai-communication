@@ -132,8 +132,8 @@ def lk(text, url):
     return f'<a class="pill" href="{url}" target="_blank" rel="noopener">{text} ↗</a>'
 
 
-def live(key, title, intro, qs, poll=False):
-    LIVE[key] = {'title': title, 'intro': intro, 'poll': poll, 'qs': qs}
+def live(key, title, intro, qs, poll=False, music=None):
+    LIVE[key] = {'title': title, 'intro': intro, 'poll': poll, 'qs': qs, 'music': music or []}
     return f'  <div class="live" data-live="{key}"></div>'
 
 
@@ -148,7 +148,7 @@ A(f'''<section class="slide cover" data-title="封面">
   <div class="eyebrow"><span class="sq"></span>臨床藥學會中區雙月會｜大甲李綜合醫院藥劑科</div>
   <h1><span class="en">TEACH <b>×</b> AI <b>×</b> TALK</span>AI 教學 × 溝通力</h1>
   <p class="lede" style="font-size:24px;color:var(--ink);font-weight:900">第一堂　AI 在教學應用及互動簡報設計<br>第二堂　溝通技巧提升</p>
-  <p class="lede">用 Gemini、ChatGPT、NotebookLM 備課、出題、做互動簡報；再用聽、白話、確認、同理、引導五把鑰匙，把話說進病人、家屬與團隊心裡。</p>
+  <p class="lede">用 Gemini、ChatGPT、Claude、NotebookLM 備課、出題、做互動簡報；再用聽、白話、確認、同理、引導五把鑰匙，把話說進病人、家屬與團隊心裡。</p>
   <div class="meta">
     <div><small>日期</small><strong>12/19（六）</strong></div>
     <div><small>時間</small><strong>09:00–11:50　Webex</strong></div>
@@ -168,7 +168,7 @@ A(BY['講師介紹'])
 A(S('今天的地圖', '今天的地圖　09:00–11:50', 'amber', '兩堂課：先讓 AI 幫你備課，再把話說到對方心裡',
     '''  <nav class="agenda" aria-label="課程地圖">
 <div class="brk">第一堂　AI 在教學應用及互動簡報設計　09:00–10:20</div>
-<a href="#@Webex 互動約定"><span class="no" style="--c:var(--mag)">1</span><span><strong>開場：Webex 也能互動</strong><small>互動約定、掃 QR 搶答八題、調查四題</small></span><em>8′</em></a>
+<a href="#@暖身挑戰：掃 QR 搶答"><span class="no" style="--c:var(--mag)">1</span><span><strong>開場：Webex 也能互動</strong><small>掃 QR 搶答八題、調查四題</small></span><em>8′</em></a>
 <a href="#@AI 在教學的五個用途"><span class="no" style="--c:var(--blue)">2</span><span><strong>AI 在教學的五個用途＋安全線</strong><small>備課、出題、教材、演練、簡報；個資與藥物資訊</small></span><em>8′</em></a>
 <a href="#@語音輸入：四個入口"><span class="no" style="--c:var(--blue)">3</span><span><strong>實作：用說的、請 AI 讀資料</strong><small>語音輸入的關鍵、Chrome 問問 Gemini、NotebookLM</small></span><em>12′</em></a>
 <a href="#@出題：案例題與演練劇本"><span class="no" style="--c:var(--green)">4</span><span><strong>出題與案例</strong><small>案例題、OSCE 劇本、審題三步驟</small></span><em>4′</em></a>
@@ -191,41 +191,25 @@ A(section('第一堂：AI 在教學應用及互動簡報設計', '第一堂', 'L
           '帶實習生、新進藥師、院內在職教育、病人衛教，都是教學。這一堂把備課時間省下來，把互動放進去。',
           '09:00–10:20', [('你會帶走', '5 個 AI 用途'), ('一起玩', '3 個互動示範'), ('簡報設計', '4 個面向')], 1))
 
-A(S('Webex 互動約定', '開始前 3 分鐘', 'lime', '300 人的 Webex，一樣可以互動：先約好四件事',
-    '''  <div class="cols" style="--n:2">
-    <ul class="check" id="prep">
-      <li><label><input type="checkbox" id="p1"><span><b>手機準備好，等一下掃 QR 搶答</b><br><small class="muted">下一頁會出現 QR code，用手機相機掃描就能作答。聊天室也開著，當作備用。</small></span></label></li>
-      <li><label><input type="checkbox" id="p2"><span><b>手機掃封面 QR，打開這份簡報</b><br><small class="muted">講到範例時，手機可以同步點進去玩；提示詞也能直接複製。</small></span></label></li>
-      <li><label><input type="checkbox" id="p3"><span><b>電腦另開分頁：gemini.google.com、chatgpt.com</b><br><small class="muted">免費帳號就可以。聽到想試的，當場貼提示詞。</small></span></label></li>
-      <li><label><input type="checkbox" id="p4"><span><b>先在聊天室打一個數字</b><br><small class="muted">1＝AI 新手　2＝偶爾問問　3＝每天都在用</small></span></label></li>
-    </ul>
-    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
-      ''' + note('blue', '為什麼先約定', '線上課最怕單向聽講。先讓每個人動一次手指，後面的投票和搶答才會有人回。這也是今天要教的第一個互動設計。') + '''
-      ''' + note('amber', '操作方式', '按 <span class="kbd">→</span> 下一頁、<span class="kbd">↓</span> 下一個步驟、<span class="kbd">T</span> 目錄、<span class="kbd">F</span> 全螢幕。截圖點一下可以放大。') + '''
-      ''' + note('mag', '今天的原則', 'AI 做的是<b>草稿</b>。藥名、劑量、交互作用、衛教說法，用之前一定回到仿單與院內資料核對。') + '''
-      ''' + note('lime', '簡報可以帶走', '這份簡報是一個網頁，課後一樣打得開，所有提示詞都有「複製」按鈕。') + '''
-    </div>
-  </div>'''))
-
 A(S('暖身挑戰：掃 QR 搶答', '暖身挑戰　手機掃 QR 作答，答對又快分數越高', 'mag', '暖身挑戰八題：你對 AI 有多熟？',
     live('warm', '暖身挑戰　8 題搶答', '每題 20 秒，四選一。答對得分，越快分數越高，最後看排行榜。', [
         {'t': 'ChatGPT 是哪一年公開上線的？', 'o': ['2020 年', '2021 年', '2022 年', '2023 年'], 'ok': 2, 'limit': 20, 'exp': '2022 年 11 月底上線。到今天才四年，已經變成每天在用的工具。'},
         {'t': 'Claude 是哪一家公司做的 AI？', 'o': ['OpenAI', 'Google', 'Meta', 'Anthropic'], 'ok': 3, 'limit': 20, 'exp': 'Anthropic。ChatGPT 是 OpenAI，Gemini 與 NotebookLM 是 Google。'},
-        {'t': 'AI 的回答附了三篇參考文獻，有作者、期刊、年份和 DOI。哪一個做法才算查證過？', 'o': ['期刊名是真的，就可以引用', '再問一次「你確定嗎」，它說確定', '到 PubMed 或 doi.org 找到原文，確認內容真的支持那句話', 'DOI 格式正確，就代表文章存在'], 'ok': 2, 'limit': 25, 'exp': 'AI 會把真的期刊、真的作者拼成不存在的文章，也會引對文章卻講錯結論。要找到原文、看內容才算查證。'},
+        {'t': 'AI 的回答附了三篇參考文獻，有作者、期刊、年份和 DOI。哪一個做法才算查證過？', 'o': ['期刊名是真的，就可以引用', '再問一次「你確定嗎」，它說確定', '到 PubMed 或 doi.org 找到原文，確認內容真的支持那句話', 'DOI 格式正確，就代表文章存在'], 'ok': 2, 'limit': 25, 'exp': '新的模型很少整篇編造，但常見「文章是真的，內容對不上」：引對論文卻講錯結論、數字張冠李戴。要找到原文、看到那一段才算查證。'},
         {'t': '把個案資料貼給 AI 之前先拿掉姓名。下面哪一組留著，還是最容易被認出是誰？', 'o': ['年齡層和性別', '病歷號和就診日期', '藥品學名和劑量', '檢驗項目和單位'], 'ok': 1, 'limit': 25, 'exp': '病歷號、日期、身分證字號、電話、地址都是識別資料。拿掉姓名不等於去識別化，第 10 頁的工作台可以練。'},
         {'t': 'NotebookLM 做出來的簡報很漂亮，但想改一個錯字卻改不了，最主要的原因是？', 'o': ['檔案被設了密碼', '每一頁其實是一整張圖片', '電腦少了那個字型', '免費版不能編輯'], 'ok': 1, 'limit': 20, 'exp': '字和圖畫在同一張圖上。今天會教用 Canva 把字和圖分開，再改字。'},
-        {'t': '想請 AI 做一份「可以點選作答、手機也能開、之後還能請它改」的簡報，請它輸出成哪一種最適合？', 'o': ['一張張 PNG 圖片', 'PDF', '單一個 HTML 檔（網頁簡報）', 'Word 檔'], 'ok': 2, 'limit': 25, 'exp': '網頁簡報是一個 HTML 檔，能放互動、能用網址和 QR 分享，要改就請 AI 改同一個檔。你現在看的這份就是。'},
-        {'t': '想讓 AI 直接在你電腦的資料夾裡建檔、改檔，再幫你上傳到 GitHub，要用哪一種？', 'o': ['手機 App 的語音對話', '網頁版的一般對話', '桌機版代理人（Antigravity、Claude 桌面版等）', '搜尋引擎的 AI 摘要'], 'ok': 2, 'limit': 25, 'exp': '一般對話只能給你文字和檔案下載。桌機版代理人能讀寫你指定的資料夾、執行指令，所以能一路做到上傳。'},
+        {'t': '想讓學員掃 QR 就用手機打開、直接點選作答，不用下載檔案或安裝軟體，之後還能請 AI 改。請 AI 輸出成哪一種最適合？', 'o': ['PPT 檔', 'PDF', '單一個 HTML 檔（網頁簡報）', '一張張 PNG 圖片'], 'ok': 2, 'limit': 25, 'exp': 'PPT 也能做互動，但學員要下載、要有 PowerPoint 才能點。網頁簡報掃 QR 就開，手機直接作答，要改就請 AI 改同一個檔。你現在看的這份就是。要套醫院公版、在院內電腦播放，PPT 還是好用。'},
+        {'t': '想請 AI 打開你電腦裡的「簡報」資料夾，直接改裡面的檔案，改完再上傳到 GitHub。要用哪一種？', 'o': ['手機 App 的語音對話', '網頁版的一般對話', '桌機版代理人（Antigravity、Claude 桌面版等）', '網頁版的任務模式（Gemini 任務、ChatGPT 工作）'], 'ok': 2, 'limit': 25, 'exp': '網頁版任務模式會自己開瀏覽器、查資料、做出檔案，但它在雲端做事，碰不到你電腦裡的資料夾，做好的檔要自己下載。桌機版代理人裝在你的電腦上，能讀寫你指定的資料夾、執行指令，所以能直接改檔再上傳。'},
         {'t': '請 AI 畫簡報配圖，圖上的中文字常常寫錯或變成怪字。最省事的做法是？', 'o': ['同一句提示詞重畫到對為止', '改用英文寫提示詞', '請它圖上不要放字，字回到簡報軟體自己打', '把字寫大一點'], 'ok': 2, 'limit': 25, 'exp': '圖交給 AI，字自己打：字不會錯，之後也改得動。提示詞加一句「圖上不要放任何文字」。'},
-    ])))
+    ], music=[{'id': 'XAYhNHhxN0A', 'name': 'Mission Impossible Theme'}, {'id': 'QL4KI_Ii6KM', 'name': '超級比一比'}])))
 
-A(S('暖身投票：你怎麼用 AI', '暖身調查　同一個 QR，手機直接選、直接寫', 'mag', '調查四題：你用哪些 AI、有沒有付費、想帶走什麼',
+A(S('暖身投票：你怎麼用 AI', '暖身調查　同一個 QR，手機直接選、直接寫', 'mag', '調查四題：你的 AI 使用習慣',
     live('use', '即時調查　4 題', '常用的 AI、有沒有付費、最常拿來做什麼，最後一題用手機打一句話，會出現在留言牆。已經加入的人不用重掃。', [
         {'t': '你平常會用哪些 AI？', 'o': ['ChatGPT', 'Gemini', 'Claude', 'NotebookLM', 'Copilot', '其他，或還沒開始用'], 'ok': None, 'multi': True},
         {'t': '哪些 AI 你有付費訂閱？', 'o': ['ChatGPT', 'Gemini（Google AI）', 'Claude', '其他 AI 工具', '醫院或公司幫忙付', '都沒有付費'], 'ok': None, 'multi': True},
         {'t': '你現在最常請 AI 幫忙做什麼？', 'o': ['查資料、問問題', '寫文字、改文章', '做簡報、做圖', '出題目、做教材', '還沒開始用'], 'ok': None},
         {'t': '今天最想學會或帶走什麼？寫一句話。', 'ok': None, 'text': True},
-    ], poll=True)))
+    ], poll=True, music=[{'id': 'jbLW2FtCliA', 'name': 'Can’t Help Falling In Love'}, {'id': 'QxQXJ3CU7rw', 'name': 'The End Of The World'}, {'id': 'Zv8czIoAw5w', 'name': 'Unchained Melody'}, {'id': 'WYs_87FXIS8', 'name': '月夜愁'}])))
 
 A(S('AI 在教學的五個用途', '總覽　藥師的教學現場', 'blue', 'AI 在教學的五個用途：從備課到上台',
     '''  <div class="types7">
@@ -1011,6 +995,19 @@ tail = tail.replace('</div></main>', f'<style>\n{CSS}</style>\n</div></main>', 1
 import json
 tail = tail.rstrip() + f'\n<script>\n{JS}</script>\n<script type="application/json" id="live-sets">' + json.dumps(LIVE, ensure_ascii=False).replace('</', '<\\/') + '</script>\n<script src="live.js"></script>\n'
 
+# NotebookLM 已在 2026-07-16 改名 Gemini Notebook（網址 notebook.google.com）
+def rename_nlm(t):
+    for a, b in [('Gemini Notebook（NotebookLM）', 'Gemini Notebook（原 NBLM）'),
+                 ('NotebookLM（現在叫 Gemini Notebook）→', 'Gemini Notebook →'),
+                 ('NotebookLM（現在叫 Gemini Notebook）', 'Gemini Notebook'),
+                 ('Gemini 與 NotebookLM 是 Google', 'Gemini 與 Gemini Notebook 都是 Google'),
+                 ('NotebookLM：把指引丟進去', 'Gemini Notebook（原 NBLM）：把指引丟進去'),
+                 ('https://notebooklm.google.com/', 'https://notebook.google.com/'), ('notebooklm.google.com', 'notebook.google.com'),
+                 ('NotebookLM', 'Gemini Notebook'), ('原 NBLM', '原 NotebookLM')]:
+        t = t.replace(a, b)
+    return t
+body = rename_nlm(body); tail = rename_nlm(tail)
+QRS['t-notebooklm'] = 'https://notebook.google.com/'
 open(os.path.join(HERE, 'deck.html'), 'w', encoding='utf-8').write(head + body + '\n' + tail)
 
 # ── QR ──
