@@ -329,3 +329,7 @@ body.scroll .live-wall{grid-template-columns:minmax(0,1fr)}
 .ic-bar{width:100%;background:var(--blue);border-radius:10px 10px 0 0;transition:height .9s cubic-bezier(.2,.8,.2,1)}
 .ic-col.hi .ic-bar{background:var(--mag)}.ic-col:hover .ic-bar{filter:brightness(1.1)}
 .ic-say{margin:22px 0 0;font:700 18px/1.4 var(--f-body);color:var(--ink)}
+.steps li p b{display:inline;font-size:inherit;line-height:inherit}
+.vsub:not(.has) .vsub-x::before{content:"按播放，字幕會跟著出現在這裡";opacity:.45;font-weight:600}
+.vsub.off .vsub-x::before{content:none}
+.selfstudy{margin-left:14px;display:inline-flex;align-items:center;font:800 12px/1 var(--f-body);letter-spacing:.08em;color:#fff;background:var(--ink);border-radius:99px;padding:6px 11px;vertical-align:middle}

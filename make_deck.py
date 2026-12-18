@@ -168,22 +168,25 @@ A(BY['講師介紹'])
 A(S('今天的地圖', '今天的地圖　09:00–11:50', 'amber', '兩堂課：先讓 AI 幫你備課，再把話說到對方心裡',
     '''  <nav class="agenda" aria-label="課程地圖">
 <div class="brk">第一堂　AI 在教學應用及互動簡報設計　09:00–10:20</div>
-<a href="#@暖身挑戰：掃 QR 搶答"><span class="no" style="--c:var(--mag)">1</span><span><strong>開場：Webex 也能互動</strong><small>掃 QR 搶答八題、調查四題</small></span><em>8′</em></a>
-<a href="#@AI 在教學的五個用途"><span class="no" style="--c:var(--blue)">2</span><span><strong>AI 在教學的五個用途＋安全線</strong><small>備課、出題、教材、演練、簡報；個資與藥物資訊</small></span><em>8′</em></a>
-<a href="#@語音輸入：四個入口"><span class="no" style="--c:var(--blue)">3</span><span><strong>實作：用說的、請 AI 讀資料</strong><small>語音輸入的關鍵、Chrome 問問 Gemini、NotebookLM</small></span><em>12′</em></a>
-<a href="#@出題：案例題與演練劇本"><span class="no" style="--c:var(--green)">4</span><span><strong>出題與案例</strong><small>案例題、OSCE 劇本、審題三步驟</small></span><em>4′</em></a>
-<a href="#@互動設計：問、玩、做"><span class="no" style="--c:var(--amber)">5</span><span><strong>互動設計與網頁範例</strong><small>問玩做、四大機制、三個示範、搶答網頁</small></span><em>13′</em></a>
-<a href="#@簡報設計：四個面向"><span class="no" style="--c:var(--mag)">6</span><span><strong>簡報設計四個面向</strong><small>做圖、模板、圖片與網頁、素材資料庫、Notebook＋Canva</small></span><em>20′</em></a>
-<a href="#@工具怎麼選：對話、任務、桌機代理人"><span class="no" style="--c:var(--ink)">7</span><span><strong>工具與上傳</strong><small>Gemini 任務、ChatGPT 工作、桌機代理人、GitHub</small></span><em>10′</em></a>
-<a href="#@Webex 線上互動六招"><span class="no" style="--c:var(--sky)">8</span><span><strong>線上互動六招＋提示詞庫＋測驗</strong><small>帶回去直接用</small></span><em>5′</em></a>
+<a href="#@暖身挑戰：掃 QR 搶答"><span class="no" style="--c:var(--mag)">1</span><span><strong>開場：Webex 也能互動</strong><small>掃 QR 搶答八題、調查四題</small></span><em>10′</em></a>
+<a href="#@AI 在教學的五個用途"><span class="no" style="--c:var(--blue)">2</span><span><strong>AI 在教學的五個用途＋安全線</strong><small>備課、出題、教材、演練、簡報；個資與藥物資訊</small></span><em>6′</em></a>
+<a href="#@今天的工具：連結與下載"><span class="no" style="--c:var(--blue)">3</span><span><strong>工具總覽與語音輸入</strong><small>四組工具、語音四入口、Claude Quick Write</small></span><em>8′</em></a>
+<a href="#@實作② Chrome 問問 Gemini"><span class="no" style="--c:var(--green)">4</span><span><strong>請 AI 讀資料、出題</strong><small>Chrome 問 Gemini、Gemini Notebook、案例題與審題</small></span><em>6′</em></a>
+<a href="#@互動設計：問、玩、做"><span class="no" style="--c:var(--amber)">5</span><span><strong>互動設計與網頁範例</strong><small>問玩做、四大機制、三個示範、Canvas 搶答網頁</small></span><em>15′</em></a>
+<a href="#@簡報設計：四個面向"><span class="no" style="--c:var(--mag)">6</span><span><strong>簡報設計四個面向</strong><small>做圖、模板、圖片與網頁、素材庫、Notebook＋Canva</small></span><em>16′</em></a>
+<a href="#@工具怎麼選：對話、任務、桌機代理人"><span class="no" style="--c:var(--ink)">7</span><span><strong>桌機代理人能做什麼</strong><small>任務模式、Antigravity、改 Canva、優化 PPT、操控電腦、圖表</small></span><em>10′</em></a>
+<a href="#@請代理人幫你上傳 GitHub"><span class="no" style="--c:var(--green)">8</span><span><strong>上傳，再做一個自己的搶答</strong><small>GitHub Pages、自己做搶答與問卷、收作答資料</small></span><em>6′</em></a>
+<a href="#@Webex 線上互動六招"><span class="no" style="--c:var(--sky)">9</span><span><strong>互動六招＋提示詞庫＋測驗</strong><small>帶回去直接用</small></span><em>3′</em></a>
 <div class="brk">休息 10 分鐘　10:20–10:30</div>
 <div class="brk">第二堂　溝通技巧提升　10:30–11:50</div>
-<a href="#@暖身投票：誰最難溝通"><span class="no" style="--c:var(--mag)">9</span><span><strong>為什麼說了，對方沒聽進去</strong><small>投票、病人記得多少、一個迷思</small></span><em>12′</em></a>
-<a href="#@五把鑰匙"><span class="no" style="--c:var(--blue)">10</span><span><strong>五把鑰匙</strong><small>聽、白話、確認、同理、引導（動機式晤談）</small></span><em>30′</em></a>
-<a href="#@高齡與聽力不好的病人"><span class="no" style="--c:var(--green)">11</span><span><strong>高齡、聽力不好、失智</strong><small>職能治療師的現場做法</small></span><em>8′</em></a>
-<a href="#@跨團隊：SBAR 疑義照會"><span class="no" style="--c:var(--ink)">12</span><span><strong>跨團隊、職場與客戶</strong><small>SBAR、CUS、帶教、職場三個方向、客訴、設界線</small></span><em>15′</em></a>
-<a href="#@用 AI 練溝通：扮演病人"><span class="no" style="--c:var(--sky)">13</span><span><strong>用 AI 練溝通</strong><small>ChatGPT 與 Gemini 語音、四個練習劇本、改寫衛教</small></span><em>8′</em></a>
-<a href="#@第二堂測驗"><span class="no dk" style="--c:var(--lime)">14</span><span><strong>情境演練、測驗、帶走清單</strong><small>明天上班就能用</small></span><em>7′</em></a>
+<a href="#@暖身投票：誰最難溝通"><span class="no" style="--c:var(--mag)">10</span><span><strong>為什麼說了，對方沒聽進去</strong><small>投票、病人記得多少、一個迷思</small></span><em>8′</em></a>
+<a href="#@五把鑰匙"><span class="no" style="--c:var(--blue)">11</span><span><strong>鑰匙①–③：聽、白話、確認</strong><small>回示教演練＋兩支短片</small></span><em>18′</em></a>
+<a href="#@鑰匙④ 同理：NURSE"><span class="no" style="--c:var(--blue)">12</span><span><strong>鑰匙④–⑤：同理、引導</strong><small>NURSE、動機式晤談＋兩支短片</small></span><em>18′</em></a>
+<a href="#@高齡與聽力不好的病人"><span class="no" style="--c:var(--green)">13</span><span><strong>高齡、聽力不好、失智</strong><small>職能治療師的現場做法</small></span><em>6′</em></a>
+<a href="#@跨團隊：SBAR 疑義照會"><span class="no" style="--c:var(--ink)">14</span><span><strong>跨團隊、帶教、職場與客戶</strong><small>SBAR、CUS、一分鐘教學法、對上對下、客訴</small></span><em>10′</em></a>
+<a href="#@看影片⑤：領不到藥的長輩"><span class="no" style="--c:var(--mag)">15</span><span><strong>真實事件與設界線</strong><small>兩則新聞、避免被情緒操控</small></span><em>8′</em></a>
+<a href="#@用 AI 練溝通：扮演病人"><span class="no" style="--c:var(--sky)">16</span><span><strong>用 AI 練溝通</strong><small>ChatGPT 與 Gemini 語音、四個劇本、改寫衛教</small></span><em>6′</em></a>
+<a href="#@情境演練：你會怎麼說"><span class="no dk" style="--c:var(--lime)">17</span><span><strong>情境演練、測驗、帶走清單</strong><small>明天上班就能用</small></span><em>6′</em></a>
 </nav>'''))
 
 # ═══════════════ 第一堂 ═══════════════
@@ -196,7 +199,7 @@ A(S('暖身挑戰：掃 QR 搶答', '暖身挑戰　手機掃 QR 作答，答對
         {'t': 'ChatGPT 是哪一年公開上線的？', 'o': ['2020 年', '2021 年', '2022 年', '2023 年'], 'ok': 2, 'limit': 20, 'exp': '2022 年 11 月底上線。到今天才四年，已經變成每天在用的工具。'},
         {'t': 'Claude 是哪一家公司做的 AI？', 'o': ['OpenAI', 'Google', 'Meta', 'Anthropic'], 'ok': 3, 'limit': 20, 'exp': 'Anthropic。ChatGPT 是 OpenAI，Gemini 與 NotebookLM 是 Google。'},
         {'t': 'AI 的回答附了三篇參考文獻，有作者、期刊、年份和 DOI。哪一個做法才算查證過？', 'o': ['期刊名是真的，就可以引用', '再問一次「你確定嗎」，它說確定', '到 PubMed 或 doi.org 找到原文，確認內容真的支持那句話', 'DOI 格式正確，就代表文章存在'], 'ok': 2, 'limit': 25, 'exp': '新的模型很少整篇編造，但常見「文章是真的，內容對不上」：引對論文卻講錯結論、數字張冠李戴。要找到原文、看到那一段才算查證。'},
-        {'t': '把個案資料貼給 AI 之前先拿掉姓名。下面哪一組留著，還是最容易被認出是誰？', 'o': ['年齡層和性別', '病歷號和就診日期', '藥品學名和劑量', '檢驗項目和單位'], 'ok': 1, 'limit': 25, 'exp': '病歷號、日期、身分證字號、電話、地址都是識別資料。拿掉姓名不等於去識別化，第 10 頁的工作台可以練。'},
+        {'t': '把個案資料貼給 AI 之前先拿掉姓名。下面哪一組留著，還是最容易被認出是誰？', 'o': ['年齡層和性別', '病歷號和就診日期', '藥品學名和劑量', '檢驗項目和單位'], 'ok': 1, 'limit': 25, 'exp': '病歷號、日期、身分證字號、電話、地址都是識別資料。拿掉姓名不等於去識別化，後面的去識別化工作台可以練。'},
         {'t': 'NotebookLM 做出來的簡報很漂亮，但想改一個錯字卻改不了，最主要的原因是？', 'o': ['檔案被設了密碼', '每一頁其實是一整張圖片', '電腦少了那個字型', '免費版不能編輯'], 'ok': 1, 'limit': 20, 'exp': '字和圖畫在同一張圖上。今天會教用 Canva 把字和圖分開，再改字。'},
         {'t': '想讓學員掃 QR 就用手機打開、直接點選作答，不用下載檔案或安裝軟體，之後還能請 AI 改。請 AI 輸出成哪一種最適合？', 'o': ['PPT 檔', 'PDF', '單一個 HTML 檔（網頁簡報）', '一張張 PNG 圖片'], 'ok': 2, 'limit': 25, 'exp': 'PPT 也能做互動，但學員要下載、要有 PowerPoint 才能點。網頁簡報掃 QR 就開，手機直接作答，要改就請 AI 改同一個檔。你現在看的這份就是。要套醫院公版、在院內電腦播放，PPT 還是好用。'},
         {'t': '想請 AI 打開你電腦裡的「簡報」資料夾，直接改裡面的檔案，改完再上傳到 GitHub。要用哪一種？', 'o': ['手機 App 的語音對話', '網頁版的一般對話', '桌機版代理人（Antigravity、Claude 桌面版等）', '網頁版的任務模式（Gemini 任務、ChatGPT 工作）'], 'ok': 2, 'limit': 25, 'exp': '網頁版任務模式會自己開瀏覽器、查資料、做出檔案，但它在雲端做事，碰不到你電腦裡的資料夾，做好的檔要自己下載。桌機版代理人裝在你的電腦上，能讀寫你指定的資料夾、執行指令，所以能直接改檔再上傳。'},
@@ -406,41 +409,6 @@ A(keep('教案① 實作：Gemini Canvas 搶答網頁',
        prompt=('提示詞・用藥迷思搶答網頁', '幫我做一個互動網頁：「用藥迷思大挑戰」是非題搶答，給社區民眾衛教用。10 題是非題（例：藥吃到症狀好了就可以自己停？），大字、大按鈕，答完顯示一句 30 字內的說明，可分兩隊計分，答對放煙火。題目與說明請保守、不要寫劑量，我會自己核對。繁體中文，溫暖配色。'),
        newtitle='實作③ Gemini Canvas 做搶答網頁'))
 
-A(stepper('自己做：掃 QR 搶答', '實作④　自己做一個掃 QR 搶答', 'mag', '剛剛玩的暖身搶答，請桌機代理人做一個你自己的', [
-    ('kh01_lobby.jpg', '主持端：大 QR＋4 位數房號，加入的名字即時出現', '貼上提示詞，請代理人做兩個網頁', '桌機版代理人（Claude、Antigravity）最適合：一次做「主持端」和「手機作答」兩個網頁，再幫你上傳 GitHub。題目換成你的就好。'),
-    ('kh02_join.jpg', '學員手機：掃 QR，輸入名字就加入，不用安裝、不用註冊', '學員掃 QR，輸入名字', '要記錄成績就請學員輸入<b>真實姓名</b>；只是暖身就讓他們用暱稱。名字會直接出現在你的網頁上。'),
-    ('kh03_phone.jpg', '手機只看到四個色塊，按一下就送出', '開始題目，手機按色塊', '題目、選項、倒數都在大螢幕；手機只負責按。答對又快，分數越高。'),
-    ('kh04_reveal.jpg', '公布答案：每個選項幾票、前五名，右下「下載作答（Excel）」', '公布答案，看排行', '每題公布後都看得到前五名。任何時候按「下載作答」，就把目前所有人的作答存下來。'),
-    ('kh05_excel.jpg', '下載的檔案用 Excel 打開：時間、題目、名字、作答、對錯、秒數，加上總排名', '一鍵下載，Excel 打開', '不需要後台。檔案是 CSV，Excel、Google 試算表、Numbers 都能開，中文不會亂碼。'),
-], P('提示詞・做一個掃 QR 搶答（桌機代理人）', """請幫我做一個像 Kahoot 的即時搶答網頁，兩個檔案：host.html（投影給大家看）、play.html（學員用手機作答）。
-1. 主持端產生 4 位數房號和 QR code；學員掃碼、輸入名字加入，大螢幕即時顯示人數和名字
-2. 題目寫在 host.html 最上面的陣列：題目、四個選項、正確答案、解析、限時 20 秒
-3. 手機只顯示四個色塊按鈕；答對又快分數越高；每題公布答案後顯示前五名，最後顯示總排名
-4. 用免費公開的 MQTT 伺服器（wss://broker.emqx.io:8084/mqtt）即時傳訊，不需要後台、不需要登入
-5. 主持端有「下載作答」按鈕，輸出 CSV（開頭加 BOM，Excel 開中文不亂碼）：時間、題號、題目、名字、作答、對錯、秒數，最後附總排名
-6. 作答紀錄同時存進瀏覽器 localStorage，重新整理不會不見
-7. 做好後上傳到 GitHub Pages，給我兩個網址
-題目：（貼上你的題目）""")))
-
-A(stepper('自己做：掃 QR 問卷', '實作④　問卷也一樣', 'green', '同一套改成問卷：不計分、可複選、留言牆，一樣一鍵下載', [
-    ('sv01_lobby.jpg', '一樣是 QR＋房號，學員掃碼加入', '同一個提示詞，改成「調查」', '在搶答的提示詞後面加一段（下方），代理人就會把它改成問卷：不計分、不倒數。'),
-    ('sv03_phone.jpg', '手機：可複選的題目，選好按送出', '學員手機作答', '單選、可複選、自由填寫都可以。最後一題放「今天最想帶走什麼」，大家的話會出現在留言牆。'),
-    ('sv04_reveal.jpg', '主持端：每個選項幾人、總共幾人作答，右下「下載作答（Excel）」', '大螢幕看結果，一鍵下載', '每題結果即時出現。結束前按「下載作答」，每個人的選擇和留言都在檔案裡，一人一列。'),
-], P('提示詞・改成問卷（接在搶答提示詞後面）', """請再做一個「問卷模式」：
-1. 不計分、不倒數、不顯示排名
-2. 題型有三種：單選、可複選（選好按送出）、文字留言（每人最多 3 則，每則 60 字內）
-3. 選擇題在大螢幕用長條圖顯示每個選項幾人；留言題變成留言牆，主持人點一下可以拿掉
-4. 一樣有「下載作答」：每一筆作答一列，複選用頓號隔開
-問卷題目：（貼上你的題目）""")))
-
-A(S('收作答資料：三種做法', '實作④　作答要存到哪裡？', 'ink', '要把作答存下來，不一定要架後台',
-    """  <div class="cols" style="--n:3">
-    <div class="box rule tall" style="--c:var(--green)"><i>①</i><h3>網頁一鍵下載（今天這個）</h3><p>學員輸入名字，答案直接傳到你的主持網頁，按「下載作答」就是一份 Excel 可開的檔案。<b>不用後台、不用帳號。</b></p><p class="say">注意：資料在你主持的那台電腦上。下課前先下載，不要換電腦。</p></div>
-    <div class="box rule tall" style="--c:var(--blue)"><i>②</i><h3>Google 表單</h3><p>完全不用寫程式，回覆自動進 Google 試算表，可以限制每人填一次、收 Email。</p><p class="say">適合：簽到、積分課後測驗、滿意度這種要正式留檔的。缺點是沒有即時排行榜的氣氛。</p></div>
-    <div class="box rule tall" style="--c:var(--amber)"><i>③</i><h3>Apps Script 寫進試算表</h3><p>網頁每收到一筆，就自動寫進你的 Google 試算表，多台電腦都看得到。</p><p class="say">要部署成網頁應用程式、按授權，設定最多。Firebase、Supabase 這類資料庫更強，但要開帳號、設權限，比 Apps Script 更難。</p></div>
-  </div>
-  """ + note('amber', '怎麼選', '上課互動、要看即時結果 → <b>①</b>；積分、簽到要正式留檔 → <b>②</b>；需要好幾個人同時看同一份即時資料 → 才用 <b>③</b>。')))
-
 # ── 簡報設計：四個面向 ──
 A(S('簡報設計：四個面向', '簡報設計　總覽', 'amber', '簡報設計四個面向：都從「丟一個參考給 AI」開始',
     '''  <div class="mech">
@@ -530,7 +498,7 @@ A(keep('做 PPT：ChatGPT 工作模式', [('做 PPT　ChatGPT 也可以', '工�
 A(keep('Antigravity 下載與畫面',
        [('AI 代理人　Google Antigravity', '工具　桌機版代理人：Antigravity'),
         ('輸入框左下（畫面是 Gemini 4 Argon），下一頁教怎麼選。', '輸入框左下（畫面是 Gemini 4 Argon）。做網頁、做簡報選強一點的模型，不要選 Flash。')]))
-A(BY['Antigravity、ChatGPT、Claude 都能當代理人嗎'])
+A(BY['Antigravity、ChatGPT、Claude 都能當代理人嗎'].replace('功能和方案每個月在變（11/15 查證）。','功能和方案每個月在變，用之前到官網再看一次。'))
 
 # ── 代理人實作：Canva、現有 PPT、操控電腦、圖表 ──
 A(stepper('代理人改 Canva 簡報', '工具　桌機版代理人：改 Canva　實際操作畫面', 'mag', '把 Canva 簡報交給 AI 修：兩條路', [
@@ -600,6 +568,42 @@ A(stepper('請代理人幫你上傳 GitHub', '工具　桌機版代理人：上�
 需要登入或授權的步驟請停下來，讓我自己操作。''')))
 
 A(keep('上架 GitHub Pages', [('上架分享', '工具　手動上傳：只用瀏覽器'), ('例如 family-quiz', '例如 med-quiz'), ('帳號.github.io/<b>family-quiz</b>', '帳號.github.io/<b>med-quiz</b>')]))
+
+# ── 自己做搶答／問卷（代理人＋上傳之後） ──
+A(stepper('自己做：掃 QR 搶答', '工具　桌機版代理人：做一個你自己的搶答', 'mag', '剛剛玩的暖身搶答，請桌機代理人做一個你自己的', [
+    ('kh01_lobby.jpg', '主持端：大 QR＋4 位數房號，加入的名字即時出現', '貼上提示詞，請代理人做兩個網頁', '桌機版代理人（Claude、Antigravity）最適合：一次做「主持端」和「手機作答」兩個網頁，再幫你上傳 GitHub。題目換成你的就好。'),
+    ('kh02_join.jpg', '學員手機：掃 QR，輸入名字就加入，不用安裝、不用註冊', '學員掃 QR，輸入名字', '要記錄成績就請學員輸入<b>真實姓名</b>；只是暖身就讓他們用暱稱。名字會直接出現在你的網頁上。'),
+    ('kh03_phone.jpg', '手機只看到四個色塊，按一下就送出', '開始題目，手機按色塊', '題目、選項、倒數都在大螢幕；手機只負責按。答對又快，分數越高。'),
+    ('kh04_reveal.jpg', '公布答案：每個選項幾票、前五名，右下「下載作答（Excel）」', '公布答案，看排行', '每題公布後都看得到前五名。任何時候按「下載作答」，就把目前所有人的作答存下來。'),
+    ('kh05_excel.jpg', '下載的檔案用 Excel 打開：時間、題目、名字、作答、對錯、秒數，加上總排名', '一鍵下載，Excel 打開', '不需要後台。檔案是 CSV，Excel、Google 試算表、Numbers 都能開，中文不會亂碼。'),
+], P('提示詞・做一個掃 QR 搶答（桌機代理人）', """請幫我做一個像 Kahoot 的即時搶答網頁，兩個檔案：host.html（投影給大家看）、play.html（學員用手機作答）。
+1. 主持端產生 4 位數房號和 QR code；學員掃碼、輸入名字加入，大螢幕即時顯示人數和名字
+2. 題目寫在 host.html 最上面的陣列：題目、四個選項、正確答案、解析、限時 20 秒
+3. 手機只顯示四個色塊按鈕；答對又快分數越高；每題公布答案後顯示前五名，最後顯示總排名
+4. 用免費公開的 MQTT 伺服器（wss://broker.emqx.io:8084/mqtt）即時傳訊，不需要後台、不需要登入
+5. 主持端有「下載作答」按鈕，輸出 CSV（開頭加 BOM，Excel 開中文不亂碼）：時間、題號、題目、名字、作答、對錯、秒數，最後附總排名
+6. 作答紀錄同時存進瀏覽器 localStorage，重新整理不會不見
+7. 做好後上傳到 GitHub Pages，給我兩個網址
+題目：（貼上你的題目）""")))
+
+A(stepper('自己做：掃 QR 問卷', '工具　桌機版代理人：問卷也一樣', 'green', '同一套改成問卷：不計分、可複選、留言牆，一樣一鍵下載', [
+    ('sv01_lobby.jpg', '一樣是 QR＋房號，學員掃碼加入', '同一個提示詞，改成「調查」', '在搶答的提示詞後面加一段（下方），代理人就會把它改成問卷：不計分、不倒數。'),
+    ('sv03_phone.jpg', '手機：可複選的題目，選好按送出', '學員手機作答', '單選、可複選、自由填寫都可以。最後一題放「今天最想帶走什麼」，大家的話會出現在留言牆。'),
+    ('sv04_reveal.jpg', '主持端：每個選項幾人、總共幾人作答，右下「下載作答（Excel）」', '大螢幕看結果，一鍵下載', '每題結果即時出現。結束前按「下載作答」，每個人的選擇和留言都在檔案裡，一人一列。'),
+], P('提示詞・改成問卷（接在搶答提示詞後面）', """請再做一個「問卷模式」：
+1. 不計分、不倒數、不顯示排名
+2. 題型有三種：單選、可複選（選好按送出）、文字留言（每人最多 3 則，每則 60 字內）
+3. 選擇題在大螢幕用長條圖顯示每個選項幾人；留言題變成留言牆，主持人點一下可以拿掉
+4. 一樣有「下載作答」：每一筆作答一列，複選用頓號隔開
+問卷題目：（貼上你的題目）""")))
+
+A(S('收作答資料：三種做法', '工具　作答要存到哪裡？', 'ink', '要把作答存下來，不一定要架後台',
+    """  <div class="cols" style="--n:3">
+    <div class="box rule tall" style="--c:var(--green)"><i>①</i><h3>網頁一鍵下載（今天這個）</h3><p>學員輸入名字，答案直接傳到你的主持網頁，按「下載作答」就是一份 Excel 可開的檔案。<b>不用後台、不用帳號。</b></p><p class="say">注意：資料在你主持的那台電腦上。下課前先下載，不要換電腦。</p></div>
+    <div class="box rule tall" style="--c:var(--blue)"><i>②</i><h3>Google 表單</h3><p>完全不用寫程式，回覆自動進 Google 試算表，可以限制每人填一次、收 Email。</p><p class="say">適合：簽到、積分課後測驗、滿意度這種要正式留檔的。缺點是沒有即時排行榜的氣氛。</p></div>
+    <div class="box rule tall" style="--c:var(--amber)"><i>③</i><h3>Apps Script 寫進試算表</h3><p>網頁每收到一筆，就自動寫進你的 Google 試算表，多台電腦都看得到。</p><p class="say">要部署成網頁應用程式、按授權，設定最多。Firebase、Supabase 這類資料庫更強，但要開帳號、設權限，比 Apps Script 更難。</p></div>
+  </div>
+  """ + note('amber', '怎麼選', '上課互動、要看即時結果 → <b>①</b>；積分、簽到要正式留檔 → <b>②</b>；需要好幾個人同時看同一份即時資料 → 才用 <b>③</b>。')))
 
 A(S('Webex 線上互動六招', '線上教學　Webex 互動', 'sky', '線上課的互動六招：從最不需要準備的開始',
     '''  <div class="cols six" style="--n:3">
@@ -1063,6 +1067,16 @@ A(f'''<section class="slide cover" data-title="謝謝聆聽">
   </div>
   <p class="muted" style="font-size:13px;position:relative">設計｜愛迪樂 鍾孟修 職能治療師　簡報內的藥學例子為教學示意，臨床應用請依仿單與院內規範</p>
 </section>''')
+
+# ── 操作步驟頁：標「課後自學」──
+SELF = 0
+for k, sl in enumerate(slides):
+    if 'data-stepper' in sl or 'data-title="練習：去識別化工作台"' in sl:
+        m = re.search(r'(<div class="eyebrow"[^>]*>.*?)(</div>)', sl, re.S)
+        if m:
+            slides[k] = sl[:m.start(2)] + '<span class="selfstudy">課後自學・照步驟做</span>' + sl[m.start(2):]
+            SELF += 1
+print('課後自學頁', SELF)
 
 # ── 目錄連結：#@標題 → #s編號 ──
 titles = [re.search(r'data-title="([^"]*)"', s).group(1) for s in slides]
