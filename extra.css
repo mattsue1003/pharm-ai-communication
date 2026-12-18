@@ -319,3 +319,13 @@ body.scroll .live-wall{grid-template-columns:minmax(0,1fr)}
 .vsub-x{margin:0;flex:1;font:700 clamp(18px,1.9vw,30px)/1.45 var(--f-body);letter-spacing:.02em}
 .vsub-t{flex:none;font:800 13px/1 var(--f-body);background:#fff;color:#141518;border:0;border-radius:99px;padding:8px 12px;cursor:pointer;margin-top:4px}
 .vsub.off .vsub-x{visibility:hidden}.vsub.off{min-height:0}
+.ichart{display:flex;flex-direction:column;gap:12px}
+.ic-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.ic-top h3{margin:0;font-size:22px}
+.ic-btns{display:flex;gap:6px}.ic-btns button{font:800 15px/1 var(--f-body);border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:99px;padding:8px 14px;cursor:pointer}
+.ic-btns button.on{background:var(--ink);color:#fff}
+.ic-plot{flex:1;min-height:240px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:end;border-bottom:2px solid var(--ink);padding:0 6px}
+.ic-col{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;cursor:pointer}
+.ic-col b{font:800 22px/1 var(--f-body)}.ic-col span{font:700 16px/1 var(--f-body);color:var(--muted);transform:translateY(30px)}
+.ic-bar{width:100%;background:var(--blue);border-radius:10px 10px 0 0;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.ic-col.hi .ic-bar{background:var(--mag)}.ic-col:hover .ic-bar{filter:brightness(1.1)}
+.ic-say{margin:22px 0 0;font:700 18px/1.4 var(--f-body);color:var(--ink)}

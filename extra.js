@@ -205,3 +205,22 @@
           if(st===1)fig.classList.add('playing')},200)});
     }).catch(()=>{})});
 })();
+
+// ── 互動圖表：.ichart[data-chart]，切換資料組、點長條看數字、進場長高 ──
+(function(){
+  document.querySelectorAll('.ichart[data-chart]').forEach(box=>{
+    const D=JSON.parse(box.dataset.chart),names=Object.keys(D.sets),plot=box.querySelector('.ic-plot'),btns=box.querySelector('.ic-btns'),say=box.querySelector('.ic-say');
+    let cur=names[0];
+    names.forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=e=>{e.stopPropagation();cur=n;draw()};btns.appendChild(b)});
+    function draw(){
+      const v=D.sets[cur],u=D.unit[cur]||'',mx=Math.max(...v)||1;
+      btns.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.textContent===cur));
+      plot.innerHTML=D.labels.map((l,i)=>`<div class="ic-col" data-i="${i}"><b>${v[i]?v[i]+u:'—'}</b><div class="ic-bar" style="--h:${(v[i]/mx*100).toFixed(1)}%"></div><span>${l}</span></div>`).join('');
+      plot.querySelectorAll('.ic-bar').forEach(x=>{x.style.height='0';requestAnimationFrame(()=>requestAnimationFrame(()=>x.style.height=x.style.getPropertyValue('--h')))});
+      plot.querySelectorAll('.ic-col').forEach(c=>c.onclick=e=>{e.stopPropagation();const i=+c.dataset.i;plot.querySelectorAll('.ic-col').forEach(o=>o.classList.toggle('hi',o===c));
+        const prev=i?D.sets[names[0]][i-1]:null,now=D.sets[names[0]][i];say.textContent=D.labels[i]+'：'+now+'件'+(prev!=null?'，比前一年多 '+(now-prev)+' 件':'（起始年）')});
+    }
+    draw();
+    new MutationObserver(()=>{const sl=box.closest('.slide');if(sl&&sl.classList.contains('on')&&!box.dataset.seen){box.dataset.seen=1;draw()}if(sl&&!sl.classList.contains('on'))delete box.dataset.seen}).observe(box.closest('.slide'),{attributes:true,attributeFilter:['class']});
+  });
+})();
