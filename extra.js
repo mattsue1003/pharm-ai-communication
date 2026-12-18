@@ -186,3 +186,22 @@
   window.deckBgm={duck(){if(B.duck)return;B.duck=true;if(ok()&&B.want)B.p.pauseVideo();ui()},unduck(){if(!B.duck)return;B.duck=false;if(ok()&&B.want)B.p.playVideo();ui()}};
   ui();
 })();
+
+// ── 影片字幕：讀 subs/影片ID.json，依播放秒數同步顯示在影片下方 ──
+(function(){
+  const frames=[...document.querySelectorAll('.vframe iframe')];if(!frames.length)return;
+  function api(cb){if(window.YT&&YT.Player)return cb();const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=function(){prev&&prev();cb()};
+    if(!document.querySelector('script[data-l]')){const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.dataset.l='https://www.youtube.com/iframe_api';document.head.appendChild(s)}}
+  frames.forEach(f=>{const m=f.src.match(/embed\/([\w-]{11})/);if(!m)return;const vid=m[1];
+    fetch('subs/'+vid+'.json').then(r=>r.ok?r.json():null).then(cues=>{if(!cues||!cues.length)return;
+      if(!/enablejsapi/.test(f.src)){let u=f.src;if(!['EtXGv-U-5D8','lgs8vzQUazc'].includes(vid))u=u.replace('cc_load_policy=1','cc_load_policy=0');f.src=u+'&enablejsapi=1&origin='+encodeURIComponent(location.origin)}
+      const fig=f.closest('figure')||f.parentNode;const bar=document.createElement('div');bar.className='vsub';
+      bar.innerHTML='<button type="button" class="vsub-t" aria-pressed="true">字幕 開</button><p class="vsub-x"></p>';fig.appendChild(bar);
+      const x=bar.querySelector('.vsub-x'),t=bar.querySelector('.vsub-t');let on=true;
+      t.onclick=()=>{on=!on;t.textContent=on?'字幕 開':'字幕 關';t.setAttribute('aria-pressed',on);bar.classList.toggle('off',!on)};
+      api(()=>{let p;try{p=new YT.Player(f)}catch(e){return}let last='';
+        setInterval(()=>{if(!p||!p.getCurrentTime)return;const st=p.getPlayerState&&p.getPlayerState();const now=p.getCurrentTime();
+          const c=cues.find(q=>now>=q.s&&now<q.e+0.3);const txt=c?c.t:'';if(txt!==last){last=txt;x.textContent=txt;bar.classList.toggle('has',!!txt)}
+          if(st===1)fig.classList.add('playing')},200)});
+    }).catch(()=>{})});
+})();

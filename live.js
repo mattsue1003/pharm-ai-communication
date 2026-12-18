@@ -5,7 +5,7 @@
   const SETS=JSON.parse(box.textContent);
   const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
   const COL=['mag','blue','amber','green','sky','ink'],MARK=['▲','◆','●','■','★','♥'];
-  const L={room:null,sid:Math.random().toString(36).slice(2,8),seq:0,clients:[],players:new Map(),scores:new Map(),cur:null,on:false,beat:null,askN:0,rd:0};
+  const L={room:null,sid:Math.random().toString(36).slice(2,8),seq:0,clients:[],players:new Map(),log:[],scores:new Map(),cur:null,on:false,beat:null,askN:0,rd:0};
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const load=src=>new Promise((ok,no)=>{if(document.querySelector('script[data-l="'+src+'"]'))return ok();const s=document.createElement('script');s.src=src;s.dataset.l=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
   const up=()=>L.clients.some(c=>c.connected);
@@ -41,16 +41,22 @@
     return st;
   }
   function pub(){if(!L.on)return;const st=stateOf(L.cur);st.sid=L.sid;st.rd=L.rd;const mu=muState();if(mu&&L.cur===MU.W)st.mu=mu;st.seq=++L.seq;st.n=L.players.size;send('state',st,{retain:true})}
+  function logA(W,q,id,name,ans,ms,ok){L.log.push({t:new Date().toLocaleTimeString('zh-TW',{hour12:false}),set:SETS[W.set].title||W.set,no:W.qi+1,q:q.t,name,id,ans,ok,ms});try{localStorage.setItem('live-log-'+L.room,JSON.stringify(L.log.slice(-5000)))}catch(e){}}
+  function csvDl(){const c=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+    const rows=[['時間','活動','題號','題目','名字','作答','答對','作答秒數']];L.log.forEach(r=>rows.push([r.t,r.set,r.no,r.q,r.name,r.ans,r.ok==null?'':(r.ok?'對':'錯'),r.ms?(r.ms/1000).toFixed(1):'']));
+    const rk=rank();if(rk.length){rows.push([]);rows.push(['搶答總排名','','名次','','名字','總分']);rk.forEach((x,i)=>rows.push(['','',i+1,'',x.name,x.score]))}
+    const blob=new Blob(['\ufeff'+rows.map(r=>r.map(c).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);const d=new Date();a.download='作答紀錄_'+(d.getMonth()+1)+'-'+d.getDate()+'_'+d.getHours()+'點'+String(d.getMinutes()).padStart(2,'0')+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
   function rank(){return[...L.scores.entries()].map(([id,s])=>({id,name:s.name,score:s.score})).sort((a,b)=>b.score-a.score)}
   function onMsg(topic,raw){let m;try{m=JSON.parse(raw)}catch(e){return}
     const k=topic.split('/').pop();if(!m||!m.id)return;const name=String(m.name||'').slice(0,12)||'匿名';
     if(k==='join'){const isNew=!L.players.has(m.id);L.players.set(m.id,name);if(isNew)widgets.forEach(W=>{if(W.phase==='lobby')lobby(W);else count(W)})}
     if(k==='ans'){L.players.set(m.id,name);const W=L.cur;if(!W||W.phase!=='q'||m.qid!==W.qid)return;
       const q=SETS[W.set].qs[W.qi];
-      if(q.text){const t=String(m.txt||'').replace(/\s+/g,' ').trim().slice(0,60);if(!t)return;const mk=m.id+':'+(m.mid||t);if(W.seen.has(mk))return;W.seen.add(mk);const n=W.tcount.get(m.id)||0;if(n>=3)return;W.tcount.set(m.id,n+1);W.notes.push({t,name});W.answers.set(m.id,{a:[],name});wall(W);count(W);return}
+      if(q.text){const t=String(m.txt||'').replace(/\s+/g,' ').trim().slice(0,60);if(!t)return;const mk=m.id+':'+(m.mid||t);if(W.seen.has(mk))return;W.seen.add(mk);const n=W.tcount.get(m.id)||0;if(n>=3)return;W.tcount.set(m.id,n+1);W.notes.push({t,name});logA(W,q,m.id,name,t,0,null);W.answers.set(m.id,{a:[],name});wall(W);count(W);return}
       if(W.answers.has(m.id))return;
-      if(q.multi){const arr=[...new Set((Array.isArray(m.a)?m.a:[m.a]).filter(x=>Number.isInteger(x)&&x>=0&&x<q.o.length))];if(!arr.length)return;W.answers.set(m.id,{a:arr,ms:0,name});count(W);return}
-      if(!(m.a>=0&&m.a<q.o.length))return;W.answers.set(m.id,{a:m.a,ms:+m.ms||0,name});count(W)}
+      if(q.multi){const arr=[...new Set((Array.isArray(m.a)?m.a:[m.a]).filter(x=>Number.isInteger(x)&&x>=0&&x<q.o.length))];if(!arr.length)return;W.answers.set(m.id,{a:arr,ms:0,name});logA(W,q,m.id,name,arr.map(i=>q.o[i]).join('、'),0,null);count(W);return}
+      if(!(m.a>=0&&m.a<q.o.length))return;W.answers.set(m.id,{a:m.a,ms:+m.ms||0,name});logA(W,q,m.id,name,q.o[m.a],+m.ms||0,q.ok==null?null:m.a===q.ok);count(W)}
   }
   async function open(W){
     W.el.innerHTML='<p class="live-msg">連線中…</p>';
@@ -109,17 +115,17 @@
     const last=W.qi>=S.qs.length-1,p=W.el.querySelector('.live-panel');
     const top=S.poll?'':'<ol class="live-top">'+(rank().slice(0,5).map(x=>'<li><span>'+esc(x.name)+'</span><b>'+x.score+'</b></li>').join('')||'<li class="none">還沒有人得分</li>')+'</ol>';
     p.innerHTML=(S.poll?(q.text?'<div class="live-stat"><b data-notes>'+W.notes.length+'</b><span>則留言</span></div>':'<div class="live-stat"><b>'+(q.multi?W.answers.size:tally(W).reduce((a,b)=>a+b,0))+'</b><span>'+(q.multi?'人作答':'票')+'</span></div>'):'<p class="live-no">目前前五名</p>')+top+
-      (S.poll?(last?'<button class="live-btn" data-a="again">'+(S.qs.length>1?'從第 1 題重來':'重新投票')+'</button>':'<button class="live-btn" data-a="next">下一題</button>'):'<button class="live-btn" data-a="'+(last?'end':'next')+'">'+(last?'看總排名':'下一題')+'</button>')+'<p class="live-tip">答對 '+(q.ok!=null?[...W.answers.values()].filter(a=>a.a===q.ok).length+'／'+W.answers.size+' 人':'')+'</p>';
+      (S.poll?(last?'<button class="live-btn" data-a="again">'+(S.qs.length>1?'從第 1 題重來':'重新投票')+'</button>':'<button class="live-btn" data-a="next">下一題</button>'):'<button class="live-btn" data-a="'+(last?'end':'next')+'">'+(last?'看總排名':'下一題')+'</button>')+'<button class="live-dl" data-a="dl">下載作答（Excel）</button><p class="live-tip">答對 '+(q.ok!=null?[...W.answers.values()].filter(a=>a.a===q.ok).length+'／'+W.answers.size+' 人':'')+'</p>';
     if(S.poll)p.querySelector('.live-tip').textContent=q.text?'點一下留言可以從牆上拿掉。':'點選項可以手動加 1 票（右鍵減 1）。';
     bind(W);pub();
   }
   function end(W){if(MU.W===W)muStop();W.phase='end';const r=rank(),medal=['1','2','3','4','5'];
-    W.el.innerHTML='<div class="live-end"><p class="live-t">總排名</p><ol class="live-top big">'+(r.slice(0,5).map((x,i)=>'<li><em>'+medal[i]+'</em><span>'+esc(x.name)+'</span><b>'+x.score+'</b></li>').join('')||'<li class="none">沒有人作答</li>')+'</ol><div class="live-row"><span class="muted">共 '+L.players.size+' 人參加。手機上會看到自己的名次。</span><button class="pill" data-a="restart">再玩一次</button></div></div>';
+    W.el.innerHTML='<div class="live-end"><p class="live-t">總排名</p><ol class="live-top big">'+(r.slice(0,5).map((x,i)=>'<li><em>'+medal[i]+'</em><span>'+esc(x.name)+'</span><b>'+x.score+'</b></li>').join('')||'<li class="none">沒有人作答</li>')+'</ol><div class="live-row"><span class="muted">共 '+L.players.size+' 人參加。手機上會看到自己的名次。</span><button class="pill" data-a="dl">下載作答（Excel）</button><button class="pill" data-a="restart">再玩一次</button></div></div>';
     bind(W);pub();
   }
   function bind(W){
     W.el.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{b.blur();const a=b.dataset.a;
-      if(a==='open')open(W);else if(a==='start'||a==='again')ask(W,0);else if(a==='reveal')reveal(W);else if(a==='next')ask(W,W.qi+1);else if(a==='end')end(W);
+      if(a==='open')open(W);else if(a==='start'||a==='again')ask(W,0);else if(a==='reveal')reveal(W);else if(a==='next')ask(W,W.qi+1);else if(a==='end')end(W);else if(a==='dl')csvDl();
       else if(a==='restart'){L.rd++;L.scores.clear();W.scored={};lobby(W);L.cur=W;pub()}}));
     W.el.querySelectorAll('.live-opt').forEach(b=>{const add=d=>{const S=SETS[W.set];if(!(S.poll||W.phase==='reveal'))return;const i=+b.dataset.o;W.manual[i]=Math.max(0,(W.manual[i]||0)+d);bars(W)};
       b.addEventListener('click',()=>{b.blur();add(1)});b.addEventListener('contextmenu',e=>{e.preventDefault();add(-1)})});

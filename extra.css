@@ -313,3 +313,9 @@ body.scroll .live-wall{grid-template-columns:minmax(0,1fr)}
 .live-music .lm-side{display:flex;flex-direction:column;gap:6px;min-width:0}
 
 .live-music .lm-vol{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800}.live-music .lm-vol input{width:110px;accent-color:var(--ink)}.live-music .lm-vol b{font-family:var(--f-display);width:24px;text-align:right}
+
+.live-dl{margin-top:8px;font:800 13px/1 var(--f-body);background:none;border:1.5px solid var(--ink);border-radius:99px;padding:7px 12px;cursor:pointer}.live-dl:hover{background:var(--ink);color:#fff}
+.vsub{display:flex;align-items:flex-start;gap:12px;margin-top:10px;min-height:64px;background:#141518;color:#fff;border-radius:14px;padding:12px 16px}
+.vsub-x{margin:0;flex:1;font:700 clamp(18px,1.9vw,30px)/1.45 var(--f-body);letter-spacing:.02em}
+.vsub-t{flex:none;font:800 13px/1 var(--f-body);background:#fff;color:#141518;border:0;border-radius:99px;padding:8px 12px;cursor:pointer;margin-top:4px}
+.vsub.off .vsub-x{visibility:hidden}.vsub.off{min-height:0}
