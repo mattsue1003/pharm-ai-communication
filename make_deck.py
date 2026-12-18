@@ -131,6 +131,7 @@ A(f'''<section class="slide cover" data-title="封面">
   </div>
   <div class="coverqrs">
   <div class="coverqr"><img src="img/qr-deck.svg" alt="掃描開啟本網頁型簡報"><span><b>帶走簡報</b>mattsue1003.github.io/pharm-ai-communication</span></div>
+  <a class="pill pdfbtn" href="pharm-ai-communication-handout.pdf" target="_blank" rel="noopener">下載 PDF 講義 ↓</a>
   </div>
   </div>
 </section>''')
@@ -151,10 +152,10 @@ A(S('今天的地圖', '今天的地圖　09:00–11:50', 'amber', '兩堂課：
 <div class="brk">休息 10 分鐘　10:20–10:30</div>
 <div class="brk">第二堂　溝通技巧提升　10:30–11:50</div>
 <a href="#@暖身投票：誰最難溝通"><span class="no" style="--c:var(--mag)">9</span><span><strong>為什麼說了，對方沒聽進去</strong><small>投票、病人記得多少、一個迷思</small></span><em>12′</em></a>
-<a href="#@五把鑰匙"><span class="no" style="--c:var(--blue)">10</span><span><strong>五把鑰匙</strong><small>聽、白話、確認、同理、引導，每把都有演練</small></span><em>30′</em></a>
+<a href="#@五把鑰匙"><span class="no" style="--c:var(--blue)">10</span><span><strong>五把鑰匙</strong><small>聽、白話、確認、同理、引導（動機式晤談）</small></span><em>30′</em></a>
 <a href="#@高齡與聽力不好的病人"><span class="no" style="--c:var(--green)">11</span><span><strong>高齡、聽力不好、失智</strong><small>職能治療師的現場做法</small></span><em>8′</em></a>
-<a href="#@跨團隊：SBAR 疑義照會"><span class="no" style="--c:var(--ink)">12</span><span><strong>跨團隊與帶教</strong><small>SBAR、CUS、一分鐘教學法</small></span><em>15′</em></a>
-<a href="#@用 AI 練溝通：扮演病人"><span class="no" style="--c:var(--sky)">13</span><span><strong>用 AI 練溝通</strong><small>扮演病人、當教練、改寫衛教</small></span><em>8′</em></a>
+<a href="#@跨團隊：SBAR 疑義照會"><span class="no" style="--c:var(--ink)">12</span><span><strong>跨團隊、職場與客戶</strong><small>SBAR、CUS、帶教、職場三個方向、客訴、設界線</small></span><em>15′</em></a>
+<a href="#@用 AI 練溝通：扮演病人"><span class="no" style="--c:var(--sky)">13</span><span><strong>用 AI 練溝通</strong><small>ChatGPT 與 Gemini 語音、四個練習劇本、改寫衛教</small></span><em>8′</em></a>
 <a href="#@第二堂測驗"><span class="no dk" style="--c:var(--lime)">14</span><span><strong>情境演練、測驗、帶走清單</strong><small>明天上班就能用</small></span><em>7′</em></a>
 </nav>'''))
 
@@ -712,6 +713,27 @@ A(S('對話對照：勸說與引導', '對話對照　不想吃降血壓藥的�
   </div>
   ''' + note('sky', '三個字提醒自己', '<b>不勸</b>：不急著糾正。<b>不嚇</b>：恐嚇只有短期效果。<b>先問</b>：「我可以分享一個資訊嗎？」得到同意再說。')))
 
+A(S('動機式晤談：四個任務與給資訊三步驟', '鑰匙⑤　引導　動機式晤談 Motivational Interviewing', 'sky', '動機式晤談：讓他說出自己想改變的理由',
+    '''  <div class="cols" style="--n:2;grid-template-columns:minmax(0,6fr) minmax(0,5fr)">
+    <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+      <div class="box rule row" style="--c:var(--blue)"><i>1</i><div><h3>投入：先建立關係</h3><p>「最近吃藥這件事，最讓您困擾的是什麼？」</p></div></div>
+      <div class="box rule row" style="--c:var(--green)"><i>2</i><div><h3>聚焦：一起選一個方向</h3><p>「今天有幾件事可以談，您想先從哪一件開始？」</p></div></div>
+      <div class="box rule row" style="--c:var(--amber)"><i>3</i><div><h3>喚起：引出他自己的理由</h3><p>「如果血壓穩定了，您的生活會有什麼不一樣？」</p></div></div>
+      <div class="box rule row" style="--c:var(--mag)"><i>4</i><div><h3>規劃：訂一個做得到的下一步</h3><p>「您覺得第一步可以從哪裡開始？」</p></div></div>
+      ''' + note('sky', '四種態度', '<b>夥伴</b>：一起想，不替他想。<b>接納</b>：要不要做由他決定。<b>慈悲</b>：在意他過得好不好。<b>賦能</b>：答案多半在他身上。') + '''
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="box" style="gap:8px"><h3 style="font-size:22px">藥師一定要給資訊：用「問、給、問」</h3>
+        <ul class="keys" style="--c:var(--sky)">
+          <li><i>問</i><span><b>先問他知道什麼</b>：「關於這顆血壓藥，您已經知道哪些？」</span></li>
+          <li><i>給</i><span><b>得到同意再給</b>：「我可以補充一個重點嗎？」簡短、中性、不下命令。</span></li>
+          <li><i>問</i><span><b>再問他的想法</b>：「聽完之後，您覺得哪個做法比較適合您？」</span></li>
+        </ul></div>
+      ''' + tl('motivational-interviewing', '動機式晤談實務指南', '我整理的完整教案：核心技巧、改變語言、各職類對話示範、練習題、影片與研究證據、口袋卡。', 'https://mattsue1003.github.io/motivational-interviewing/', 'sky', '開啟教案', big=True) + '''
+    </div>
+  </div>
+  <p class="src">Miller WR, Rollnick S. Motivational Interviewing: Helping People Change and Grow. 4th ed. Guilford Press; 2023.</p>'''))
+
 A(S('高齡與聽力不好的病人', '特別情境　高齡、聽力不好', 'green', '阿公聽不清楚：不要喊，換個方式講',
     '''  <div class="cols six" style="--n:3">
     <div class="box rule" style="--c:var(--green)"><i>1</i><h3>面對面，讓他看到嘴型</h3><p>走到他前面再開口。隔著櫃台玻璃和口罩，他只收到一半的訊息。</p></div>
@@ -774,6 +796,53 @@ A(S('帶教回饋：一分鐘教學法', '帶教　實習生與新進藥師', 'b
   ''' + note('blue', '為什麼有效', '先讓他說，你才知道他卡在哪裡。稱讚要具體到「哪一個動作」，修正一次只給一個。五步驟走完不到兩分鐘，在櫃台旁邊就能做。') + '''
   <p class="src">Neher JO, Gordon KC, Meyer B, Stevens N. A five-step "microskills" model of clinical teaching. J Am Board Fam Pract 1992;5:419–424.</p>'''))
 
+A(S('職場溝通：對上、對同事、對新人', '職場溝通　三個方向', 'blue', '職場溝通：對象不同，開口的第一句也不同',
+    '''  <div class="cols" style="--n:3">
+    <div class="box rule tall" style="--c:var(--ink)"><i>上</i><h3>對主管：先講結論，帶選項</h3><p>主管時間少。先講結論和你要他決定什麼，再補原因。帶兩個方案去，不要只帶問題。</p><p class="say">「結論是下週的盤點需要多一個人。有兩個做法：A 調班、B 延後一天。我建議 A，您看可以嗎？」</p></div>
+    <div class="box rule tall" style="--c:var(--blue)"><i>平</i><h3>對同事：講事實，不講人</h3><p>DESC 四句：描述事實、說出影響、提出具體請求、講好處。不用「你每次都…」。</p><p class="say">「這週有三次交班單沒寫管制藥數量（事實），我接班要重點一次（影響）。可以交班前先填嗎（請求）？這樣我們都能準時下班（好處）。」</p></div>
+    <div class="box rule tall" style="--c:var(--green)"><i>下</i><h3>對新人：先問再教，一次一件</h3><p>先問他怎麼想，再教一個通則；稱讚講到「哪一個動作」，修正一次只給一個。</p><p class="say">「這張處方你覺得哪裡要注意？…你有去查檢驗值，這步很好。下次多核對一次體重。」</p></div>
+  </div>
+  ''' + note('blue', '共同的底', '三個方向用的還是那五把鑰匙：先聽、講白話、請對方說一次他聽到的、接住情緒、讓對方自己說出理由。DESC 出自 TeamSTEPPS 團隊溝通工具。')))
+
+A(S('對客戶：抱怨與不合理要求', '對客戶　櫃台、社區藥局、電話', 'amber', '對客戶：抱怨先接住，做不到的事清楚說',
+    '''  <div class="vs">
+    <div class="good" style="--c:var(--amber)"><h3>抱怨：四步驟</h3>
+      <p class="bub me"><small>1 聽完</small>不打斷、不急著解釋。「您說，我在聽。」</p>
+      <p class="bub me"><small>2 接情緒</small>「等這麼久又拿不到藥，換作是我也會生氣。」</p>
+      <p class="bub me"><small>3 問需求</small>「您現在最需要我先處理哪一件？」</p>
+      <p class="bub me"><small>4 給做得到的</small>「我現在先幫您確認庫存，五分鐘內回覆您。」說到要做到。</p>
+      <p class="why">道歉是為了「讓您有不好的感受」，不代表承認全部的指責。</p></div>
+    <div class="good"><h3>不合理要求：理解＋界線＋替代</h3>
+      <p class="bub pt"><small>客人</small>我以前都吃這個，沒有處方箋你就先賣我啦！</p>
+      <p class="bub me"><small>理解</small>您吃習慣了，臨時沒藥一定很急。</p>
+      <p class="bub me"><small>界線</small>這個藥依規定一定要有處方箋，我不能直接給您。</p>
+      <p class="bub me"><small>替代</small>我可以幫您查附近今天有門診的診所，或是先看您手上還剩幾天的量。</p>
+      <p class="why">「不行」只說一次、說清楚，不用一直道歉；把力氣放在替代方案。</p></div>
+  </div>
+  ''' + note('amber', '對方開始罵人、威脅時', '先保護自己：拉開距離、請同事或主管到場、依單位的暴力事件流程處理並留下紀錄。服務不包含忍受辱罵。')))
+
+A(S('避免被情緒操控：設界線', '保護自己　避免被 PUA', 'mag', '避免被 PUA：先認出來，再用四句話設界線',
+    '''  <div class="cols" style="--n:2;grid-template-columns:minmax(0,5fr) minmax(0,6fr)">
+    <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+      <div class="box rule row" style="--c:var(--mag)"><i>1</i><div><h3>否定你這個人</h3><p>「這麼簡單都不會，你到底怎麼畢業的？」</p></div></div>
+      <div class="box rule row" style="--c:var(--amber)"><i>2</i><div><h3>情緒勒索</h3><p>「你不幫忙代班，就是不顧整個團隊。」</p></div></div>
+      <div class="box rule row" style="--c:var(--blue)"><i>3</i><div><h3>讓你懷疑自己</h3><p>「我從來沒這樣說過，是你自己記錯。」</p></div></div>
+      <div class="box rule row" style="--c:var(--ink)"><i>4</i><div><h3>孤立你</h3><p>「別人都沒意見，只有你問題最多。」</p></div></div>
+      ''' + note('green', '嚴格不等於操控', '好的回饋針對<b>行為</b>，告訴你怎麼改。操控針對<b>人</b>，讓你覺得自己很糟、不敢拒絕。') + '''
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+      <div class="box" style="gap:8px"><h3 style="font-size:22px">四句話設界線</h3>
+        <ul class="keys" style="--c:var(--mag)">
+          <li><i>停</i><span><b>不當場答應</b>：「我需要想一下，下午三點前回覆你。」</span></li>
+          <li><i>事</i><span><b>把話拉回事實</b>：「我想知道具體是哪一筆做錯了，我來改。」</span></li>
+          <li><i>界</i><span><b>說出界線</b>：「工作上的錯我會改，但請不要用這種方式說我。」</span></li>
+          <li><i>重</i><span><b>平靜地重複</b>：對方繼續施壓，就把同一句再說一次，不用找新理由。</span></li>
+        </ul></div>
+      ''' + note('mag', '留紀錄、找第三人', '時間、地點、原話、在場的人，當天記下來。找信任的主管、人資，或單位的職場不法侵害申訴管道。這不是你一個人該吞下來的事。') + '''
+      ''' + note('sky', '可以先跟 AI 練', '設界線的句子第一次說出口最難。下兩頁有劇本，請 AI 扮演愛貶低人的同事，讓你先練到說得出口。') + '''
+    </div>
+  </div>'''))
+
 A(S('用 AI 練溝通：扮演病人', '兩堂課接起來　用 AI 練溝通', 'sky', '請 ChatGPT 扮演病人：先在 AI 身上練，再上櫃台',
     '''  <div class="cols" style="--n:2;grid-template-columns:minmax(0,5fr) minmax(0,6fr)">
     <figure class="shot" style="margin:0;height:100%"><div class="frame"><img src="img/v02_gpt_voice.jpg" alt="ChatGPT 語音對話按鈕"></div><figcaption><span>ChatGPT 輸入框右邊的圓形按鈕＝語音對話，像講電話一樣一來一往</span></figcaption></figure>
@@ -786,6 +855,39 @@ A(S('用 AI 練溝通：扮演病人', '兩堂課接起來　用 AI 練溝通', 
       ''' + note('mag', '記得', '角色用虛構的，不要拿真實病人的資料當劇本。AI 的評分是參考，最後由帶教藥師給回饋。') + '''
     </div>
   </div>'''))
+
+A(S('AI 語音練習：ChatGPT 與 Gemini', '用 AI 練溝通　語音對話怎麼開', 'sky', 'AI 語音練習：像講電話一樣，練到說得出口',
+    '''  <div class="cols" style="--n:2;grid-template-columns:minmax(0,6fr) minmax(0,5fr)">
+    <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+      <div class="box rule row" style="--c:var(--ink)"><i>1</i><div><h3>先用文字貼上角色設定</h3><p>下一頁的劇本整段貼進對話框送出，AI 會先確認角色。</p></div></div>
+      <div class="box rule row" style="--c:var(--green)"><i>2</i><div><h3>ChatGPT：按語音對話按鈕</h3><p>輸入框右邊的圓形按鈕。手機 App 最順，電腦網頁版也可以。</p></div></div>
+      <div class="box rule row" style="--c:var(--blue)"><i>3</i><div><h3>Gemini：按 Live 按鈕</h3><p>輸入框右邊的 Live（即時語音）。在同一個對話裡開，角色設定才會帶過去。</p></div></div>
+      <div class="box rule row" style="--c:var(--amber)"><i>4</i><div><h3>練 3–5 分鐘，說「練習結束」</h3><p>AI 會跳出角色給回饋。同一個情境再練一次，換一種說法試試看。</p></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      ''' + tl('t-chatgpt', 'ChatGPT', 'chatgpt.com　語音對話', 'https://chatgpt.com/', 'green', '開啟 ChatGPT') + '''
+      ''' + tl('t-gemini', 'Gemini', 'gemini.google.com　Live 即時語音', 'https://gemini.google.com/', 'blue', '開啟 Gemini') + '''
+      ''' + note('sky', '為什麼用語音', '打字可以慢慢想，真實對話不行。語音逼你當下回應，才練得到語氣、停頓和第一句話。') + '''
+      ''' + note('mag', '記得', '角色用虛構的，不放真實病人、同事的姓名和細節。語音按鈕找不到時，先確認 App 已更新、麥克風權限有開。') + '''
+    </div>
+  </div>'''))
+
+A(S('四個練習劇本：複製就能練', '用 AI 練溝通　ChatGPT、Gemini 都能用', 'sky', '四個練習劇本：職場、客戶、失智長者、設界線',
+    '''  <div class="cols p4" style="--n:2">
+    ''' + P('職場・跟主管提不同意見', '''請扮演我的主管，跟我練習溝通。角色：藥劑科主任，很忙、講話快，習慣先否決再說。情境：我想提議調整夜班交班流程。
+規則：一次只說 1–2 句，等我回應。我有先講結論、帶方案，你才慢慢願意聽。
+我說「練習結束」時跳出角色，告訴我：結論夠不夠快、有沒有給選項、哪一句可以更好。''') + '''
+    ''' + P('客戶・沒有處方箋堅持要買藥', '''請扮演社區藥局的客人，跟我練習。角色：60 歲陳先生，慢性病藥吃完了、沒空回診，堅持要我先賣他處方藥，越講越大聲。
+規則：一次只說 1–2 句。我有接住你的情緒、清楚說明不行、並給替代做法，你才慢慢接受。
+我說「練習結束」時跳出角色，依「同理、界線清楚、替代方案」各給 1–5 分和一句建議。''') + '''
+    ''' + P('失智長者・重複問、不肯吃藥', '''請扮演一位失智的長輩，跟我練習。角色：82 歲王奶奶，中度失智，堅持「我已經吃過藥了」，每隔幾句就問「我女兒什麼時候來」，被糾正會生氣。
+規則：一次只說 1 句，用長輩的口氣。我如果爭辯或糾正你，你就更抗拒；我接住情緒、一次只給一個動作，你才願意配合。
+我說「練習結束」時跳出角色，告訴我哪一句讓你安心、哪一句讓你想抗拒。''') + '''
+    ''' + P('設界線・愛貶低人的資深同事', '''請扮演一位資深同事，跟我練習設界線。角色：年資 20 年，習慣當眾說「這麼簡單都不會」，被回應時會說「我是為你好」「開不起玩笑」。
+規則：一次只說 1–2 句，持續施壓三輪。我能平靜地講事實、說出界線、重複同一句而不道歉，你才收斂。
+我說「練習結束」時跳出角色，告訴我：哪一句界線最清楚、哪裡我又退讓或過度解釋了。''') + '''
+  </div>
+  ''' + note('amber', '怎麼用', '挑一個最像你現在遇到的情境，把角色改成虛構版本，先練三輪。AI 的評分是參考，練的是「說得出口」。失智情境可搭配前面的失智溝通紙偶劇場一起看。')))
 
 A(S('用 AI 改寫衛教：白話、長者版', '兩堂課接起來　AI 幫你白話', 'amber', '同一份衛教內容，請 AI 改成三個版本',
     '''  <div class="cols" style="--n:2">

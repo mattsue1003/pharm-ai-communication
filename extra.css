@@ -216,3 +216,21 @@ a.box{transition:border-color .2s}a.box:hover{border-color:var(--ink)}
   .tls,.ai3.ai4{grid-template-columns:minmax(0,1fr)!important;max-height:none}.tl.big img{width:96px;height:96px}
 }
 .live-q.lp .live-t{display:none}
+
+/* ── 第二堂追加頁 ── */
+.slide[data-title^="動機式晤談：四個"] .box.rule.row,.slide[data-title^="避免被情緒"] .box.rule.row,.slide[data-title^="AI 語音練習"] .box.rule.row{padding:8px 18px}
+.slide[data-title^="動機式晤談：四個"] .box.rule.row p,.slide[data-title^="避免被情緒"] .box.rule.row p,.slide[data-title^="AI 語音練習"] .box.rule.row p{font-size:17px;line-height:1.5}
+.slide[data-title^="動機式晤談：四個"] .box.rule.row h3,.slide[data-title^="避免被情緒"] .box.rule.row h3,.slide[data-title^="AI 語音練習"] .box.rule.row h3{font-size:21px}
+.slide[data-title^="動機式晤談：四個"] .keys,.slide[data-title^="避免被情緒"] .keys{font-size:16.5px;gap:8px}
+.slide[data-title^="動機式晤談：四個"] .tl.big{padding:12px 18px}.slide[data-title^="動機式晤談：四個"] .tl.big img{width:108px;height:108px}.slide[data-title^="動機式晤談：四個"] .tl.big b{font-size:22px}.slide[data-title^="動機式晤談：四個"] .tl.big small{font-size:15px}
+.slide[data-title^="職場溝通"] .box.rule.tall p{font-size:17.5px}.slide[data-title^="職場溝通"] .box.rule.tall .say{font-size:16px}
+.slide[data-title^="對客戶"] .bub{font-size:17px}.slide[data-title^="對客戶"] .vs .good[style]{background:color-mix(in srgb,var(--amber) 10%,var(--paper));border-color:color-mix(in srgb,var(--amber) 40%,var(--paper))}
+.slide[data-title^="對客戶"] .vs .good[style] h3{color:color-mix(in srgb,var(--amber) 70%,var(--ink))}
+.cols.p4 .prompt{font-size:14.5px;line-height:1.55}
+.slide[data-title^="對客戶"] .vs>div{padding:14px 20px;gap:7px}
+.slide[data-title^="對客戶"] .bub{font-size:16px;line-height:1.45;padding:6px 14px}
+.slide[data-title^="對客戶"] .vs .why{font-size:15.5px;margin:0}.slide[data-title^="對客戶"] .vs h3{font-size:22px}
+.slide[data-title^="職場溝通"] .box.rule.tall h3{font-size:23px}
+.cols.p4 .prompt{font-size:15.5px}
+.pdfbtn{text-decoration:none;color:var(--ink);text-align:center;background:var(--paper);font-size:15px!important;padding:8px 16px!important}
+.coverqrs{display:flex;flex-direction:column;gap:12px;align-items:stretch}
