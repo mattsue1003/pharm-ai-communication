@@ -706,6 +706,23 @@ A(S('暖身投票：誰最難溝通', '暖身投票　同一個 QR，手機直�
     live('hard', '即時投票', '投完請在聊天室補一句「難在哪裡」。等一下的五把鑰匙，會對著大家寫的情況來講。', [
         {'t': '工作上，你覺得誰最難溝通？', 'o': ['病人', '家屬', '醫師', '護理師', '藥局同事', '學生、新人'], 'ok': None}], poll=True)))
 
+RPG = 'https://mattsue1003.github.io/pharm-talk-rpg/'
+A('''<section class="slide" data-title="一邊玩一邊學：窗口前的那一句">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>互動故事　大家一起選，聊天室打 A、B、C</div>
+  <h2>窗口前的那一句：你是藥師小安，你會怎麼說？</h2>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,7fr) minmax(0,4fr)">
+    <a class="work" href="''' + RPG + '''" target="_blank" rel="noopener" style="height:100%"><div class="ph" style="flex:1"><img src="img/ex/pharm-talk-rpg.jpg" alt="藥師溝通互動故事畫面：林先生在領藥窗口生氣" loading="lazy"></div><div class="t">mattsue1003.github.io/pharm-talk-rpg</div></a>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      ''' + qrcard('pharm-talk-rpg', '掃描自己玩', '開啟互動故事', 'var(--blue)', RPG) + '''
+      <ul class="keys" style="--c:var(--blue)">
+        <li><i>1</i><span><b>主線六章</b>：生氣的家屬、聽不清楚的阿嬤、不想吃藥、打給醫師、交班</span></li>
+        <li><i>2</i><span><b>每個選項</b>：講師停下來，聊天室打 A、B、C，再看建議卡</span></li>
+        <li><i>3</i><span><b>四段支線</b>：失智長輩、設界線、帶教、電話衛教</span></li>
+      </ul>
+    </div>
+  </div>
+</section>''')
+
 A(S('病人記得多少', '為什麼說了，對方沒聽進去', 'blue', '我們講得很清楚，病人走出藥局還記得多少？',
     '''  <div class="cols" style="--n:2;grid-template-columns:minmax(0,5fr) minmax(0,6fr)">
     <div class="box bigstat">
@@ -1265,7 +1282,7 @@ def qr(path, url):
 qr('img/qr-deck.svg', URL)
 for k, u in QRS.items():
     qr(f'img/qr/{k}.svg', u)
-for slug in ['dementia-talk', 'ltc-deid-workbench', 'slide-asset-library', 'web-slide-templates', 'web-slide-studio', 'health-check-popup-book', 'walking-aids-guide', 'depression-care-onepage', 'essential-oil-special-kids', 'winter-smartwatch-exercise', 'dementia-assess-rehab', 'ohs-caregiver-safety', 'xileyuan-dementia-exercise', 'disability-daily-support', 'miaoli-icope-share']:
+for slug in ['pharm-talk-rpg', 'dementia-talk', 'ltc-deid-workbench', 'slide-asset-library', 'web-slide-templates', 'web-slide-studio', 'health-check-popup-book', 'walking-aids-guide', 'depression-care-onepage', 'essential-oil-special-kids', 'winter-smartwatch-exercise', 'dementia-assess-rehab', 'ohs-caregiver-safety', 'xileyuan-dementia-exercise', 'disability-daily-support', 'miaoli-icope-share']:
     qr(f'img/qr/{slug}.svg', f'https://mattsue1003.github.io/{slug}/')
 
 # ── 只留用到的圖 ──
