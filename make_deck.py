@@ -358,47 +358,64 @@ A(S('互動設計：問、玩、做', '互動簡報設計　原則', 'amber', '�
   </div>
   ''' + note('amber', '怎麼排進 20 分鐘', '開場<b>問</b>一題 → 講 5 分鐘 → <b>玩</b>一個小遊戲 → 講 5 分鐘 → 當場<b>做</b>一次 → 收尾再<b>問</b>同一題。前後同一題，學員自己看得到進步。')))
 
+def lt(items, c='blue', cols=2):
+    return f'<div class="ltg" style="--c:var(--{c});--cols:{cols}">' + ''.join(f'<div class="lti"><i>{k}</i><span>{t}</span></div>' for k, t in items) + '</div>'
+
+
+def ans(text, c='mag'):
+    return flip('公布答案', text, c, '點一下公布答案')
+
+
+def chat(t):
+    return f'<p class="chatcue"><b>聊天室這樣打</b>{t}</p>'
+
+
 A(S('四大機制：藥學版', '互動簡報設計　四大機制', 'green', '四個機制，任何藥學內容都能變成遊戲',
-    '''  <div class="mech">
-    <div class="box" style="--c:var(--mag)"><h3>配對</h3><p>把兩樣有關係的東西連起來。</p><p class="ig"><b>藥學例</b>：藥名與適應症、縮寫與白話、副作用與處理方式、看似聽似藥品找不同。</p><p class="say">「這個縮寫，病人聽到的應該是哪一句？」</p></div>
-    <div class="box" style="--c:var(--blue)"><h3>排序</h3><p>把步驟或大小排出先後。</p><p class="ig"><b>藥學例</b>：吸入器操作步驟、胰島素注射流程、調劑覆核流程、處理給藥異常的順序。</p><p class="say">「這五個步驟，哪一個先？」</p></div>
-    <div class="box" style="--c:var(--amber)"><h3>組合</h3><p>把零件拼成完整的一份，或從一份裡找出錯。</p><p class="ig"><b>藥學例</b>：處方找錯、把衛教重點拼成一張單張、把 SBAR 四段拼成一通電話。</p><p class="say">「這張處方有三個地方要確認，找得到嗎？」</p></div>
-    <div class="box" style="--c:var(--green)"><h3>線索</h3><p>提示一個一個給，越早猜到越厲害。</p><p class="ig"><b>藥學例</b>：猜藥品、猜交互作用、案例一步一步揭露，猜下一步要問什麼。</p><p class="say">「第一個提示：我是一種果汁。」</p></div>
+    """  <div class="mech">
+    <div class="box" style="--c:var(--mag)"><h3>配對</h3><p>從選項裡挑出對的：單選、多選。</p><p class="ig"><b>藥學例</b>：哪一顆不能磨粉、哪些是低血糖症狀、哪一句是回示教。</p></div>
+    <div class="box" style="--c:var(--amber)"><h3>組合</h3><p>左邊配右邊，或用聯想把兩樣東西連起來。</p><p class="ig"><b>藥學例</b>：縮寫配白話、藥品配衛教重點、看似聽似藥品。</p></div>
+    <div class="box" style="--c:var(--blue)"><h3>排序</h3><p>排出先後順序或流程。</p><p class="ig"><b>藥學例</b>：吸入器步驟、胰島素筆注射、SBAR、給藥異常處理。</p></div>
+    <div class="box" style="--c:var(--green)"><h3>線索</h3><p>提示一個一個給，越早猜到越厲害。</p><p class="ig"><b>藥學例</b>：猜藥品、猜交互作用、案例一步一步揭露。</p></div>
   </div>
-  ''' + note('green', '接下來三頁一起玩', '排序、配對、線索各示範一次。都是這份簡報裡的小按鈕，請在聊天室回答，講師照大家的答案按。')))
+  """ + note('green', '線上課怎麼互動', '每一題都有<b>數字或英文字母</b>：學員在聊天室打「B」「ACD」「1C 2A」或開麥克風說出來，講師看答案再按公布。接下來每個機制各玩兩題。')))
 
-A(S('示範① 排序：吸入器步驟', '一起玩①　排序　聊天室打你覺得的下一步', 'blue', '定量噴霧吸入器（MDI）：請排出正確順序',
-    '''  <div class="sortg" data-sort>
-    <div class="pool">
-      <button data-n="3">含住吸嘴，開始慢慢吸氣的同時按壓一下</button>
-      <button data-n="5">使用類固醇吸入劑後漱口</button>
-      <button data-n="1">打開蓋子，上下搖勻</button>
-      <button data-n="4">閉氣約 10 秒，再慢慢吐氣</button>
-      <button data-n="2">先把氣慢慢吐乾淨</button>
-    </div>
-    <ol class="slots"><li class="ph">點左邊的步驟，從第 1 步開始排</li></ol>
-  </div>
-  ''' + note('blue', '設計重點', '點錯會晃一下、不扣分，學員敢猜。五個步驟剛好：太少沒挑戰，太多會亂。實際操作細節依各產品仿單為準。')))
+A(S('配對① 單選：哪一顆不能磨粉？', '一起玩　配對①　單選　聊天室打一個字母', 'mag', '阿伯吞不下藥，家屬問能不能磨粉。哪一顆不能磨？',
+    """  """ + lt([('A', '普拿疼（一般錠）'), ('B', '標示 SR／XL 的緩釋錠'), ('C', '維他命 B 群（一般錠）'), ('D', '胃乳片（咀嚼錠）')], 'mag', 2) + chat('打一個字母，例如「A」') + """
+  <div style="display:grid;grid-template-columns:1fr;gap:10px;flex:none">""" + ans('<b style="font-size:30px">B　緩釋錠</b><br>磨碎會讓一整天的藥量一次釋放，可能過量。腸溶錠也不能磨。不確定就問藥師、看仿單。') + """</div>"""))
 
-A(S('示範② 配對：縮寫變白話', '一起玩②　配對　先點左邊，再點右邊', 'mag', '處方上的縮寫，病人應該聽到哪一句？',
-    '''  <div class="matchg" data-match>
-    <div class="l">
-      <button data-k="a">QD</button><button data-k="b">TID</button><button data-k="c">AC</button><button data-k="d">HS</button><button data-k="e">PRN</button>
-    </div>
-    <div class="r">
-      <button data-k="d">睡覺前吃</button><button data-k="a">一天吃一次，每天固定同一個時間</button><button data-k="e">不舒服的時候才吃，沒有症狀不用吃</button><button data-k="c">吃飯前吃</button><button data-k="b">一天吃三次，早上、中午、晚上各一次</button>
-    </div>
-  </div>
-  ''' + note('mag', '設計重點', '配對完順便帶出第二堂的重點：我們習慣的縮寫，病人一個都聽不懂。互動本身就是教學內容。')))
+A(S('配對② 多選：低血糖會怎樣？', '一起玩　配對②　多選　聊天室打所有對的字母', 'mag', '哪些是低血糖常見的症狀？（可複選）',
+    """  """ + lt([('A', '冒冷汗'), ('B', '手發抖'), ('C', '一直想上廁所'), ('D', '心跳變快'), ('E', '很口渴'), ('F', '頭暈、注意力不集中')], 'mag', 3) + chat('打所有你覺得對的字母，例如「ACE」') + """
+  <div style="display:grid;grid-template-columns:1fr;gap:10px;flex:none">""" + ans('<b style="font-size:30px">A、B、D、F</b><br>頻尿、口渴比較像<b>高</b>血糖。多選題的好處：大家答案不一樣，剛好可以討論。') + """</div>"""))
 
-A(S('示範③ 線索：猜猜我是誰', '一起玩③　線索　猜到的人在聊天室打答案', 'green', '提示一個一個開：最早猜到的人最厲害',
-    '''  <div class="flips big" style="--n:4;--mh:400px">
-    ''' + flip('提示 1', '我是早餐店、便利商店都買得到的一種<b>果汁</b>。', 'green', '點一下開提示') + '''
-    ''' + flip('提示 2', '我的味道<b>酸酸苦苦</b>，有人愛、有人怕。', 'amber', '點一下開提示') + '''
-    ''' + flip('提示 3', '我會抑制腸道的 <b>CYP3A4</b>，讓某些藥在血中的濃度升高。', 'blue', '點一下開提示') + '''
-    ''' + flip('答案', '<b style="font-size:30px">葡萄柚汁</b><br>部分降血脂藥、鈣離子阻斷劑等，服藥期間要提醒病人避開。', 'mag', '點一下公布答案') + '''
+A(S('組合① 左配右：縮寫變白話', '一起玩　組合①　左邊配右邊　聊天室打數字＋字母', 'amber', '處方上的縮寫，病人應該聽到哪一句？',
+    """  <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:18px;flex:1">
+    """ + lt([('1', 'QD'), ('2', 'TID'), ('3', 'AC'), ('4', 'HS'), ('5', 'PRN')], 'amber', 1) + lt([('A', '睡覺前吃'), ('B', '一天吃三次'), ('C', '不舒服的時候才吃'), ('D', '一天吃一次，每天固定時間'), ('E', '吃飯前吃')], 'blue', 1) + """
   </div>
-  ''' + note('green', '設計重點', '提示從「人人都知道」排到「專業才知道」。前面讓所有人都敢猜，後面讓專業的人有成就感。同一招可以用在猜藥品、猜副作用、猜案例診斷。')))
+  """ + chat('打數字配字母，例如「1A 2C 3B…」') + ans('<b style="font-size:26px">1D　2B　3E　4A　5C</b><br>我們習慣的縮寫，病人一個都聽不懂：互動本身就是教學內容。', 'amber')))
+
+A(S('組合② 聯想：這個藥，要提醒什麼？', '一起玩　組合②　聯想　聊天室打數字＋字母', 'amber', '看到藥名，你第一個想到要提醒病人什麼？',
+    """  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;flex:1">
+    """ + lt([('1', 'Warfarin（抗凝血）'), ('2', 'Metformin（降血糖）'), ('3', 'ACE 抑制劑（降血壓）'), ('4', 'Statin（降血脂）')], 'amber', 1) + lt([('A', '可能會乾咳'), ('B', '肌肉痠痛無力要回診'), ('C', '綠色蔬菜的量要穩定'), ('D', '隨餐吃，減少腸胃不適')], 'blue', 1) + """
+  </div>
+  """ + chat('打數字配字母，例如「1A 2B…」') + ans('<b style="font-size:26px">1C　2D　3A　4B</b><br>聯想題適合複習：一個藥名，帶出一句病人聽得懂的提醒。', 'amber')))
+
+A(S('排序① 吸入器步驟', '一起玩　排序①　操作步驟　聊天室打字母順序', 'blue', '定量噴霧吸入器（MDI）：請排出正確順序',
+    """  """ + lt([('A', '含住吸嘴，慢慢吸氣的同時按壓一下'), ('B', '用完類固醇吸入劑後漱口'), ('C', '打開蓋子，上下搖勻'), ('D', '閉氣約 10 秒，再慢慢吐氣'), ('E', '先把氣慢慢吐乾淨')], 'blue', 1) + chat('打字母順序，例如「A-B-C-D-E」') + ans('<b style="font-size:28px">C → E → A → D → B</b><br>五個步驟剛好：太少沒挑戰，太多會亂。實際細節依各產品仿單為準。', 'blue')))
+
+A(S('排序② 胰島素筆注射流程', '一起玩　排序②　先後流程　聊天室打字母順序', 'blue', '胰島素筆注射：哪一步先做？',
+    """  """ + lt([('A', '選好部位，清潔皮膚'), ('B', '裝上新針頭'), ('C', '調到要打的劑量'), ('D', '按到底後停 10 秒再拔針'), ('E', '先空打 2 單位，確認有藥滴出')], 'blue', 1) + chat('打字母順序，例如「A-B-C-D-E」') + ans('<b style="font-size:28px">B → E → C → A → D</b><br>流程題可以只打亂兩步，請大家找出「哪兩步顛倒了」，難度更高。細節依產品說明。', 'blue')))
+
+A(S('線索① 猜猜我是誰：飲料篇', '一起玩　線索①　猜到的人在聊天室打答案', 'green', '提示一個一個開：最早猜到的人最厲害',
+    """  <div class="flips big" style="--n:4;--mh:400px">
+    """ + flip('提示 1', '我是早餐店、便利商店都買得到的一種<b>果汁</b>。', 'green', '點一下開提示') + flip('提示 2', '我的味道<b>酸酸苦苦</b>，有人愛、有人怕。', 'amber', '點一下開提示') + flip('提示 3', '我會抑制腸道的 <b>CYP3A4</b>，讓某些藥在血中的濃度升高。', 'blue', '點一下開提示') + flip('答案', '<b style="font-size:30px">葡萄柚汁</b><br>部分降血脂藥、鈣離子阻斷劑等，服藥期間要提醒病人避開。', 'mag', '點一下公布答案') + """
+  </div>
+  """ + chat('打「提示幾＋你的答案」，例如「提示2：柳橙汁」')))
+
+A(S('線索② 猜猜我是誰：老藥篇', '一起玩　線索②　猜到的人在聊天室打答案', 'green', '一百多歲的老藥：你第幾個提示就猜到？',
+    """  <div class="flips big" style="--n:4;--mh:400px">
+    """ + flip('提示 1', '我已經<b>一百多歲</b>了，家裡藥箱常常有我。', 'green', '點一下開提示') + flip('提示 2', '我的祖先來自<b>柳樹皮</b>。', 'amber', '點一下開提示') + flip('提示 3', '<b>低劑量</b>的我，常用來預防心肌梗塞、中風再發。', 'blue', '點一下開提示') + flip('答案', '<b style="font-size:30px">阿斯匹靈</b><br>提醒病人：拔牙、手術前要告訴醫師；黑便要回診。', 'mag', '點一下公布答案') + """
+  </div>
+  """ + chat('打「提示幾＋你的答案」，例如「提示1：普拿疼」') + note('green', '設計重點', '提示從「人人都知道」排到「專業才知道」：前面讓大家敢猜，後面讓專業的人有成就感。')))
 
 A(S('進階範例：把機制做成一套教案', '進階範例　配對、排序、線索的完整版　掃 QR 自己玩', 'green', '同樣的機制，做成一整套可以帶活動的網頁',
     '''  <div class="tls5" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;flex:1">
@@ -481,6 +498,16 @@ A(stepper('素材庫怎麼用：挑好，複製給 AI', '面向③　素材庫�
 1. 第 1 頁封面、中間每頁一個重點、第 7 頁放一題點選作答、最後一頁帶走清單
 2. 左右鍵換頁，上方有頁碼
 內容不寫具體劑量，我會自己核對。繁體中文。''')))
+
+A(S('範例：衛教簡報（給民眾）', '範例　衛教簡報　點卡片直接開、掃 QR 帶回家', 'amber', '給民眾看的網頁簡報：一頁一個重點，字大、圖多',
+    '''  <div class="exgrid exg6" style="--m:3;max-height:600px">
+    ''' + ex('health-check-popup-book', '翻開健康這本書', '成人健檢：立體書翻頁') + ex('walking-aids-guide', '走路輔具怎麼選', '輔具比較：水彩插畫＋出處') + ex('depression-care-onepage', '看見憂鬱，接住一個人', '一頁式：數據＋怎麼開口') + ex('essential-oil-special-kids', '特殊兒精油放鬆', '證據等級標籤') + ex('winter-smartwatch-exercise', '善用智慧手錶冬季運動', '廣播用：計算器＋紅綠燈') + note('amber', '看什麼', '同一招：找一份喜歡的設計丟給 AI 參考 UI，再換成自己的內容。點開看它怎麼把一個主題拆成一頁一個重點。') + '''
+  </div>'''))
+
+A(S('範例：教學簡報（給專業人員）', '範例　教學簡報　點卡片直接開', 'amber', '給專業人員的網頁簡報：地圖、闖關、測驗做在簡報裡',
+    '''  <div class="exgrid exg6" style="--m:3;max-height:600px">
+    ''' + ex('dementia-assess-rehab', '失智症評估及復健', '3D 小島地圖＋闖關測驗') + ex('ohs-caregiver-safety', '職業安全與衛生', '3 小時：先猜→內容→檢核') + ex('xileyuan-dementia-exercise', '有事做，才有好日子', '積分課：真人示範片段') + ex('disability-daily-support', '身心障礙日常生活支持', '299 頁 PPT 轉網頁') + ex('miaoli-icope-share', 'ICOPE × AI', '資源資料庫＋圖表連動') + note('green', '共同點', '目錄可以跳、文字點了放大、有 QR 帶回家、可下載 PDF。測驗、計時、投票都做在簡報裡，不用切換軟體。') + '''
+  </div>'''))
 
 A(keep('做 PPT：NotebookLM',
        [('做 PPT　NotebookLM 自己做', '面向④　Gemini Notebook（NotebookLM）簡報'),
@@ -909,6 +936,19 @@ A(S('失智者與家屬', '特別情境　失智者與家屬', 'green', '失智�
     </div>
   </div>'''))
 
+A(video('看影片⑧：失智長輩懷疑被偷錢', '看影片學　失智溝通「你、我、我們」', 'green', '婆婆一口咬定傭人偷錢：家人怎麼把話接住？', 'qQ9CZZ1WYAQ', '3:43', 'YouTube：賽馬會耆智園〈個案一：多疑〉', '', ['前半段吵架時，大家怎麼回應婆婆？', '家人的第一句話，是講道理還是講情緒？', '最後怎麼讓婆婆「放心」？'], '哪一句話讓婆婆的氣消了？', lang='粵語，下方有中文字幕', take=['你：先說出她的情緒——「您好像很生氣」，再請她說說發生什麼事。', '我：「換作是我，我也會很生氣」「看到您生氣，我心裡很難過」。', '我們：不爭對錯，「我陪您一起找」，再給一個讓她安心的做法（有鎖的櫃子）。']))
+
+A(S('溝通「你、我、我們」三步', '失智溝通　你、我、我們　不爭對錯，先接情緒', 'green', '不跟長輩爭誰對誰錯，用三句話把情緒接住',
+    '''  <div class="nurse" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;flex:1">
+      <div style="--c:var(--blue)"><i>你</i><b>覺察你的情緒</b><p>「您好像很生氣。<br>發生什麼事了？」</p><small>說出他的感受，請他說說看。先不解釋、不糾正。</small></div>
+      <div style="--c:var(--amber)"><i>我</i><b>換作是我也會</b><p>「換作是我，<br>我也會很生氣。」</p><small>站到他那一邊，再說出自己的心情：「看到您這樣，我很難過。」</small></div>
+      <div style="--c:var(--green)"><i>們</i><b>我希望你好，我們一起</b><p>「我希望您安心，<br>我們一起來找。」</p><small>一起做一件事，最後給一個讓他放心的安排。</small></div>
+  </div>
+  <div class="vs" style="flex:none">
+    <div class="good" style="grid-column:1/-1"><h3>✓ 用在藥局：阿嬤說「你們少給我藥！」</h3>
+      <p class="bub me"><small>藥師</small>阿嬤，您覺得藥少了，很著急對不對？（你）換作是我，回家發現藥不夠，也會很緊張。（我）我希望您每一顆都吃得對，我們一起把藥袋打開數一數，好嗎？（我們）</p></div>
+  </div>'''))
+
 A(S('跨團隊：SBAR 疑義照會', '跨團隊　疑義照會　先排順序', 'ink', '打給醫師之前，先把四句話排好',
     '''  <div class="sortg" data-sort>
     <div class="pool">
@@ -1209,7 +1249,7 @@ def qr(path, url):
 qr('img/qr-deck.svg', URL)
 for k, u in QRS.items():
     qr(f'img/qr/{k}.svg', u)
-for slug in ['dementia-talk', 'ltc-deid-workbench', 'slide-asset-library', 'web-slide-templates', 'web-slide-studio']:
+for slug in ['dementia-talk', 'ltc-deid-workbench', 'slide-asset-library', 'web-slide-templates', 'web-slide-studio', 'health-check-popup-book', 'walking-aids-guide', 'depression-care-onepage', 'essential-oil-special-kids', 'winter-smartwatch-exercise', 'dementia-assess-rehab', 'ohs-caregiver-safety', 'xileyuan-dementia-exercise', 'disability-daily-support', 'miaoli-icope-share']:
     qr(f'img/qr/{slug}.svg', f'https://mattsue1003.github.io/{slug}/')
 
 # ── 只留用到的圖 ──
