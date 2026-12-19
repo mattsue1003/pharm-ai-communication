@@ -333,3 +333,26 @@ body.scroll .live-wall{grid-template-columns:minmax(0,1fr)}
 .vsub:not(.has) .vsub-x::before{content:"按播放，字幕會跟著出現在這裡";opacity:.45;font-weight:600}
 .vsub.off .vsub-x::before{content:none}
 .selfstudy{margin-left:14px;display:inline-flex;align-items:center;font:800 12px/1 var(--f-body);letter-spacing:.08em;color:#fff;background:var(--ink);border-radius:99px;padding:6px 11px;vertical-align:middle}
+/* 影片頁：右欄字放大＋看完才打開的 takeaway */
+.vidcols .note{font-size:19px;line-height:1.5}
+.vidcols .note b{font-size:18px}
+.vidcols .keys li span{font-size:18px}
+.vidcols>div:last-child{position:relative}
+.take>summary{list-style:none;cursor:pointer;text-align:center;font-weight:800;font-size:18px;padding:12px 14px;border-radius:14px;border:2px dashed var(--c);color:var(--ink);background:#fff}
+.take>summary::-webkit-details-marker{display:none}
+.take[open]>summary{display:none}
+.take>div{position:absolute;inset:0;z-index:5;background:#fff;border:3px solid var(--c);border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,.18);animation:takeIn .35s ease;cursor:pointer}
+.take>div>b{font-size:26px;margin-bottom:12px;color:var(--c)}
+.take ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:14px}
+.take li{font-size:22px;line-height:1.5;font-weight:600}
+@keyframes takeIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.vidcols>div:last-child{gap:8px!important}.vidcols .note{padding-top:9px;padding-bottom:9px}
+.dlg-play{margin-left:10px;font:800 15px/1 inherit;padding:7px 12px;border-radius:999px;border:2px solid currentColor;background:#fff;cursor:pointer;vertical-align:middle;color:inherit}
+.dlg-play.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.vs .bub{transition:box-shadow .2s,transform .2s}
+.vs .bub.speaking{box-shadow:0 0 0 4px rgba(255,190,40,.85);transform:scale(1.02)}
+.tls5 .tl{flex-direction:column;align-items:center;text-align:center;gap:10px}
+.tls5 .tl img{width:150px;height:150px}
+.tls5 .tl span{display:flex;flex-direction:column;gap:6px;align-items:center}
+.tls5 .tl b{writing-mode:horizontal-tb;font-size:22px}
+.tls5 .tl small{writing-mode:horizontal-tb;font-size:16px;line-height:1.4}

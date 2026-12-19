@@ -224,3 +224,34 @@
     new MutationObserver(()=>{const sl=box.closest('.slide');if(sl&&sl.classList.contains('on')&&!box.dataset.seen){box.dataset.seen=1;draw()}if(sl&&!sl.classList.contains('on'))delete box.dataset.seen}).observe(box.closest('.slide'),{attributes:true,attributeFilter:['class']});
   });
 })();
+// takeaway：點內容收起
+document.addEventListener('click',e=>{const d=e.target.closest('.take>div');if(d){d.parentElement.open=false;e.stopPropagation()}},true);
+// ── 對話對照：一鍵播放語音，逐句亮起 ──
+(function(){
+  fetch('audio/dlg.json').then(r=>r.json()).then(man=>{
+    const M={};man.forEach(m=>M[m.k]=m.files);
+    let k=0,cur=null;
+    document.querySelectorAll('section.slide').forEach(sec=>{
+      sec.querySelectorAll(':scope .bad, :scope .good').forEach(box=>{
+        if(!box.closest('.vs'))return; k++; const files=M[k]; if(!files||!files.length)return;
+        const b=document.createElement('button'); b.className='dlg-play'; b.type='button'; b.textContent='▶ 聽這段對話';
+        box.querySelector('h3').appendChild(b);
+        const bubs=box.querySelectorAll('.bub');
+        b.addEventListener('click',e=>{
+          e.stopPropagation();
+          if(cur){cur.stop(); if(cur.btn===b){cur=null;return;}}
+          let i=0,a=new Audio(),stopped=false;
+          const clear=()=>bubs.forEach(x=>x.classList.remove('speaking'));
+          const st={btn:b,stop(){stopped=true;a.pause();clear();b.textContent='▶ 聽這段對話';b.classList.remove('on')}};
+          cur=st; b.textContent='■ 停止'; b.classList.add('on');
+          const play=()=>{ if(stopped)return; if(i>=files.length){st.stop();cur=null;return;}
+            const [j,f]=files[i++]; clear(); bubs[j]&&bubs[j].classList.add('speaking');
+            a.src=f; a.play().catch(()=>{}); a.onended=()=>setTimeout(play,350); };
+          play();
+        });
+      });
+    });
+    document.addEventListener('slidechange',()=>{if(cur){cur.stop();cur=null}});
+    window.addEventListener('hashchange',()=>{if(cur){cur.stop();cur=null}});
+  }).catch(()=>{});
+})();
