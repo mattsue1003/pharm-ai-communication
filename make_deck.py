@@ -428,8 +428,24 @@ A(S('進階範例：把機制做成一套教案', '進階範例　配對、排�
   ''' + P('提示詞・做一套線索猜謎教案（桌機代理人）', '做一個單一 HTML 猜謎教學網頁「常見藥品外觀猜猜看」10 題：先探照燈只露一角 → 按「下一個提示」給線索 → 四選一 → 公布答案與一句衛教重點。要有全螢幕、字可放大、計時器，做好放到 GitHub Pages 給我網址。')))
 
 A(keep('先體驗：教室螢幕'))
-A(keep('先體驗：一題多玩', [('台灣水果、童玩今昔、1–16 湊 10…或打自己的題目', '先用內建題組試玩，再換成自己的題目（藥名、適應症、衛教重點）'),
-                       ('請 ChatGPT 依「題目｜答案｜錯誤選項｜分類」出 10 題，整段貼上就好。', '請 ChatGPT 依「題目｜答案｜錯誤選項｜分類」出 10 題用藥常識題，核對後整段貼上就好。')]))
+QA = 'https://quiz-arena-wemg.onrender.com/'
+QRS['quiz-arena'] = QA
+A('''<section class="slide" data-title="先體驗：QuizArena">
+  <div class="eyebrow" style="--c:#5B3FE4"><span class="sq"></span>先體驗　老師出題，全班用手機一起答</div>
+  <h2>QuizArena：學生掃碼加入，全班用手機一起搶答</h2>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,7fr) minmax(0,4fr)">
+    <a class="work" href="''' + QA + '''" target="_blank" rel="noopener" style="height:100%"><div class="ph" style="flex:1"><img src="img/ex/quiz-arena.jpg" alt="QuizArena 首頁：輸入遊戲 PIN 加入，四種玩法" loading="lazy"></div><div class="t">quiz-arena-wemg.onrender.com</div></a>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      ''' + qrcard('quiz-arena', '掃描一起玩', '開啟 QuizArena', '#5B3FE4', QA) + '''
+      <ul class="keys" style="--c:#5B3FE4">
+        <li><i>1</i><span><b>出題</b>：老師頁建立題組，選擇、是非、簡答、投票四種題型，可放圖片</span></li>
+        <li><i>2</i><span><b>開局</b>：選玩法，大螢幕顯示 PIN 和 QR code；學生輸入暱稱就加入，不用註冊</span></li>
+        <li><i>3</i><span><b>看結果</b>：排行榜、各題答對率，成績可下載成 Excel</span></li>
+      </ul>
+      <div class="note" style="--c:#5B3FE4"><b>出題</b><span>請 ChatGPT 依「題目｜選項1｜選項2｜選項3｜選項4｜正解編號」出 10 題用藥常識題，核對後用「批次貼上題目」一次貼上。</span></div>
+    </div>
+  </div>
+</section>''')
 A(keep('教案① 實作：Gemini Canvas 搶答網頁',
        [('教案設計①　實作：Gemini Canvas', '實作③　互動網頁'),
         ('給誰用（祖孫一起玩）', '給誰用（病人衛教或新進藥師）'),
