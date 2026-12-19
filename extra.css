@@ -384,3 +384,14 @@ body.scroll .live-wall{grid-template-columns:minmax(0,1fr)}
   .bar .bgm-btn{padding:6px 10px}
 }
 @media (max-width:360px){.bar .bgm-btn span{display:none}}
+.ltwrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:18px;flex:1;min-height:0}
+.ltmain{display:flex;flex-direction:column;min-width:0;min-height:0}
+.ltmain>div{flex:1}
+.ltside{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ltside .chatcue{flex-direction:column;align-items:flex-start;gap:8px}
+.ltside>div,.ltside>.flip{flex:1}
+.ltside .flip{min-height:0;height:100%}
+.ltside .flip .b{font-size:20px;line-height:1.5}
+.ltside .flip{position:relative}
+.ltmain>.ltg{min-height:0;grid-auto-rows:minmax(0,1fr)}
+.ltwrap{max-height:100%}

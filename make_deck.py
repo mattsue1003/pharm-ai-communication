@@ -172,7 +172,7 @@ A(S('今天的地圖', '今天的地圖　09:00–11:50', 'amber', '兩堂課：
 <a href="#@AI 在教學的五個用途"><span class="no" style="--c:var(--blue)">2</span><span><strong>AI 在教學的五個用途＋安全線</strong><small>備課、出題、教材、演練、簡報；個資與藥物資訊</small></span><em>6′</em></a>
 <a href="#@今天的工具：連結與下載"><span class="no" style="--c:var(--blue)">3</span><span><strong>工具總覽與語音輸入</strong><small>四組工具、語音四入口、Claude Quick Write</small></span><em>8′</em></a>
 <a href="#@實作② Chrome 問問 Gemini"><span class="no" style="--c:var(--green)">4</span><span><strong>請 AI 讀資料、出題</strong><small>Chrome 問 Gemini、Gemini Notebook、案例題與審題</small></span><em>6′</em></a>
-<a href="#@互動設計：問、玩、做"><span class="no" style="--c:var(--amber)">5</span><span><strong>互動設計與網頁範例</strong><small>問玩做、四大機制、三個示範、Canvas 搶答網頁</small></span><em>15′</em></a>
+<a href="#@互動設計：問、玩、做"><span class="no" style="--c:var(--amber)">5</span><span><strong>互動設計與網頁範例</strong><small>問玩做、四大機制、八題示範、Canvas 搶答網頁</small></span><em>15′</em></a>
 <a href="#@簡報設計：四個面向"><span class="no" style="--c:var(--mag)">6</span><span><strong>簡報設計四個面向</strong><small>做圖、模板、圖片與網頁、素材庫、Notebook＋Canva</small></span><em>16′</em></a>
 <a href="#@工具怎麼選：對話、任務、桌機代理人"><span class="no" style="--c:var(--ink)">7</span><span><strong>桌機代理人能做什麼</strong><small>任務模式、Antigravity、改 Canva、優化 PPT、操控電腦、圖表</small></span><em>10′</em></a>
 <a href="#@請代理人幫你上傳 GitHub"><span class="no" style="--c:var(--green)">8</span><span><strong>上傳，再做一個自己的搶答</strong><small>GitHub Pages、自己做搶答與問卷、收作答資料</small></span><em>6′</em></a>
@@ -380,30 +380,30 @@ A(S('四大機制：藥學版', '互動簡報設計　四大機制', 'green', '�
   """ + note('green', '線上課怎麼互動', '每一題都有<b>數字或英文字母</b>：學員在聊天室打「B」「ACD」「1C 2A」或開麥克風說出來，講師看答案再按公布。接下來每個機制各玩兩題。')))
 
 A(S('配對① 單選：哪一顆不能磨粉？', '一起玩　配對①　單選　聊天室打一個字母', 'mag', '阿伯吞不下藥，家屬問能不能磨粉。哪一顆不能磨？',
-    """  """ + lt([('A', '普拿疼（一般錠）'), ('B', '標示 SR／XL 的緩釋錠'), ('C', '維他命 B 群（一般錠）'), ('D', '胃乳片（咀嚼錠）')], 'mag', 2) + chat('打一個字母，例如「A」') + """
-  <div style="display:grid;grid-template-columns:1fr;gap:10px;flex:none">""" + ans('<b style="font-size:30px">B　緩釋錠</b><br>磨碎會讓一整天的藥量一次釋放，可能過量。腸溶錠也不能磨。不確定就問藥師、看仿單。') + """</div>"""))
+    """  <div class="ltwrap"><div class="ltmain">""" + lt([('A', '普拿疼（一般錠）'), ('B', '標示 SR／XL 的緩釋錠'), ('C', '維他命 B 群（一般錠）'), ('D', '胃乳片（咀嚼錠）')], 'mag', 2) + '</div><div class="ltside">' + chat('打一個字母，例如「A」') + """
+  <div style="display:grid;grid-template-columns:1fr;gap:10px;flex:none">""" + ans('<b style="font-size:30px">B　緩釋錠</b><br>磨碎會讓一整天的藥量一次釋放，可能過量。腸溶錠也不能磨。不確定就問藥師、看仿單。') + """</div></div></div>"""))
 
 A(S('配對② 多選：低血糖會怎樣？', '一起玩　配對②　多選　聊天室打所有對的字母', 'mag', '哪些是低血糖常見的症狀？（可複選）',
-    """  """ + lt([('A', '冒冷汗'), ('B', '手發抖'), ('C', '一直想上廁所'), ('D', '心跳變快'), ('E', '很口渴'), ('F', '頭暈、注意力不集中')], 'mag', 3) + chat('打所有你覺得對的字母，例如「ACE」') + """
-  <div style="display:grid;grid-template-columns:1fr;gap:10px;flex:none">""" + ans('<b style="font-size:30px">A、B、D、F</b><br>頻尿、口渴比較像<b>高</b>血糖。多選題的好處：大家答案不一樣，剛好可以討論。') + """</div>"""))
+    """  <div class="ltwrap"><div class="ltmain">""" + lt([('A', '冒冷汗'), ('B', '手發抖'), ('C', '一直想上廁所'), ('D', '心跳變快'), ('E', '很口渴'), ('F', '頭暈、注意力不集中')], 'mag', 3) + '</div><div class="ltside">' + chat('打所有你覺得對的字母，例如「ACE」') + """
+  <div style="display:grid;grid-template-columns:1fr;gap:10px;flex:none">""" + ans('<b style="font-size:30px">A、B、D、F</b><br>頻尿、口渴比較像<b>高</b>血糖。多選題的好處：大家答案不一樣，剛好可以討論。') + """</div></div></div>"""))
 
 A(S('組合① 左配右：縮寫變白話', '一起玩　組合①　左邊配右邊　聊天室打數字＋字母', 'amber', '處方上的縮寫，病人應該聽到哪一句？',
-    """  <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:18px;flex:1">
+    """  <div class="ltwrap"><div class="ltmain"><div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:18px;flex:1">
     """ + lt([('1', 'QD'), ('2', 'TID'), ('3', 'AC'), ('4', 'HS'), ('5', 'PRN')], 'amber', 1) + lt([('A', '睡覺前吃'), ('B', '一天吃三次'), ('C', '不舒服的時候才吃'), ('D', '一天吃一次，每天固定時間'), ('E', '吃飯前吃')], 'blue', 1) + """
   </div>
-  """ + chat('打數字配字母，例如「1A 2C 3B…」') + ans('<b style="font-size:26px">1D　2B　3E　4A　5C</b><br>我們習慣的縮寫，病人一個都聽不懂：互動本身就是教學內容。', 'amber')))
+  """ + '</div><div class="ltside">' + chat('打數字配字母，例如「1A 2C 3B…」') + ans('<b style="font-size:26px">1D　2B　3E　4A　5C</b><br>我們習慣的縮寫，病人一個都聽不懂：互動本身就是教學內容。', 'amber') + '</div></div>'))
 
 A(S('組合② 聯想：這個藥，要提醒什麼？', '一起玩　組合②　聯想　聊天室打數字＋字母', 'amber', '看到藥名，你第一個想到要提醒病人什麼？',
-    """  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;flex:1">
+    """  <div class="ltwrap"><div class="ltmain"><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;flex:1">
     """ + lt([('1', 'Warfarin（抗凝血）'), ('2', 'Metformin（降血糖）'), ('3', 'ACE 抑制劑（降血壓）'), ('4', 'Statin（降血脂）')], 'amber', 1) + lt([('A', '可能會乾咳'), ('B', '肌肉痠痛無力要回診'), ('C', '綠色蔬菜的量要穩定'), ('D', '隨餐吃，減少腸胃不適')], 'blue', 1) + """
   </div>
-  """ + chat('打數字配字母，例如「1A 2B…」') + ans('<b style="font-size:26px">1C　2D　3A　4B</b><br>聯想題適合複習：一個藥名，帶出一句病人聽得懂的提醒。', 'amber')))
+  """ + '</div><div class="ltside">' + chat('打數字配字母，例如「1A 2B…」') + ans('<b style="font-size:26px">1C　2D　3A　4B</b><br>聯想題適合複習：一個藥名，帶出一句病人聽得懂的提醒。', 'amber') + '</div></div>'))
 
 A(S('排序① 吸入器步驟', '一起玩　排序①　操作步驟　聊天室打字母順序', 'blue', '定量噴霧吸入器（MDI）：請排出正確順序',
-    """  """ + lt([('A', '含住吸嘴，慢慢吸氣的同時按壓一下'), ('B', '用完類固醇吸入劑後漱口'), ('C', '打開蓋子，上下搖勻'), ('D', '閉氣約 10 秒，再慢慢吐氣'), ('E', '先把氣慢慢吐乾淨')], 'blue', 1) + chat('打字母順序，例如「A-B-C-D-E」') + ans('<b style="font-size:28px">C → E → A → D → B</b><br>五個步驟剛好：太少沒挑戰，太多會亂。實際細節依各產品仿單為準。', 'blue')))
+    """  <div class="ltwrap"><div class="ltmain">""" + lt([('A', '含住吸嘴，慢慢吸氣的同時按壓一下'), ('B', '用完類固醇吸入劑後漱口'), ('C', '打開蓋子，上下搖勻'), ('D', '閉氣約 10 秒，再慢慢吐氣'), ('E', '先把氣慢慢吐乾淨')], 'blue', 1) + '</div><div class="ltside">' + chat('打字母順序，例如「A-B-C-D-E」') + ans('<b style="font-size:28px">C → E → A → D → B</b><br>五個步驟剛好：太少沒挑戰，太多會亂。實際細節依各產品仿單為準。', 'blue') + '</div></div>'))
 
 A(S('排序② 胰島素筆注射流程', '一起玩　排序②　先後流程　聊天室打字母順序', 'blue', '胰島素筆注射：哪一步先做？',
-    """  """ + lt([('A', '選好部位，清潔皮膚'), ('B', '裝上新針頭'), ('C', '調到要打的劑量'), ('D', '按到底後停 10 秒再拔針'), ('E', '先空打 2 單位，確認有藥滴出')], 'blue', 1) + chat('打字母順序，例如「A-B-C-D-E」') + ans('<b style="font-size:28px">B → E → C → A → D</b><br>流程題可以只打亂兩步，請大家找出「哪兩步顛倒了」，難度更高。細節依產品說明。', 'blue')))
+    """  <div class="ltwrap"><div class="ltmain">""" + lt([('A', '選好部位，清潔皮膚'), ('B', '裝上新針頭'), ('C', '調到要打的劑量'), ('D', '按到底後停 10 秒再拔針'), ('E', '先空打 2 單位，確認有藥滴出')], 'blue', 1) + '</div><div class="ltside">' + chat('打字母順序，例如「A-B-C-D-E」') + ans('<b style="font-size:28px">B → E → C → A → D</b><br>流程題可以只打亂兩步，請大家找出「哪兩步顛倒了」，難度更高。細節依產品說明。', 'blue') + '</div></div>'))
 
 A(S('線索① 猜猜我是誰：飲料篇', '一起玩　線索①　猜到的人在聊天室打答案', 'green', '提示一個一個開：最早猜到的人最厲害',
     """  <div class="flips big" style="--n:4;--mh:400px">
